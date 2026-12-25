@@ -159,7 +159,7 @@ Nobody has opened one of its projects in Final Cut yet. Until you have opened yo
 | **Osmo Pocket 4 Pro** | The one this version is made for, and the only one we have tried it with |
 | **Osmo Pocket 3** | OpenPocketCine has watched it and recorded with it in Multiview |
 | **Osmo Nano** | The same. Join it over WPA2. It has no gimbal and sends no timecode |
-| **Osmo Pocket 4** | Works in OpenPocketCine on its own. We know of no report of it in Multiview yet |
+| **Osmo Pocket 4** | Works in OpenPocketCine on its own. In its Multiview, two owners have reported trouble ([688](https://github.com/erik-sutton95/OpenPocketCine/issues/688), [749](https://github.com/erik-sutton95/OpenPocketCine/issues/749)). We have not tried it |
 
 Up to **four cameras** on one stage, over your Wi-Fi or the iPhone's own hotspot. Two is the most we have run.
 
