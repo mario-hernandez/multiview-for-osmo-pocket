@@ -148,7 +148,8 @@ You will find it all in the app's settings, under *Shoot reports*.
 back, lines up the cameras by their sound and writes a Final Cut Pro project with one multicam clip per take, your marks
 included. Then it tells you, card by card, whether it is safe to wipe.
 
-Nobody has opened one of its projects in Final Cut yet. Until you have opened yours, keep the cards.
+**Keep your cards for now.** Cuadra has only been tested with made-up clips, and nobody has opened one of its projects in Final
+Cut yet. Do not wipe a card on its word alone.
 
 ## Specs
 

@@ -140,6 +140,9 @@ Then comes each take, clip by clip:
 
 ## When can you wipe a card?
 
+**Not on its word alone yet.** This check has only been tested with made-up clips. Until it has been through real shoots, keep each
+card until you have opened the project and seen its clips play.
+
 Only when the report says **safe to wipe** next to its name. The iPhone notes in the take log how much space each take used on
 each card, and Cuadra compares that with what you copied. It says yes only if all of this is true:
 
