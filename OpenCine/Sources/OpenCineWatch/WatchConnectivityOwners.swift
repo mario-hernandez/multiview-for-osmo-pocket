@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS) || os(watchOS)
     #if canImport(WatchConnectivity) && !targetEnvironment(macCatalyst)
         import Foundation
@@ -97,6 +98,7 @@
         @MainActor private final class WatchSDKPort {
             let session: WCSession? = WCSession.isSupported() ? .default : nil
             private var delegate: WatchSDKDelegate?
+            var isOpen: Bool { delegate != nil }
             var activated: Bool { session?.activationState == .activated }
             var reachable: Bool { session?.isReachable == true }
             var hasCompanion: Bool {
@@ -199,12 +201,19 @@
                                 reply?(response)
                             }
                         },
-                        link: { [weak owner] activated, reachable, window in
+                        // Two changes can arrive before the first one is read here: what counts
+                        // is how the link is now, not what each notice said.
+                        link: { [weak owner, weak port] _, _, _ in
                             Task { @MainActor in
-                                guard let owner, owner.source == window else { return }
-                                owner.acceptLink(activated: activated, reachable: reachable)
+                                guard let owner, let port, port.isOpen else { return }
+                                owner.acceptLink(activated: port.activated, reachable: port.reachable)
                             }
                         }, context: { _, _ in }))
+            }
+            /// Reads the link again: a missed notice must not leave the phone deaf to the wrist.
+            public func refreshLink() {
+                guard port.isOpen else { return }
+                owner.acceptLink(activated: port.activated, reachable: port.reachable)
             }
             public func ingestState(_ state: Codec.State) { owner.ingestState(state) }
             public func ingestPreview(_ preview: Preview) { owner.ingestPreview(preview) }
@@ -275,9 +284,10 @@
                         receive: { [weak owner] data, window, _ in
                             Task { @MainActor in owner?.receive(data, source: window) }
                         },
-                        link: { [weak owner] _, reachable, window in
+                        link: { [weak owner, weak port] _, _, _ in
                             Task { @MainActor in
-                                owner?.acceptReachability(reachable, source: window)
+                                guard let owner, let port, port.isOpen else { return }
+                                owner.acceptReachability(port.reachable, source: owner.source)
                             }
                         },
                         context: { [weak owner] data, window in
@@ -291,12 +301,18 @@
                     owner.receive(data, source: owner.source)
                 }
             }
+            /// Reads the link again: a missed notice must not leave the wrist without its button.
+            public func refreshLink() {
+                guard port.isOpen, port.activated else { return }
+                owner.acceptReachability(port.reachable, source: owner.source)
+            }
             public func resume() {
                 activate()
                 owner.send(.resume)
             }
             public func sendCapture() { owner.send(.capture) }
             public func sendToggleRecord() { owner.send(.toggleRecord) }
+            public func send(_ command: WatchGroupCommand) { owner.send(.group(command)) }
             public func close() {
                 owner.close()
                 port.close()

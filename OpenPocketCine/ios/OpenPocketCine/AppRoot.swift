@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import CoreVideo
 import MonitorPresentation
 import MonitorUI
@@ -198,6 +199,11 @@ final class AppModel {
         @ObservationIgnored let watchRelay = WatchRelay()
         @ObservationIgnored private var watchRelayActivated = false
     #endif
+    /// The Multiview on screen, which the watch follows instead of the one-camera monitor.
+    var wristStage: MultiviewSession?
+    @ObservationIgnored var wristGroup: WatchGroup?
+    /// The watch's link as last written to the log.
+    @ObservationIgnored var wristLink = ""
     /// The camera session and link the watch last showed. Watch presses are aimed at it, never
     /// at whatever `session` holds when the press lands (STATE-01).
     @ObservationIgnored private(set) var watchTarget: ControlTarget?
@@ -492,7 +498,7 @@ final class AppModel {
             requiresInternetConsent: isOnCameraAccessPoint,
             makeReport: { [weak self] in
                 guard let self, let url = DiagnosticCenter.shared.writeReport(session: self.session) else {
-                    throw MonitorSettingsReportUnavailable(supportEmail: "support@openpocketcine.app")
+                    throw DiagnosticsNotSaved()
                 }
                 return url
             },
@@ -501,7 +507,7 @@ final class AppModel {
                 return await self.browserHandoff.prepare(route: self.hopRoute, admission: admission)
             },
             open: { await UIApplication.shared.open($0) },
-            internetFailure: MonitorSettingsCopy.browserInternetFailure(app: "OpenPocketCine"))
+            internetFailure: MonitorSettingsCopy.browserInternetFailure(app: AppBrand.name))
     }
 
     /// Frame.io sign-in from Settings: on the camera's Wi-Fi it asks, then leaves through the one
@@ -811,6 +817,9 @@ final class AppModel {
                     ?? WatchCommandResult(
                         accepted: false, isRecording: false, error: WatchRelayCopy.connectFirst)
             }
+            watchRelay.onGroupCommand = { [weak self] command in
+                self?.wristCommand(command) ?? WatchCommandPolicy.unavailable
+            }
             watchRelay.onReachabilityChanged = { [weak self] in
                 guard let self else { return }
                 self.session.decoder.needsWatchPreview = self.watchRelay.hasCompanion
@@ -843,6 +852,11 @@ final class AppModel {
 
     func publishWatchState() {
         #if !targetEnvironment(macCatalyst)
+            // The idle one-camera session must not cover the Multiview's state.
+            if wristStage != nil {
+                publishWrist()
+                return
+            }
             let target = session.control.target
             let commandSource = session.commandOwner.map {
                 DJICommandAdmission(owner: $0, isCurrent: { true })
@@ -1059,7 +1073,10 @@ struct AppRoot: View {
         .onChange(of: model.relayClient.status) { _, status in
             model.noteWatcherStatusChanged(status)
         }
-        .monitorScreenWake(enabled: model.keepScreenAwake || model.liveStream?.isRunning == true)
+        // With the watch in charge nobody touches the phone: if it locks, every camera is lost.
+        .monitorScreenWake(
+            enabled: model.keepScreenAwake || model.liveStream?.isRunning == true || model.wristStage != nil,
+            whileInactive: model.wristStage != nil)
         .liveStreamLifecycle(model.liveStream)
         .monitorRemoteShutter(enabled: model.remoteShutterEnabled,
             liveViewFront: model.remoteShutterLiveViewFront, subsystem: "OpenPocketCine",
@@ -1159,7 +1176,7 @@ struct LinkExperience: View {
 
     var body: some View {
         AppShell(
-            model: model.shell, brand: ShellBrand(name: "OpenPocketCine"),
+            model: model.shell, brand: ShellBrand(name: AppBrand.name),
             actions: ShellActions(
                 diagnostics: {
                     switch DiagnosticCenter.shared.beginShare(session: model.session) {

@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorUI
 import OpenCineAppKit
 import SwiftUI
@@ -10,11 +11,11 @@ import XCTest
 final class AppDiagnosticsTests: XCTestCase {
     func testHolderWiresThisAppsNamesDestinationAndRedaction() {
         let host = AppDiagnostics.host
-        XCTAssertEqual(host.product, "OpenPocketCine")
-        XCTAssertEqual(host.listingName, "OpenPocketCine")
+        XCTAssertEqual(host.product, "Multiview")
+        XCTAssertEqual(host.listingName, "Multiview")
         XCTAssertEqual(
             host.release(version: "0.1.0", build: "107"), "com.opencapture.openpocketcine@0.1.0+107")
-        XCTAssertEqual(host.supportEmail, "support@openpocketcine.app")
+        XCTAssertTrue(host.supportEmail.hasSuffix("/issues"), host.supportEmail)
         // Tests run a development build: reinstalls must not read as watchdog kills.
         XCTAssertEqual(host.environment, "development")
         XCTAssertFalse(host.tracksWatchdogTerminations)
@@ -41,7 +42,6 @@ final class AppDiagnosticsTests: XCTestCase {
                     XCTAssertTrue(text.contains("TestFlight"), text)
                 } else {
                     XCTAssertFalse(text.localizedCaseInsensitiveContains("TestFlight"), "\(environment): \(text)")
-                    XCTAssertTrue(text.contains("support@openpocketcine.app"), "\(environment): \(text)")
                     XCTAssertTrue(text.contains("GitHub issue"), "\(environment): \(text)")
                 }
             }
@@ -290,7 +290,7 @@ private struct OriginalMonogramMark: View {
                                 OriginalBrandColors.accent.opacity(0.55), lineWidth: max(1, size * 0.018))
                     )
                     .overlay {
-                        Text("OPC")
+                        Text("MV")
                             .font(MonitorTheme.font(size * 0.34, weight: .heavy))
                             .kerning(size * 0.02)
                             .foregroundStyle(OriginalBrandColors.accent)
@@ -299,7 +299,7 @@ private struct OriginalMonogramMark: View {
             }
         }
         .shadow(color: .black.opacity(0.35), radius: size * 0.08, y: size * 0.04)
-        .accessibilityLabel("OpenPocketCine")
+        .accessibilityLabel(AppBrand.name)
     }
 }
 
@@ -309,7 +309,7 @@ private struct OriginalWordmark: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: fontSize * 0.18) {
-            Text("OpenPocketCine")
+            Text(AppBrand.name)
                 .font(MonitorTheme.font(fontSize, weight: .bold))
                 .foregroundStyle(OriginalBrandColors.ink)
             if let subtitle {

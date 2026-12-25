@@ -1,4 +1,5 @@
 // swift-tools-version: 6.0
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import PackageDescription
 
 // OpenCine: the shared Swift packages of OpenPocketCine, OpenInstaCine and OpenZCine in one
@@ -163,7 +164,7 @@ let package = Package(
         .testTarget(name: "OpenCineMotionTests", dependencies: ["OpenCineMotion"]),
         // Optional second-screen relay wire, control lease and pacing policy. Foundation and Core values.
         .target(name: "OpenCineRelay", dependencies: ["OpenCineCore"]),
-        .testTarget(name: "OpenCineRelayTests", dependencies: ["OpenCineRelay"]),
+        .testTarget(name: "OpenCineRelayTests", dependencies: ["OpenCineRelay", "OpenCineCore"]),
         // The relay's Apple shell: Bonjour listener and browser, HEVC re-encode, socket reader.
         // Relay plus Apple frameworks only; every file sits behind `#if canImport(Network)`.
         // ponytail: Swift 5 mode, the mode both apps shipped this queue-confined code in (Swift 6
@@ -220,8 +221,8 @@ let package = Package(
         .target(name: "OpenCineMulticam", dependencies: ["OpenCineCore"]),
         .testTarget(
             name: "OpenCineMulticamTests",
-            dependencies: ["OpenCineMulticam", "OpenCineCore", "OpenCineCoreTestSupport"]
-        ),
+            dependencies: ["OpenCineMulticam", "OpenCineCore", "OpenCineCoreTestSupport"],
+            exclude: ["Fixtures"]),
 
         // MARK: App shell
         // The shared app flow over the integration contract: the saved-camera store with its
@@ -229,13 +230,13 @@ let package = Package(
         // lifetime (ShellModel, AppShell) and the common controls (MonitorControlModel). Never
         // imports an integration or an app; apps list their integrations.
         .target(
-            name: "OpenCineAppKit", dependencies: ["OpenCineCore", "OpenCineMulticam", "MonitorPresentation", "MonitorUI", "OpenCineMedia"],
+            name: "OpenCineAppKit", dependencies: ["OpenCineCore", "OpenCineMulticam", "OpenCineRelay", "MonitorPresentation", "MonitorUI", "OpenCineMedia"],
             resources: [.process("Resources/Localizable.xcstrings")]),
         .testTarget(
             name: "OpenCineAppKitTests",
             dependencies: [
                 "OpenCineAppKit", "OpenCineCore", "OpenCineCoreTestSupport", "OpenCineMulticam",
-                "MonitorPresentation", "MonitorUI", "OpenCineMedia", "OpenCineHostedAccessibility",
+                "OpenCineRelay", "MonitorPresentation", "MonitorUI", "OpenCineMedia", "OpenCineHostedAccessibility",
                 "OpenCineHostedTestSupport",
             ]),
         // The Apple side of the app shell both camera apps share (head tracking, the watcher's

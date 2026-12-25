@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import AVFoundation
 import ImageIO
 import MonitorPresentation
@@ -35,7 +36,7 @@ struct MediaLibraryView: View {
     }
     var body: some View {
         MonitorOperatorCatalogScreen(library: library,
-            brand: session.connectedCamera?.name ?? "OpenPocketCine", safeArea: safeArea,
+            brand: session.connectedCamera?.name ?? AppBrand.name, safeArea: safeArea,
             sourceAvailable: isLive, operations: operations,
             colorChoices: ColorMode.allCases.map { .init(id: String($0.rawValue), label: $0.label) },
             resolutionLevels: MediaClipPresentation.resolutionLevels,

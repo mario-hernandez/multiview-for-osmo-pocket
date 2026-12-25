@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import Testing
 
@@ -80,7 +81,7 @@ import Testing
         switch WatcherRelayJoin.hostAccepts(hello: hello, requiredPasscode: "") {
         case .failure(let denied):
             #expect(!denied.passcodeRequired)
-            #expect(denied.reason == "This OpenPocketCine build cannot watch that feed.")
+            #expect(denied.reason == "This version of the app cannot watch that feed.")
         case .success:
             Issue.record("expected denial")
         }

@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import Observation
 import OpenCineCore
@@ -45,6 +46,8 @@ public protocol MultiviewHost: AnyObject {
     /// `slot`'s camera readings for its tile (names, format, storage, timecode, readouts, power,
     /// whether a picture shows); nil when the app has none, and the tile names its camera only.
     func readings(slot: Int) -> MultiviewTileReadings?
+    /// When the operator last asked `slot`'s camera to stop from the app's Live View.
+    func liveViewStop(slot: Int) -> Date?
     /// The app edits camera settings: the stage offers the CAMERA tool and its settings popup.
     var editsCameraSettings: Bool { get }
     /// The app grades each member's picture with its Auto LUT: the stage offers the LUT tool and
@@ -81,6 +84,76 @@ public protocol MultiviewHost: AnyObject {
     /// Steps the Add camera list shows under its footer: how a camera gets onto this phone's
     /// network when the app cannot move it there itself (camera-menu steps, pairing). Nil for none.
     var pickerGuidance: String? { get }
+
+    // The take's own tools: what they read of a camera and of this phone, and what they hand back.
+
+    /// `slot`'s camera in neutral words (`TakeFacts`), read once a second. What the camera has not
+    /// reported stays nil. Nil when the app has none: the stage then knows only the camera's name
+    /// and its take state.
+    func takeFacts(slot: Int) -> TakeFacts?
+    /// This phone's heat and battery, nil where the app does not read them.
+    var phoneHealth: TakePhone? { get }
+    /// The take's report changed: the app keeps it, never on the main actor's time.
+    func shootLogChanged()
+    /// The app copies one camera's settings to the others: the ready sheet offers it.
+    var matchesCameras: Bool { get }
+    /// That copy is under way: a take that starts now cuts it short.
+    var copiesSettings: Bool { get }
+
+    /// The app sets values on every camera at once: the settings popup offers «All».
+    var setsAllCameras: Bool { get }
+    /// That sending is under way. Not `copiesSettings`: this one also goes out during a take, and
+    /// any order to record or to stop cuts it short.
+    var setsAllNow: Bool { get }
+    /// The ISO ceiling the operator last chose for every camera, while it is still what he wants;
+    /// nil when he chose none, or a fixed ISO. What each camera has is `TakeFacts.isoCeiling`.
+    var chosenISOCeiling: Int? { get }
+
+    /// What a tool of the take kept under `key`, from an earlier session or this one; nil for none.
+    func takeValue(_ key: MultiviewTakeKey) -> Data?
+    /// Keeps it on this phone; nil deletes it.
+    func keepTakeValue(_ value: Data?, _ key: MultiviewTakeKey)
+
+    /// iOS may show the app's notices: nil until it has said so.
+    var phoneNoticesAllowed: Bool? { get }
+    /// Asks the operator for them, once. Never during a take.
+    func askForPhoneNotices()
+    /// Schedules `notices` in place of every one of that kind still waiting; none cancels them.
+    func replacePhoneNotices(
+        _ kind: MultiviewPhoneNotice.Kind, with notices: [MultiviewPhoneNotice])
+}
+
+/// What the take's tools keep between sessions. Never a password, a network's name or a serial
+/// number.
+public enum MultiviewTakeKey: String, CaseIterable, Sendable {
+    /// How fast each camera and this phone spend their batteries.
+    case batteryPace
+    /// The names still to be marked.
+    case runSheet
+    /// The minutes last chosen for the pause.
+    case pause
+}
+
+/// A notice iOS shows by itself at its hour, also with the app closed or the phone locked. It never
+/// makes a sound.
+public struct MultiviewPhoneNotice: Hashable, Sendable {
+    public enum Kind: String, CaseIterable, Sendable {
+        /// The app left the screen while a camera recorded.
+        case away
+        /// The pause is over and nothing records.
+        case pause
+    }
+
+    /// Seconds from now.
+    public let after: TimeInterval
+    public let title: String
+    public let body: String
+
+    public init(after: TimeInterval, title: String, body: String = "") {
+        self.after = after
+        self.title = title
+        self.body = body
+    }
 }
 
 extension MultiviewHost {
@@ -94,6 +167,7 @@ extension MultiviewHost {
     public func showsPicture(slot: Int) -> Bool { true }
     public func log(_ line: String) {}
     public func readings(slot: Int) -> MultiviewTileReadings? { nil }
+    public func liveViewStop(slot: Int) -> Date? { nil }
     public var editsCameraSettings: Bool { false }
     public var appliesAutoLUT: Bool { false }
     @available(macOS 14, *)
@@ -106,6 +180,21 @@ extension MultiviewHost {
     public func cameraSettings(slot: Int) -> MultiviewCameraSettingsState? { nil }
     public func admitsControls(slot: Int) -> Bool { true }
     public var pickerGuidance: String? { nil }
+    public func takeFacts(slot: Int) -> TakeFacts? { nil }
+    public var phoneHealth: TakePhone? { nil }
+    public func shootLogChanged() {}
+    public var matchesCameras: Bool { false }
+    public var copiesSettings: Bool { false }
+    public var setsAllCameras: Bool { false }
+    public var setsAllNow: Bool { false }
+    public var chosenISOCeiling: Int? { nil }
+    public func takeValue(_ key: MultiviewTakeKey) -> Data? { nil }
+    public func keepTakeValue(_ value: Data?, _ key: MultiviewTakeKey) {}
+    public var phoneNoticesAllowed: Bool? { nil }
+    public func askForPhoneNotices() {}
+    public func replacePhoneNotices(
+        _ kind: MultiviewPhoneNotice.Kind, with notices: [MultiviewPhoneNotice]
+    ) {}
 }
 
 /// One slot's member as the coordinator owns it: its camera, its link's state on the stage, its
@@ -195,13 +284,28 @@ public struct MultiviewNetworkStorage {
     /// The saved password for a network, nil when none is saved.
     public var password: @MainActor (_ ssid: String, _ hotspot: Bool) -> String?
     public var save: @MainActor (StationNetwork) -> Void
+    /// The network the last shoot used, nil when none is saved. Its password is asked apart.
+    public var last: @MainActor () -> MultiviewSavedNetwork?
 
     public init(
         password: @escaping @MainActor (_ ssid: String, _ hotspot: Bool) -> String?,
-        save: @escaping @MainActor (StationNetwork) -> Void
+        save: @escaping @MainActor (StationNetwork) -> Void,
+        last: @escaping @MainActor () -> MultiviewSavedNetwork? = { nil }
     ) {
         self.password = password
         self.save = save
+        self.last = last
+    }
+}
+
+/// A saved network by its name and kind, without its password.
+public struct MultiviewSavedNetwork: Hashable, Sendable {
+    public var ssid: String
+    public var hotspot: Bool
+
+    public init(ssid: String, hotspot: Bool) {
+        self.ssid = ssid
+        self.hotspot = hotspot
     }
 }
 
@@ -211,7 +315,12 @@ public enum MultiviewCopy {
     public static let approveOnCamera = localized("Connecting · approve on camera")
     public static let connectingPreview = localized("Connecting normal preview")
     public static let waitingForVideo = localized("Waiting for video")
+    /// The status a member carries while its picture plays. On screen it reads as `livePicture`:
+    /// a picture says nothing about the camera's shooting mode.
     public static let live = localized("Live · Video mode")
+    public static let livePicture = localized("Live picture")
+    /// A member's status as the operator reads it.
+    public static func shown(_ status: String) -> String { status == live ? livePicture : status }
     public static let reconnecting = "Reconnecting…"
     public static let couldNotConnect = localized("Could not connect")
     public static let couldNotConnectPreview = localized("Could not connect preview")
@@ -378,6 +487,8 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
     /// The cameras on the stage when it last had any (this stage's journal, or an earlier stage's),
     /// in slot order: what Reconnect last cameras opens again.
     public private(set) var rememberedCameras: [MultiviewStageJournal.Camera] = []
+    /// The network those cameras were on, nil when the journal does not say.
+    @ObservationIgnored private(set) var rememberedNetwork: MultiviewSavedNetwork?
     /// A network scan holds Bluetooth.
     public var busy = false
     /// This phone is on the shared network.
@@ -398,8 +509,67 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
     /// foreground grace, the generation and the host's callback.
     public var applicationActive = true
     public private(set) var running = false
+    /// Which cameras should be rolling, and which of them stopped (`RecordWatch`).
+    public internal(set) var recordWatch = RecordWatch()
+    /// The app left the screen: no camera is heard. `applicationActive` is also false under a
+    /// system alert, while the app keeps working.
+    @ObservationIgnored public private(set) var inBackground = false
     /// Settings-editor leases: one per open editor, asked before every setting change.
     @ObservationIgnored public var editorLeases = EditorLeases()
+
+    // The take's own tools. Each keeps what the screen shows in its observed `State` (written only
+    // when it changes: every write redraws its views) and its counters in its unobserved `Memory`.
+    // Both types live in the tool's own file, so a tool grows without touching this one.
+
+    /// Whether the cameras are ready for a take (`MultiviewCoordinator+Readiness`).
+    public internal(set) var readiness = MultiviewReadinessState()
+    @ObservationIgnored var readinessMemory = MultiviewReadinessMemory()
+    /// Card, battery and sound warnings of the running take (`MultiviewCoordinator+Warnings`).
+    public internal(set) var takeWarnings = MultiviewTakeWarningsState()
+    @ObservationIgnored var takeWarningsMemory = MultiviewTakeWarningsMemory()
+    /// Lost cameras the stage keeps looking for (`MultiviewCoordinator+Retry`).
+    public internal(set) var retry = MultiviewRetryState()
+    @ObservationIgnored var retryMemory = MultiviewRetryMemory()
+    /// Going on as in the last shoot (`MultiviewCoordinator+LastShoot`).
+    public internal(set) var lastShoot = MultiviewLastShootState()
+    @ObservationIgnored var lastShootMemory = MultiviewLastShootMemory()
+    /// The shoot's report (`MultiviewCoordinator+ShootLog`).
+    public internal(set) var shootLog = MultiviewShootLogState()
+    @ObservationIgnored var shootLogMemory = MultiviewShootLogMemory()
+    /// Until what hour the cameras last (`MultiviewCoordinator+TakeHours`).
+    public internal(set) var takeHours = MultiviewTakeHoursState()
+    @ObservationIgnored var takeHoursMemory = MultiviewTakeHoursMemory()
+    /// Between takes: who stopped answering, and sound with nothing recording
+    /// (`MultiviewCoordinator+Waiting`).
+    public internal(set) var waiting = MultiviewWaitingState()
+    @ObservationIgnored var waitingMemory = MultiviewWaitingMemory()
+    /// Cameras that something moved (`MultiviewCoordinator+Moved`).
+    public internal(set) var moved = MultiviewMovedState()
+    @ObservationIgnored var movedMemory = MultiviewMovedMemory()
+    /// What the last take left on each card (`MultiviewCoordinator+Receipt`).
+    public internal(set) var receipt = MultiviewReceiptState()
+    @ObservationIgnored var receiptMemory = MultiviewReceiptMemory()
+    /// The names the next marks take (`MultiviewCoordinator+RunSheet`).
+    public internal(set) var runSheet = MultiviewRunSheetState()
+    @ObservationIgnored var runSheetMemory = MultiviewRunSheetMemory()
+    /// Nothing records since the last take (`MultiviewCoordinator+Pause`).
+    public internal(set) var takePause = MultiviewPauseState()
+    @ObservationIgnored var takePauseMemory = MultiviewPauseMemory()
+    /// The app left the screen during a take (`MultiviewCoordinator+Away`).
+    public internal(set) var away = MultiviewAwayState()
+    @ObservationIgnored var awayMemory = MultiviewAwayMemory()
+    /// The black veil for a dark room (`MultiviewCoordinator+DarkRoom`).
+    public internal(set) var darkRoom = MultiviewDarkRoomState()
+    @ObservationIgnored var darkRoomMemory = MultiviewDarkRoomMemory()
+    /// The last pulse those tools read. Not observed: it changes every second.
+    @ObservationIgnored public internal(set) var lastTakePulse: MultiviewTakePulse?
+    /// A camera lost during a take is looked for until it is back, past its repair budget, always
+    /// over the shared network. Off by default: an app turns it on.
+    @ObservationIgnored public var keepsTryingDuringTake = false
+    /// The Add camera list is on screen: discovery runs for it even during a take.
+    public var addListOpen = false {
+        didSet { if addListOpen != oldValue { followTakeDiscovery() } }
+    }
 
     var pendingReset: [Journal.Camera] = []
 
@@ -420,7 +590,7 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
     @ObservationIgnored let bluetooth = MultiviewBluetoothQueue()
 
     @ObservationIgnored private var activityGeneration = 0
-    @ObservationIgnored private var foregroundAt = Date.distantPast
+    @ObservationIgnored private(set) var foregroundAt = Date.distantPast
     @ObservationIgnored private var connectionTasks: [Int: Task<Void, Never>] = [:]
     @ObservationIgnored private var hostJoin: Task<Void, Error>?
     @ObservationIgnored private var addressReservations: [String: UUID] = [:]
@@ -433,6 +603,8 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
     @ObservationIgnored private var sightedAt: [UUID: MonotonicInstant] = [:]
     @ObservationIgnored private var networkScanTask: Task<Void, Error>?
     @ObservationIgnored private var discovering = false
+    /// Discovery was resting for a take at the last look.
+    @ObservationIgnored private var discoveryRested = false
     @ObservationIgnored private var monitor: Task<Void, Never>?
 
     /// - Parameters:
@@ -565,6 +737,7 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
 
     /// Stops every link, task and scan. The journal keeps what close needs.
     public func stop() {
+        takeToolsStopped()
         closeEditors()
         persistStage()
         hostJoin?.cancel()
@@ -575,6 +748,7 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         closeLiveView()
         running = false
         setApplicationActive(true)
+        setInBackground(false)
         monitor?.cancel()
         stopDiscovery()
         networkScanTask?.cancel()
@@ -587,6 +761,21 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         bluetooth.stop()
         host?.stageStopped()
     }
+
+    #if DEBUG
+        /// One second of a development stage, which never starts: the take's watch and tools read
+        /// its made-up cameras as they would read real ones. No link is opened, kept alive or
+        /// repaired, and nothing is searched for or saved.
+        public func reviewPulse() { watchRecording() }
+
+        /// The stage is told of a group order as if it had just gone out; nothing is sent. The
+        /// made-up cameras then start or stop because they were asked to.
+        public func reviewOrder(_ direction: RecordDirection) {
+            let entries = memberSlots.map { members[$0].entryID }
+            recordWatch.willSend(direction, to: entries, at: clock.date())
+            shootLogWillSend(direction, to: entries, at: clock.date())
+        }
+    #endif
 
     func tick() async {
         if networkPath == .either {
@@ -606,6 +795,9 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
             if member.recordingAvailable != available { member.recordingAvailable = available }
             monitorPreview(slot)
         }
+        // A tick that outlives `stop()` must not start the take's tools again.
+        guard running else { return }
+        watchRecording()
     }
 
     // MARK: Nearby discovery
@@ -619,13 +811,31 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
     }
 
     private var discoveryNeeded: Bool {
-        Self.needsDiscovery(
-            running: running && !closing, applicationActive: applicationActive,
-            hasEmptySlot: members.contains { $0.camera == nil }, connecting: connectingCameras)
+        !discoveryRests
+            && Self.needsDiscovery(
+                running: running && !closing, applicationActive: applicationActive,
+                hasEmptySlot: members.contains { $0.camera == nil }, connecting: connectingCameras)
+    }
+
+    /// While a take runs, nearby discovery rests: it warms the phone for nothing and shares the
+    /// air with the cameras' pictures. The Add list and a camera that is connecting still need it,
+    /// except a lost one that only comes back over the network. So does «Go on as last time» while
+    /// it looks for the last cameras: the first one back may already be recording.
+    private var discoveryRests: Bool {
+        recordWatch.isWatching && !addListOpen && lastShoot.step != .looking
+            && (!connectingCameras || onlyLostCameraConnects)
+    }
+
+    /// Stops discovery when a take starts and brings it back when the take ends. Called once a
+    /// pulse; it acts only when the answer is not the one discovery last followed.
+    func followTakeDiscovery() {
+        guard discoveryRests != discoveryRested else { return }
+        refreshDiscovery()
     }
 
     /// Starts (or restarts) nearby discovery when something needs it, else stops it.
     public func scan() {
+        discoveryRested = discoveryRests
         scanTask?.cancel()
         guard discoveryNeeded, let scanner else {
             stopDiscovery()
@@ -677,6 +887,7 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
     /// Follows demand without restarting a running scan (that clears `found`) or starting one
     /// while a network scan owns the radio.
     func refreshDiscovery() {
+        discoveryRested = discoveryRests
         if !discoveryNeeded {
             if discovering { stopDiscovery() }
         } else if !discovering, !busy {
@@ -837,6 +1048,13 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         refreshDiscovery()
     }
 
+    public func setInBackground(_ background: Bool) {
+        guard inBackground != background else { return }
+        inBackground = background
+        if !background { foregroundAt = clock.date() }
+        awayChanged()
+    }
+
     /// Holds repairs for the foreground grace again (the app rebuilt its pictures).
     public func restartRepairGrace() { foregroundAt = clock.date() }
 
@@ -986,10 +1204,19 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         member.failureMessage = nil
         member.budget.reset()
         if member.identity != nil {
+            // Setting the camera up again also takes this phone back to the shared network. When a
+            // take forbids the setup, joining alone sends the cameras nothing.
+            if commissioner != nil, setupRefusal(slot: slot) != nil { try? await joinSharedNetwork() }
             await connectPreview(slot: slot)
             if running, !Task.isCancelled, member.failureMessage != nil, commissioner != nil {
-                await readd(slot)
+                if let refusal = setupRefusal(slot: slot) {
+                    member.failureMessage = refusal
+                } else {
+                    await readd(slot)
+                }
             }
+        } else if commissioner != nil, let refusal = setupRefusal(slot: slot) {
+            member.failureMessage = refusal
         } else {
             member.camera = nil
             await add(camera, slot: slot, experimental: member.experimental)
@@ -1063,9 +1290,12 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
 
     /// Sets the camera up again through the experimental shared Wi-Fi path.
     public func tryExperimentalNetwork(slot: Int) async {
-        guard offersExperimentalJoin, let camera = members[slot].camera, remove(slot: slot) else {
+        guard offersExperimentalJoin, let camera = members[slot].camera else { return }
+        if let refusal = setupRefusal(slot: slot) {
+            members[slot].failureMessage = refusal
             return
         }
+        guard remove(slot: slot) else { return }
         await add(camera, slot: slot, experimental: true)
     }
 
@@ -1081,7 +1311,12 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
             if running { persistStage() }
             bluetooth.pump()
         }
-        do { try await discoverPreview(slot, camera: camera, identity: identity) } catch {
+        do {
+            try await discoverPreview(slot, camera: camera, identity: identity)
+            // However it came back, it answers: «it is not recording: connect it» is not about it.
+            let id = describe(camera).id
+            if lastShoot.unanswered.contains(id) { lastShoot.unanswered.remove(id) }
+        } catch {
             guard running, !Task.isCancelled else { return }
             links[slot].close()
             member.publishing = false
@@ -1237,6 +1472,8 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         guard !busy, !member.connecting, !groupRecordingBusy, !member.recordingBusy else {
             return false
         }
+        rememberLeftRecording(slot)
+        retryForget(slot: slot)
         member.repairTask?.cancel()
         member.repairTask = nil
         // The cancelled repair is no longer the member's: its late result changes nothing.
@@ -1372,7 +1609,9 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         return host?.openLiveView(slot: slot) ?? false
     }
 
-    public func closeLiveView() { host?.closeLiveView() }
+    public func closeLiveView() {
+        host?.closeLiveView()
+    }
 
     /// Whether the stage admits a settings change on `slot` now, with what only the app knows
     /// (`MultiviewHost.admitsControls`, such as its link and a borrowed Live View).
@@ -1414,7 +1653,9 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
                 slot: slot, id: record.id, name: record.name, modelId: record.modelId,
                 identity: member.identity, deviceAddress: record.deviceAddress,
                 address: member.address, experimental: member.experimental,
-                lutEnabled: member.lutEnabled)
+                lutEnabled: member.lutEnabled,
+                // Known once the stage has stopped. While it runs, `pendingReset` covers a crash.
+                leftRecording: running ? nil : MultiviewLeftRecording.shared.cameras[record.id])
         }
     }
 
@@ -1428,6 +1669,12 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
             return success
         }
         let saved = savedCameras()
+        // One taken off the stage may still be recording, and only this says so.
+        var remembered = rememberedCameras
+        for index in remembered.indices {
+            remembered[index].leftRecording =
+                MultiviewLeftRecording.shared.cameras[remembered[index].id]
+        }
         let success = journal.save(
             Journal.Stage(
                 ssid: networkConfigured ? ssid : "", hotspot: usePhoneHotspot,
@@ -1437,7 +1684,7 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
                     ? Journal.cleanupTargets(pendingReset, including: saved) : pendingReset,
                 returnedToCameraWiFi: !running && pendingReset.isEmpty,
                 fill: presentation.fill,
-                remembered: rememberedCameras.isEmpty ? nil : rememberedCameras))
+                remembered: remembered.isEmpty ? nil : remembered))
         if !success { host?.log("multiview: could not save stage") }
         if success, !networkConfigured { cleanupJournalWritten = true }
         return success
@@ -1456,6 +1703,14 @@ public final class MultiviewCoordinator<Link: MultiviewMemberLink> where Link.Ca
         rememberedCameras = Journal.Stage.fitting(
             stage.cameras.isEmpty ? stage.remembered ?? [] : stage.cameras, tileCount: links.count
         ).sorted { $0.slot < $1.slot }
+        // iOS may have closed the app since: what this phone knew of each camera comes back.
+        let left = MultiviewLeftRecording.shared
+        for record in rememberedCameras where left.cameras[record.id] == nil {
+            left.cameras[record.id] = record.leftRecording
+        }
+        if !stage.ssid.isEmpty, !stage.cameras.isEmpty {
+            rememberedNetwork = MultiviewSavedNetwork(ssid: stage.ssid, hotspot: stage.hotspot)
+        }
         pendingReset = stage.pendingReset ?? []
         if stage.returnedToCameraWiFi != true {
             pendingReset = Journal.cleanupTargets(pendingReset, including: stage.cameras)

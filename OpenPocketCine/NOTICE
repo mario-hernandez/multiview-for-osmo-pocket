@@ -25,3 +25,8 @@ This project is not affiliated with or endorsed by SZ DJI Technology Co., Ltd.
 used for identification only.
 No DJI SDK or proprietary DJI documentation is included in, distributed with, or required
 by this project.
+
+Multiview
+This is a modified version of OpenPocketCine, changed by Mario Hernández in 2026. It is not the
+original app and its author does not support it. The changed files are listed in CHANGES.md, at the
+top of the public repository.

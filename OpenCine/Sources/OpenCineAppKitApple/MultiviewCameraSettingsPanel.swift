@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
     import MonitorUI
     import OpenCineAppKit
@@ -20,6 +21,8 @@
         private let safeArea: EdgeInsets
         private let close: () -> Void
         @State private var selectedID: UUID?
+        /// Stands for every camera among the tabs.
+        @State private var allID = UUID()
         @State private var category: MultiviewSettingsCategory = .iso
         @State private var railHeight: CGFloat = 0
         @State private var column: CGSize = .zero
@@ -45,6 +48,8 @@
                 coordinator.members.indices.contains($0) && coordinator.members[$0].camera != nil
             }
         }
+        /// The page that sets values on every camera is up: no camera is selected.
+        private var showsAll: Bool { selectedID == allID }
         private var selected: Int? {
             cameras.first { coordinator.members[$0].id == selectedID }
         }
@@ -67,7 +72,11 @@
             } content: {
                 VStack(alignment: .leading, spacing: 10) {
                     cameraTabs
-                    if let slot = selected, let state = host.cameraSettings(slot: slot) {
+                    if showsAll {
+                        // It scrolls by itself: its button stays in sight.
+                        host.allPanel()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    } else if let slot = selected, let state = host.cameraSettings(slot: slot) {
                         HStack(alignment: .top, spacing: 10) {
                             ScrollView(.vertical, showsIndicators: false) {
                                 VStack(alignment: .leading, spacing: 10) {
@@ -144,6 +153,7 @@
             .onAppear { select(initialSlot) }
             .onDisappear { coordinator.closeEditors() }
             .onChange(of: cameras.map { coordinator.members[$0].id }) { _, _ in
+                if showsAll, cameras.count > 1 { return }
                 if selected == nil {
                     if let next = cameras.first { select(next) } else { close() }
                 }
@@ -161,16 +171,28 @@
             host.openCameraSettings(slot: slot)
         }
 
+        /// One tab per camera, and before them «All» where the app offers it and there are several.
+        private var tabs: [UUID] {
+            let ids = cameras.map { coordinator.members[$0].id }
+            return host.setsAllCameras && ids.count > 1 ? [allID] + ids : ids
+        }
+
         private var cameraTabs: some View {
             MonitorCaptureTabs(
-                options: cameras.map { coordinator.members[$0].id }, selection: selectedID,
+                options: tabs, selection: selectedID,
                 title: { id in
+                    if id == allID { return localized("All") }
                     guard let slot = slot(of: id) else { return localized("Camera") }
                     return coordinator.presentation.letter(slot) + " \u{00B7} "
                         + (coordinator.cameraName(slot: slot) ?? localized("Camera"))
                 },
-                identifier: { id in "multiview.settings.camera.\(slot(of: id) ?? 0)" },
+                identifier: { id in
+                    id == allID
+                        ? "multiview.settings.camera.all"
+                        : "multiview.settings.camera.\(slot(of: id) ?? 0)"
+                },
                 accessibilityValue: { id in
+                    if id == allID { return localized("Ready") }
                     guard let slot = slot(of: id), coordinator.members[slot].camera != nil else {
                         return localized("Unavailable")
                     }
@@ -179,7 +201,11 @@
                         : coordinator.controlsAvailable(slot: slot) ? localized("Ready") : localized("Unavailable")
                 },
                 select: { id in
-                    if let slot = slot(of: id), coordinator.members[slot].camera != nil {
+                    if id == allID {
+                        // It opens its own editors, one camera after another.
+                        coordinator.closeEditors()
+                        selectedID = allID
+                    } else if let slot = slot(of: id), coordinator.members[slot].camera != nil {
                         select(slot)
                     }
                 }

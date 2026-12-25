@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorUI
 import OpenCineAppKit
 import OpenCineCore
@@ -40,7 +41,16 @@ struct MultiviewTelemetryPresentation {
     var format: String {
         let resolution = settings.videoResolution?.label ?? "—"
         let rate = settings.fps > 0 ? "\(settings.fps)p" : "—"
-        return "\(resolution) \(rate) · \(settings.colorMode?.label ?? "—")"
+        let format = "\(resolution) \(rate) · \(settings.colorMode?.label ?? "—")"
+        return unusualMode.map { "\($0) · \(format)" } ?? format
+    }
+    /// The camera's own mode where it is not plain video: slow motion or timelapse among normal
+    /// cameras must be seen before the take. Nil while it has not reported one.
+    var unusualMode: String? {
+        guard settings.shootingMode >= 0,
+            ShootingMode.fromStatus(settings.shootingMode) != .video
+        else { return nil }
+        return settings.shootingModeLabel
     }
     static func letter(_ index: Int) -> String { MultiviewTile.letter(min(3, index)) }
 
@@ -90,7 +100,8 @@ extension MultiviewSession {
             name: camera.name, model: camera.model.name, format: values.format,
             storage: values.storage, timecode: tile.timecodeReadout, readouts: values.readouts,
             recordingSeconds: tile.settings.recordElapsedSec, power: power,
-            hasPicture: tile.hasPicture, accessibilityValue: tile.previewAccessibilityValue)
+            hasPicture: tile.hasPicture, accessibilityValue: tile.previewAccessibilityValue,
+            audio: tile.control.current.audioLevels.value)
     }
 
     /// The shared stage's values for one slot, `nil` while it is empty.

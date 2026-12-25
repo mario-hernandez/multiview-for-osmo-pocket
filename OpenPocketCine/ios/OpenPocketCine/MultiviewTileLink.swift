@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineApple
 import OpenCineCore
@@ -47,6 +48,7 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
         recovery = MultiviewRecovery()
         responses.removeAll()
         recordingObservation = nil
+        (aimedAt, followedAt) = (nil, nil)
         publishing = false
         previewStarted = nil
         decoder.onHandoffNeedsIDR = nil
@@ -55,11 +57,15 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
         lastEnable = .distantPast
         if hasPicture { decoder.beginIDRHold() } else { decoder.reset() }
         onStatus?(.opening)
+        var linkHost = DjiAppleTransportHost.pocket
+        let journal = controlPort.journal
+        journal.follow(letter)
+        linkHost.journal = { journal.line($0) }
         let driver = DjiAppleDatalink(
             port: UInt16(camera.model.datalinkPort), tcpPoke: camera.model.tcpPoke,
             pairingToken: camera.model.pairingToken,
             stationHost: address, stationHotspot: network.hotspot,
-            subscriptionKeys: Commands.subscriptionKeys(for: camera.model), host: .pocket)
+            subscriptionKeys: Commands.subscriptionKeys(for: camera.model), host: linkHost)
         self.driver = driver
         driver.onStatusFrame = { [weak self, weak driver] frame in
             guard let tile = self, let driver, tile.driver === driver else { return }
@@ -97,7 +103,7 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
         controlLinkUp = true
         onStatus?(.controlling)
         liveModel?.session.updateMultiview(camera: camera, driver: driver, status: latestSettings)
-        ControlLiveLog.line("multiview: station camera identity verified")
+        log("multiview: station camera identity verified")
         decoder.onHandoffNeedsIDR = { [weak self, weak driver] in
             guard let tile = self, let driver, tile.driver === driver, tile.controlLinkUp else {
                 return
@@ -122,9 +128,57 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
     /// The stage's 1 Hz tick on this tile: the link's keepalive, a pending assist hand-off and the
     /// picture's health sample.
     func keepalive() async {
+        // The operator may have moved the tile.
+        if camera != nil { controlPort.journal.follow(letter) }
         driver?.keepalive()
+        pollIsoLimit()
         recoverAssistHandoff()
         samplePreviewHealth()
+    }
+
+    /// Reads the ceiling of the automatic ISO, the one value of these that a camera never says by
+    /// itself: one read in five seconds, and one each second while the last goes unanswered. Only
+    /// of an ISO that moves. Three unanswered, another color or another link: what it said no
+    /// longer counts. An open editor or Live View owns this order's replies.
+    func pollIsoLimit() {
+        guard controlLinkUp, controlsModel == nil, liveModel == nil else { return }
+        if latestSettings.colorMode != isoLimitColor || latestSettings.movesISO != true {
+            isoLimitColor = latestSettings.colorMode
+            (isoLimitBeats, isoLimitUnanswered) = (0, 0)
+            latestSettings.isoLimit = nil
+        }
+        guard latestSettings.movesISO == true else { return }
+        if isoLimitUnanswered >= Self.isoLimitReads { latestSettings.isoLimit = nil }
+        defer { isoLimitBeats += 1 }
+        guard isoLimitBeats % 5 == 0 || (1..<Self.isoLimitReads).contains(isoLimitUnanswered) else {
+            return
+        }
+        isoLimitUnanswered += 1
+        askIsoLimit()
+    }
+
+    private static let isoLimitReads = 3
+
+    /// One read of the ceiling, outside the bookkeeping of the settings' orders. Its sequence, or
+    /// nil when it never left the phone.
+    @discardableResult func askIsoLimit() -> UInt16? {
+        guard let driver else { return nil }
+        let sequence = readIsoLimit(driver)
+        // The link says zero for «not sent». A real zero comes once in 65536: it is asked again.
+        guard sequence != 0 else { return nil }
+        responses.removeValue(forKey: sequence)
+        return sequence
+    }
+
+    /// What it said of its ceiling may be old, because somebody could change it from its own
+    /// settings: nothing is known until it says it again, and it is asked now.
+    func forgetIsoLimit() {
+        guard driver != nil else { return }
+        isoLimitColor = latestSettings.colorMode
+        latestSettings.isoLimit = nil
+        guard latestSettings.movesISO == true else { return }
+        (isoLimitBeats, isoLimitUnanswered) = (1, 1)
+        askIsoLimit()
     }
 
     func close() {
@@ -162,8 +216,7 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
             {
                 decoder.prepareAfterForeground()
                 decoder.noteCompressedDiscontinuity()
-                ControlLiveLog.line(
-                    "multiview: foreground display resumed; watchdog owns references")
+                log("multiview: foreground display resumed; watchdog owns references")
                 return .handled
             }
         }
@@ -178,7 +231,7 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
             decoder.endIDRHold()
         }
         guard action != .none else { return .healthy }
-        ControlLiveLog.line("multiview: repair action=\(action)")
+        log("multiview: repair action=\(action)")
         onStatus?(.reconnecting)
         if action == .resendLiveViewEnable {
             guard decoder.isPresentationReady, let camera else {
@@ -210,7 +263,7 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
                 {
                     if let sentAt, tile.hasFreshPicture(since: sentAt) {
                         tile.recovery.watchdog = FeedWatchdog()
-                        ControlLiveLog.line("multiview: decoder repair restored fresh picture")
+                        tile.log("multiview: decoder repair restored fresh picture")
                         return .done
                     }
                     if sentAt == nil, context.applicationActive(), tile.decoder.isPresentationReady,
@@ -221,7 +274,7 @@ extension MultiviewSession.Tile: MultiviewMemberLink {
                         tile.lastEnable = Date()
                         tile.enableSends += 1
                         sentAt = tile.lastEnable
-                        ControlLiveLog.line("multiview: decoder repair enable, socket retained")
+                        tile.log("multiview: decoder repair enable, socket retained")
                     }
                     try? await Task.sleep(for: .milliseconds(200))
                 }

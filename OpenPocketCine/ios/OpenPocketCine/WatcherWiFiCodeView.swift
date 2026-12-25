@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import OpenCineAppKitApple
 import SwiftUI
 
@@ -8,7 +9,7 @@ struct WatcherWiFiCodeSheet: View {
 
     var body: some View {
         WatcherWiFiCodeView(
-            appName: "OpenPocketCine", ssid: model.session.joinedSSID,
+            appName: AppBrand.name, ssid: model.session.joinedSSID,
             joinCode: model.session.watcherWiFiJoinCode, isLive: model.isLive)
     }
 }

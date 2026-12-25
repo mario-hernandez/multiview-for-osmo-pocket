@@ -1,8 +1,10 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorPresentation
 import MonitorUI
 import OpenCineAppKit
 import Observation
 import OpenCineCore
+import OpenCineHostedAccessibility
 import OpenCineHostedTestSupport
 import OpenPocketViewCore
 import SwiftUI
@@ -213,6 +215,54 @@ import OpenCineDJIApple
             XCTAssertEqual(displayHosts(in: controller.view).count, 4)
             XCTAssertEqual(strip.contentOffset.y, 0, accuracy: 0.01)
         }
+    }
+
+    /// A take may start from the wrist or on the cameras while «Ready?» is open on the phone: the
+    /// red alarm, «Mark» and the stop button are on the stage, under that sheet.
+    func testATakeThatStartsClosesTheReadySheet() async throws {
+        let runtime = await HostedAccessibility.awaitRuntime()
+        XCTAssertTrue(runtime)
+        let session = MultiviewUIReview.makeSession(count: 3)
+        session.tiles[0].recordingObservation = (false, Date())
+        let model = AppModel()
+        let controller = UIHostingController(rootView:
+            MultiviewView(session: session, startsSession: false, reviewPictures: true)
+                .environment(model))
+        let scene = try XCTUnwrap(
+            UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                .first { $0.activationState == .foregroundActive })
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 393, height: 852)
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        controller.view.frame = window.bounds
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKeyAndVisible()
+        }
+        // The stage's first renders vend the button before it answers: press what VoiceOver
+        // reaches until it does, then let the sheet come.
+        let pressed = await HostedCondition.wait {
+            controller.view.layoutIfNeeded()
+            return HostedAccessibility.leaves(in: controller.view).first {
+                HostedAccessibility.identifier($0) == "multiview.ready"
+            }?.accessibilityActivate() == true
+        }
+        XCTAssertTrue(pressed)
+        let opened = await HostedCondition.wait {
+            controller.presentedViewController?.viewIfLoaded?.window != nil
+        }
+        XCTAssertTrue(opened)
+
+        session.tiles[1].recordingObservation = (true, Date())
+        XCTAssertTrue(session.coordinator.anyRecording)
+        let closed = await HostedCondition.wait {
+            controller.presentedViewController == nil
+                || controller.presentedViewController?.isBeingDismissed == true
+        }
+        XCTAssertTrue(closed)
     }
 
     /// SIMULATED cameras, actual session constructors and retained UIKit video owners.

@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Network
 import OpenCineCoreTestSupport
 import OpenCineHostedTestSupport
@@ -91,7 +92,7 @@ final class WatcherConnectionTests: XCTestCase {
             passcode: "", watcherID: "test-watcher", deviceName: "Test watcher")
         let failed = await waitUntil {
             client.status == .failed(
-                "Update OpenPocketCine on both devices to watch this feed.")
+                "Update the app on both devices to watch this feed.")
         }
         XCTAssertTrue(failed, "unexpected watcher status \(client.status)")
     }

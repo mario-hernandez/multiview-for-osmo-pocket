@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import AVFoundation
 import CoreBluetooth
 import CoreGraphics
@@ -553,6 +554,9 @@ final class CameraSession {
     /// Stick, mode/speed pins, pose, level, head-track targets and programmed moves.
     @ObservationIgnored private(set) lazy var gimbal = DjiAppleGimbalControl(host: self)
     var isMultiviewBorrowed = false
+    /// When this session last asked its camera to stop: the Multiview it was lent by does not take
+    /// that stop for a failure.
+    @ObservationIgnored private(set) var stopOrderedAt: Date?
     private(set) var isMultiviewControlsOnly = false
     @ObservationIgnored var multiviewControlAdmission: (() -> Bool)?
     var admitsMultiviewControl: Bool {
@@ -696,6 +700,9 @@ final class CameraSession {
             return
         }
         gimbal.endStick(cancelMove: true)
+        // While this session still has the tile's link: afterwards nobody could put the camera's
+        // own speed and tilt lock back.
+        gimbal.restorePrepNow()
         subjectTracking.stopPolling()
         tapFocus.retire()
         faceAFArmTask?.cancel()
@@ -1802,6 +1809,7 @@ final class CameraSession {
 
     private func takePhoto(suppliedAdmission admission: DJICommandAdmission?) {
         guard admission?.admits(commandOwner) ?? true else { return }
+        if status.isRecording { stopOrderedAt = Date() }
         let frame = CaptureCommand.frame(
             mode: currentShootingMode, model: connectedCamera?.model,
             isRecording: status.isRecording)
@@ -1825,6 +1833,7 @@ final class CameraSession {
 
     private func setRecording(_ start: Bool, suppliedAdmission admission: DJICommandAdmission?, onStage: (@MainActor (ControlWireEvent) -> Void)?) {
         guard admission?.admits(commandOwner) ?? true else { onStage?(.notSent); return }
+        if !start { stopOrderedAt = Date() }
         let mode = currentShootingMode
         let frame = CaptureCommand.frame(
             mode: mode, model: connectedCamera?.model, isRecording: !start)

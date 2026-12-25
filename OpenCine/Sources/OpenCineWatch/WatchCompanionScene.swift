@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(watchOS)
 import OpenCineRelay
 import SwiftUI
@@ -48,8 +49,35 @@ public struct WatchCompanionScene: Scene {
 
     public var body: some Scene {
         WatchReceiverScene(receiver: WatchSessionController()) { _ in
-            WatchMonitorView(openOnIPhone: openOnIPhone)
+            WatchCompanionView(openOnIPhone: openOnIPhone)
         }
+    }
+}
+
+/// One camera: the phone's monitor on the wrist. Several (the phone's Multiview): the group.
+struct WatchCompanionView: View {
+    @Environment(WatchSessionController.self) private var controller
+    @State private var keeper = WatchGroupKeeper()
+    let openOnIPhone: String
+
+    var body: some View {
+        Group {
+            if let group = controller.state?.group {
+                WatchGroupScreen(group: group, keeper: keeper)
+            } else {
+                WatchMonitorView(openOnIPhone: openOnIPhone)
+                    // What the group left to say, such as a Multiview closed during a take.
+                    .overlay(alignment: .center) {
+                        if let message = keeper.message {
+                            Text(message).font(.system(size: 13, weight: .medium)).foregroundStyle(.orange)
+                                .multilineTextAlignment(.center).padding(8)
+                                .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 8))
+                        }
+                    }
+            }
+        }
+        .task { await keeper.run(controller) }
+        .onChange(of: controller.state) { keeper.read(controller) }
     }
 }
 #endif

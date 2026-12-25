@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Testing
 
 @testable import OpenCineDJI
@@ -7,6 +8,21 @@ import Testing
     @Test func crc8Vectors() {
         #expect(Duml.crc8([0x55, 0x11, 0x04]) == 0x92)
         #expect(Duml.crc8([0x55, 0x33, 0x04]) == 0xC2)
+    }
+
+    // The journal ends up in shared diagnostics: a Wi-Fi password must never reach it.
+    @Test func journalHidesWiFiPasswords() throws {
+        let join = try MulticamCommands.join(ssid: "red", password: "secreto1", seq: 1)
+        #expect(Duml.journalPayload(join) == "<hidden \(join.payload.count)B>")
+        var reply = join
+        reply.cmdId = 0x0E
+        reply.payload = [0x00, 0x03, 0x61, 0x62, 0x63]
+        #expect(Duml.journalPayload(reply) == "<hidden 5B>")
+        reply.payload = [0xE0]
+        #expect(Duml.journalPayload(reply) == "E0")
+        reply.cmdId = 0x45
+        reply.payload = [0x00, 0x02, 0x01]
+        #expect(Duml.journalPayload(reply) == "00 02 01")
     }
 
     // Enter-playback (0x02/0x0C), App -> Camera, seq 0xA000 — a real Osmosis frame, byte for byte.

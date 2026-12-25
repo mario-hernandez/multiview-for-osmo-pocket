@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// Shared phone lifetime: state coalescing, source retirement, latest-frame admission, encode
@@ -98,11 +99,14 @@ import Foundation
 
     public func receiveCommand(_ data: Data, source window: UUID) -> Data {
         let unavailable = codec.result(accepted: false, isRecording: false, error: "unavailable")
-        guard source == window, activated, reachable,
-            (try? RelayWatchEnvelope.kind(data)) == .command,
-            let command = try? RelayWatchEnvelope.decode(Codec.Command.self, from: data)
+        let command: Codec.Command? =
+            (try? RelayWatchEnvelope.kind(data)) == .command
+            ? try? RelayWatchEnvelope.decode(Codec.Command.self, from: data) : nil
+        // An order to several cameras says start or stop and is checked again against them, so it
+        // stands even if the link changed while it was on its way: it did arrive.
+        guard let action = command.map(codec.action), activated,
+            action.isGroup || (reachable && source == window)
         else { return (try? RelayWatchEnvelope.encode(unavailable, kind: .result)) ?? Data() }
-        let action = codec.action(command)
         let result: Codec.Result
         if action == .resume {
             let recording = lastSentState.map(codec.isRecording) ?? false
@@ -112,7 +116,7 @@ import Foundation
         } else {
             commandSequence &+= 1
             let admission = RelayWatchCommandAdmission(
-                source: window, request: commandSequence, gate: commandGate)
+                source: source, request: commandSequence, gate: commandGate)
             result = onAdmittedCommand?(action, admission) ?? onCommand?(action) ?? unavailable
         }
         return (try? RelayWatchEnvelope.encode(result, kind: .result)) ?? Data()
@@ -220,6 +224,7 @@ import Foundation
             guard let decoded = try? RelayWatchEnvelope.decode(Codec.State.self, from: data) else {
                 return
             }
+            if let state, codec.isOlder(decoded, than: state) { return }
             if state.map(codec.sourceFacts) != codec.sourceFacts(decoded) {
                 retireWindow()
                 if codec.sourceFacts(decoded).connection == .noCamera { frame = nil }
@@ -236,10 +241,12 @@ import Foundation
     }
 
     public func send(_ action: RelayWatchAction) {
-        guard active, isReachable, !isSendingCommand,
+        // A mark never takes the place of an order: stop must go out whatever a mark is doing.
+        guard active, isReachable, action.isMark || !isSendingCommand,
             let data = try? RelayWatchEnvelope.encode(codec.command(action), kind: .command)
         else { return }
-        if action == .resume {
+        // Neither waits for its reply: the phone's next states carry the answer.
+        if action == .resume || action.isMark {
             deliver(data, { _ in }, {})
             return
         }
@@ -273,6 +280,8 @@ import Foundation
         {
             commandMessage = codec.error(result)
             if let state { self.state = codec.replacing(state, with: result) }
+        } else {
+            commandMessage = state.flatMap(codec.noAnswer)
         }
         onChange?()
     }
@@ -280,11 +289,12 @@ import Foundation
     private func retireWindow() {
         source = UUID()
         presentationRevision &+= 1
+        // An order cut short by a link change has no answer either.
+        commandMessage = pending == nil ? nil : state.flatMap(codec.noAnswer)
         pending = nil
         expiry?.cancel()
         expiry = nil
         isSendingCommand = false
-        commandMessage = nil
         onSourceRetired?(source)
     }
 }

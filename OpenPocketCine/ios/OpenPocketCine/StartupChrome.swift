@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorUI
 import OpenCineAppKit
 import OpenCineAppKitApple
@@ -62,9 +63,9 @@ extension View {
 enum StartupConnectionCopy {
     static let openSettings = "Open Settings"
     static let localNetworkDenied =
-        "OpenPocketCine needs Local Network access to reach the camera. Open Settings, turn on Local Network for OpenPocketCine, then try again."
+        "\(AppBrand.name) needs Local Network access to reach the camera. Open Settings, turn on Local Network for \(AppBrand.name), then try again."
     static let bluetoothDenied =
-        "OpenPocketCine needs Bluetooth access to find the camera. Open Settings, turn on Bluetooth for OpenPocketCine, then try again."
+        "\(AppBrand.name) needs Bluetooth access to find the camera. Open Settings, turn on Bluetooth for \(AppBrand.name), then try again."
     static let bluetoothOff =
         "Bluetooth is off. Turn it on in Control Center or Settings, then try again."
     static let bluetoothNotReady = "Bluetooth is not ready yet. Try again in a moment."

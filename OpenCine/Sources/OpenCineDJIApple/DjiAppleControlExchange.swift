@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineDJI
 
@@ -432,7 +433,7 @@ public final class DjiAppleControlExchange {
         let seq: String = if case .queued(let seq) = write { String(seq) } else { "0" }
         let frame = send.request.frame
         journal(
-            "control: \(kind) \(send.request.name) \(opcode(frame)) seq=\(seq) flags=0x\(String(frame.flags, radix: 16)) payload=\(Duml.hex(frame.payload)) via=datalink"
+            "control: \(kind) \(send.request.name) \(opcode(frame)) seq=\(seq) flags=0x\(String(frame.flags, radix: 16)) payload=\(Duml.journalPayload(frame)) via=datalink"
         )
         return write
     }
@@ -597,7 +598,7 @@ public final class DjiAppleControlExchange {
     }
     private func noteACK(_ frame: Duml.Frame, _ decision: String) {
         journal(
-            "control: ack \(opcode(frame)) seq=\(frame.seq) flags=0x\(String(frame.flags, radix: 16)) payload=\(Duml.hex(frame.payload)) decision=\(decision) reply=\(Duml.isCommandReply(frame.flags))"
+            "control: ack \(opcode(frame)) seq=\(frame.seq) flags=0x\(String(frame.flags, radix: 16)) payload=\(Duml.journalPayload(frame)) decision=\(decision) reply=\(Duml.isCommandReply(frame.flags))"
         )
     }
 }

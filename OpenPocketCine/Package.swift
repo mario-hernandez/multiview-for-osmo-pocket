@@ -1,4 +1,5 @@
 // swift-tools-version: 6.0
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import PackageDescription
 
 // The portable, UI-free, I/O-free core for OpenPocketCine: motion math, feed health and
@@ -25,8 +26,8 @@ let package = Package(
     dependencies: [
         // The OpenCine platform package: portable media math (OpenCineMedia), shared gimbal
         // motion (OpenCineMotion), the second-screen relay wire (OpenCineRelay) and the DJI
-        // protocol, wire and session code (OpenCineDJI). Sibling checkout pinned in
-        // opencine-pins.txt until OpenCine is published.
+        // protocol, wire and session code (OpenCineDJI). It is in the
+        // OpenCine folder of this repository.
         .package(path: "../OpenCine"),
     ],
     targets: [

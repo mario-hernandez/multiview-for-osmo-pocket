@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
 import CoreImage
 import CoreVideo
@@ -28,6 +29,8 @@ private struct WatchNativePreview: @unchecked Sendable {
         (@MainActor (RelayWatchCommandAdmission) -> WatchCommandResult)?
     public var onAdmittedCapture:
         (@MainActor (RelayWatchCommandAdmission) -> WatchCommandResult)?
+    /// Orders to the phone's Multiview; without one open the wrist is told to open it.
+    public var onGroupCommand: (@MainActor (WatchGroupCommand) -> WatchCommandResult)?
     public var onReachabilityChanged: (@MainActor @Sendable () -> Void)? {
         get { relay.onReachabilityChanged }
         set { relay.onReachabilityChanged = newValue }
@@ -60,12 +63,17 @@ private struct WatchNativePreview: @unchecked Sendable {
             case .capture:
                 return self?.onAdmittedCapture?(admission) ?? self?.onCapture?() ?? fallback
             case .resume: return fallback
+            case .group(let command):
+                return self?.onGroupCommand?(command)
+                    ?? WatchCommandResult(
+                        accepted: false, isRecording: false, error: WatchGroupCopy.openMultiview)
             }
         }
     }
     public var isReady: Bool { relay.isReady }
     public var hasCompanion: Bool { relay.hasCompanion }
     public func activate() { relay.activate() }
+    public func refreshLink() { relay.refreshLink() }
     public func ingestState(_ state: WatchRelayState) { relay.ingestState(state) }
     public func retireSource() { relay.retireSource() }
     public func close() { relay.close() }

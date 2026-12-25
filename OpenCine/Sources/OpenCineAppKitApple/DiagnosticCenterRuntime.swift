@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// The camera a diagnostic report describes. Unknown is `"none"`. Kotlin twin: `DiagnosticCamera`.
@@ -219,7 +220,8 @@ public struct DiagnosticCamera: Equatable, Sendable {
         public func manualReport(camera: DiagnosticCamera) -> String {
             DiagnosticReport.manualReport(
                 environment: environment(camera: camera),
-                journal: host.journal.recentLines(),
+                // The report redacts every line it is given and keeps only its last ones.
+                journal: Array(host.journal.recentLines().suffix(DiagnosticReport.journalCap)),
                 exceptions: Self.readLines(Self.exceptionsURL),
                 extras: host.incidents().reportExtras() + Self.metricKitExtras(),
                 isSafeNetwork: host.isSafeNetwork)

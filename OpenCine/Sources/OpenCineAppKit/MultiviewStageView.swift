@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
     import MonitorPresentation
     import MonitorUI
@@ -31,6 +32,11 @@
         public var record: (_ plan: RecordPlan, _ slot: Int?) async -> Void
         /// The options or settings popup closed (also on backgrounding).
         public var popupsClosed: () -> Void
+        /// One of the stage's own popups (a camera's options, the layouts, the guides) is over it
+        /// or no longer is. What the app draws over the stage steps back meanwhile.
+        public var popupChanged: (_ open: Bool) -> Void
+        /// DISP held down. Nil: DISP only answers to a tap.
+        public var holdDisplay: (() -> Void)?
 
         public init(
             openLiveView: @escaping (Int) -> Void, add: @escaping (Int) -> Void,
@@ -41,7 +47,9 @@
             recordContext: @escaping (Int?) -> MultiviewRecordContext,
             record: @escaping (RecordPlan, Int?) async -> Void,
             popupsClosed: @escaping () -> Void = {},
-            toggleFalseColor: @escaping () -> Void = {}
+            toggleFalseColor: @escaping () -> Void = {},
+            popupChanged: @escaping (Bool) -> Void = { _ in },
+            holdDisplay: (() -> Void)? = nil
         ) {
             self.openLiveView = openLiveView
             self.add = add
@@ -54,6 +62,8 @@
             self.record = record
             self.popupsClosed = popupsClosed
             self.toggleFalseColor = toggleFalseColor
+            self.popupChanged = popupChanged
+            self.holdDisplay = holdDisplay
         }
     }
 
@@ -114,6 +124,8 @@
         @State private var optionsSlot: Int?
         @State private var layoutPickerOpen = false
         @State private var guidesMenuOpen = false
+        /// This press on DISP was a hold: letting go is no tap.
+        @State private var displayHeld = false
         /// A camera being dragged onto another tile, and how far.
         @State private var tileDrag: (slot: Int, translation: CGSize)?
         @Environment(\.scenePhase) private var scenePhase
@@ -176,8 +188,10 @@
                         // Grid's selected tile carries its values between the footer columns.
                         inlineValues: overlay && arrangement == .grid,
                         // The floating View Assist palette covers the main tile's lower
-                        // left; its footer starts where the stage value row does.
-                        footerLeading: overlay ? layout.readouts.x - frame.x : 0)
+                        // left; its footer starts where the stage value row does. The other
+                        // tiles' starts past whatever lies over their edge.
+                        footerLeading: max(
+                            overlay ? layout.readouts.x - frame.x : 0, layout.footerLeading(of: frame)))
                 }
                 if !clean {
                     exitButton(size: layout.sessionControls.width)
@@ -216,12 +230,15 @@
             ) { _ in closePopups() }
             .onDisappear { closePopups() }
             .onChange(of: stageVisible) { _, visible in if !visible { closePopups() } }
+            .onChange(of: popupOpen) { _, open in actions.popupChanged(open) }
             // A removed camera takes its options with it.
             .onChange(of: optionsSlot.map { tiles.indices.contains($0) && tiles[$0] != nil }) {
                 _, open in
                 if open == false { closePopups() }
             }
         }
+
+        private var popupOpen: Bool { optionsSlot != nil || layoutPickerOpen || guidesMenuOpen }
 
         private func closePopups() {
             optionsSlot = nil
@@ -634,7 +651,11 @@
 
         private var displayButton: some View {
             Button {
-                presentation.clean.toggle()
+                if displayHeld {
+                    displayHeld = false
+                } else {
+                    presentation.clean.toggle()
+                }
             } label: {
                 VStack(spacing: 4) {
                     Text("DISP", bundle: .module).font(MonitorTheme.font(12, weight: .bold)).tracking(0.4)
@@ -650,6 +671,7 @@
             .foregroundStyle(clean ? .white : MonitorTheme.muted).buttonStyle(.plain)
             .accessibilityLabel(localized("Change display mode")).accessibilityValue(clean ? localized("Clean") : localized("Live"))
             .accessibilityIdentifier("multiview.display")
+            .modifier(MultiviewHold(held: $displayHeld, action: actions.holdDisplay))
         }
 
         private func exitButton(size: CGFloat) -> some View {
@@ -1088,7 +1110,7 @@
                         }
                         HStack(spacing: 6) {
                             battery
-                            Text(tile.storage)
+                            Text(tile.storage).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .font(MonitorTheme.font(compact ? 7.5 : 9, weight: .medium))
                         if compact, let timecode = tile.timecode {
@@ -1388,7 +1410,9 @@
 
     /// Record on every camera, or on one (`single`, its name). With confirmation on, the
     /// dialog holds the plan the operator saw; any change to it (`MultiviewRecordContext`)
-    /// dismisses the dialog, and the approved plan is checked again before it runs.
+    /// dismisses the dialog, and the approved plan is checked again before it runs. A start that
+    /// meets something red always asks, and says what; a stop never takes one press more. A press
+    /// that ends without sending anything says so (`MultiviewRecordPress.dropped`).
     public struct MultiviewRecordAction<Label: View>: View {
         let confirmationEnabled: Bool
         var single: String?
@@ -1399,9 +1423,14 @@
         @Environment(\.scenePhase) private var scenePhase
         @State private var approvalRevision = UUID()
         @State private var showingConfirmation = false
+        @State private var showingBlocked = false
         private struct Approval {
             let id = UUID()
             let context: MultiviewRecordContext
+            /// What was red when it was pressed, as shown.
+            var warnings: [String] = []
+            /// The cameras this stop could start instead.
+            var missing: MultiviewMissingCameras?
         }
         @State private var pending: Approval?
 
@@ -1420,20 +1449,35 @@
         public var body: some View {
             // One plan per render for the modifiers; the tap and the confirmation re-read it.
             let now = context()
-            return Button {
-                let current = context()
-                guard stageVisible, current.canConfirm else { return }
-                if confirmationEnabled {
-                    pending = Approval(context: current)
-                    showingConfirmation = true
-                } else {
-                    perform(current)
-                }
-            } label: {
+            return Button(action: press) {
                 label()
             }
-            .disabled(!stageVisible || !now.canConfirm)
+            .disabled(!stageVisible || !(now.canConfirm || now.canExplain))
             .accessibilityHint(now.refusal ?? "")
+            .alert(alertTitle(now), isPresented: $showingBlocked) {
+                if let approved = pending, approved.context.canConfirm {
+                    Button(localized("Record anyway")) {
+                        guard pending?.id == approved.id else { return }
+                        pending = nil
+                        perform(approved.context)
+                    }
+                }
+                if let approved = pending, let subset = approved.context.subset {
+                    Button(
+                        now.stopping
+                            ? localized("Stop the \(subset.targets.count) that answer")
+                            : localized("Record with the \(subset.targets.count) ready"),
+                        role: now.stopping ? .destructive : nil
+                    ) {
+                        guard pending?.id == approved.id else { return }
+                        pending = nil
+                        performSubset(approved.context)
+                    }
+                }
+                Button(localized("Cancel"), role: .cancel) { pending = nil }
+            } message: {
+                Text((now.blockers + (pending?.warnings ?? [])).joined(separator: "\n"))
+            }
             .confirmationDialog(
                 now.prompt ?? now.question(single: single != nil), isPresented: $showingConfirmation,
                 titleVisibility: .visible
@@ -1444,24 +1488,111 @@
                         pending = nil
                         perform(approved.context)
                     }
+                    // Second, so Stop stays where it always was.
+                    if let missing = approved.missing {
+                        Button(missing.title) {
+                            guard pending?.id == approved.id else { return }
+                            pending = nil
+                            performMissing(missing)
+                        }
+                    }
                 }
                 Button(localized("Cancel"), role: .cancel) { pending = nil }
             } message: {
-                Text(single ?? MultiviewRecordContext.groupNote)
+                Text(confirmationNote)
             }
-            .onChange(of: now) { _, _ in retireApproval() }
+            .onChange(of: now) { _, _ in retireApproval(telling: true) }
             .onChange(of: stageVisible) { _, visible in if !visible { retireApproval() } }
-            .onChange(of: scenePhase) { _, phase in if phase != .active { retireApproval() } }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { retireApproval(telling: true) }
+            }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
-                retireApproval()
+                retireApproval(telling: true)
             }
             .onDisappear { retireApproval() }
         }
 
-        private func retireApproval() {
+        private func alertTitle(_ now: MultiviewRecordContext) -> String {
+            guard now.canExplain else { return localized("Record like this?") }
+            return now.stopping
+                ? localized("Not every camera can stop") : localized("Not every camera can record")
+        }
+
+        private var confirmationNote: String {
+            var lines = [single ?? MultiviewRecordContext.groupNote]
+            lines += pending?.missing?.warnings ?? []
+            return lines.joined(separator: "\n")
+        }
+
+        private func press() {
+            guard stageVisible else { return }
+            let current = context()
+            if current.canExplain {
+                // Never a dead button: say which camera blocks the press, and offer the rest.
+                pending = Approval(
+                    context: current,
+                    warnings: current.subset.map { current.press.warnings($0) } ?? [])
+                showingBlocked = true
+                return
+            }
+            guard current.canConfirm else {
+                current.press.dropped()
+                return
+            }
+            let warnings = current.stopping ? [] : current.press.warnings(current.plan)
+            if !warnings.isEmpty {
+                pending = Approval(context: current, warnings: warnings)
+                showingBlocked = true
+            } else if confirmationEnabled {
+                pending = Approval(
+                    context: current, missing: current.stopping ? current.press.missing() : nil)
+                showingConfirmation = true
+            } else {
+                perform(current)
+            }
+        }
+
+        /// The question closes by itself. The operator is told when one was still on screen: the
+        /// answer never came, so nothing was sent. It is the press on screen that tells it: the
+        /// button may do the opposite by now.
+        private func retireApproval(telling: Bool = false) {
+            if telling, let approved = pending, showingConfirmation || showingBlocked {
+                approved.context.press.dropped()
+            }
             approvalRevision = UUID()
             pending = nil
             showingConfirmation = false
+            showingBlocked = false
+        }
+
+        /// The same press for the cameras that can take it, only while they are the ones shown.
+        private func performSubset(_ approved: MultiviewRecordContext) {
+            let revision = approvalRevision
+            Task { @MainActor in
+                let current = context()
+                guard stageVisible, approvalRevision == revision, approved == current,
+                    current.canExplain, let subset = current.subset
+                else {
+                    approved.press.dropped()
+                    return
+                }
+                await record(subset)
+            }
+        }
+
+        /// Starts the cameras named on the button, only while they are still the ones missing.
+        private func performMissing(_ approved: MultiviewMissingCameras) {
+            let revision = approvalRevision
+            Task { @MainActor in
+                let press = context().press
+                guard stageVisible, approvalRevision == revision,
+                    let missing = press.missing(), missing.entries == approved.entries
+                else {
+                    press.dropped()
+                    return
+                }
+                await record(missing.plan)
+            }
         }
 
         private func perform(_ approved: MultiviewRecordContext) {
@@ -1469,7 +1600,11 @@
             Task { @MainActor in
                 let current = context()
                 guard stageVisible, approvalRevision == revision,
-                    approved == current, current.canConfirm else { return }
+                    approved == current, current.canConfirm
+                else {
+                    approved.press.dropped()
+                    return
+                }
                 await record(approved.plan)
             }
         }
@@ -1658,6 +1793,28 @@
             .accessibilityValue(
                 localized(
                     "Left \(MonitorAudioReadout.label(levels.left.level)) dBFS, right \(MonitorAudioReadout.label(levels.right.level)) dBFS"))
+        }
+    }
+
+    /// A press held down on a button that also answers to a tap. Without an `action` the button is
+    /// left as it is.
+    private struct MultiviewHold: ViewModifier {
+        @Binding var held: Bool
+        let action: (() -> Void)?
+
+        func body(content: Content) -> some View {
+            if let action {
+                content.simultaneousGesture(
+                    LongPressGesture(minimumDuration: 0.6)
+                        // The finger goes down: whatever the last press was is over.
+                        .onChanged { _ in held = false }
+                        .onEnded { _ in
+                            held = true
+                            action()
+                        })
+            } else {
+                content
+            }
         }
     }
 #endif

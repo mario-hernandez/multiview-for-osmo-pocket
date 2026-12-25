@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import MonitorPresentation
 import Observation
@@ -85,13 +86,15 @@ public struct MultiviewStagePreferences: Codable, Equatable, Sendable {
     public var falseColor: Bool
     /// AUDIO: a meter on every tile with levels. On by default: a dead B-cam mic shows at once.
     public var audioMeters: Bool
+    /// How long the next take is meant to last, in minutes: what «Ready?» measures cards against.
+    public var plannedMinutes: Int
 
     public init(
         layout: MultiviewStageLayout = .centerStage, selected: Int = 0, fill: Bool = false,
         clean: Bool = false, toolsExpanded: Bool = false, toolUsage: MonitorToolUsage = .init(),
         order: [Int] = [], guides: Bool = false, guideRatios: Set<MonitorGuideAspect> = [.cinema],
         guideFamily: MonitorGuideFamily = .film, guideMask: Bool = false, falseColor: Bool = false,
-        audioMeters: Bool = true
+        audioMeters: Bool = true, plannedMinutes: Int = 60
     ) {
         self.layout = layout
         self.selected = selected
@@ -106,11 +109,13 @@ public struct MultiviewStagePreferences: Codable, Equatable, Sendable {
         self.guideMask = guideMask
         self.falseColor = falseColor
         self.audioMeters = audioMeters
+        self.plannedMinutes = plannedMinutes
     }
 
     private enum CodingKeys: String, CodingKey {
         case layout, selected, fill, clean, toolsExpanded, toolUsage, order
         case guides, guideRatios, guideFamily, guideMask, falseColor, audioMeters
+        case plannedMinutes
     }
 
     public init(from decoder: Decoder) throws {
@@ -134,6 +139,7 @@ public struct MultiviewStagePreferences: Codable, Equatable, Sendable {
         guideMask = try values.decodeIfPresent(Bool.self, forKey: .guideMask) ?? false
         falseColor = try values.decodeIfPresent(Bool.self, forKey: .falseColor) ?? false
         audioMeters = try values.decodeIfPresent(Bool.self, forKey: .audioMeters) ?? true
+        plannedMinutes = try values.decodeIfPresent(Int.self, forKey: .plannedMinutes) ?? 60
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -151,6 +157,7 @@ public struct MultiviewStagePreferences: Codable, Equatable, Sendable {
         try values.encode(guideMask, forKey: .guideMask)
         try values.encode(falseColor, forKey: .falseColor)
         try values.encode(audioMeters, forKey: .audioMeters)
+        try values.encode(plannedMinutes, forKey: .plannedMinutes)
     }
 }
 
@@ -255,6 +262,14 @@ public final class MultiviewStageState {
         set {
             var next = preferences
             next.audioMeters = newValue
+            update(next)
+        }
+    }
+    public var plannedMinutes: Int {
+        get { preferences.plannedMinutes }
+        set {
+            var next = preferences
+            next.plannedMinutes = newValue
             update(next)
         }
     }
@@ -369,6 +384,7 @@ public final class MultiviewStageState {
     private func normalized(_ value: MultiviewStagePreferences) -> MultiviewStagePreferences {
         var next = value
         next.selected = min(slotCount - 1, max(0, next.selected))
+        next.plannedMinutes = min(600, max(1, next.plannedMinutes))
         // Slot order is stored as no order, so a stage nobody rearranged keeps saving the same.
         let order = MultiviewPresentationLayout.positions(next.order, slots: slotCount)
         next.order = order == Array(0..<slotCount) ? [] : order

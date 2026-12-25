@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import OpenCineAppKitApple
 import AVFoundation
 import MonitorPresentation
@@ -63,6 +64,7 @@ struct MultiviewView: View {
         let session = owner.session(model)
         MultiviewScreen(coordinator: session.coordinator, host: session, startsSession: startsSession)
             .environment(\.multiviewReviewPictures, reviewPictures)
+            .task { await model.runWrist(session) }
     }
 }
 
@@ -77,6 +79,14 @@ extension MultiviewSession: MultiviewScreenHost {
     var confirmsRecord: Bool { appModel?.recordConfirmationEnabled ?? true }
     var editsCameraSettings: Bool { true }
     var appliesAutoLUT: Bool { true }
+    /// `cam_audio_status_v2`: every tile shows the levels its camera reports.
+    var reportsAudioLevels: Bool { true }
+
+    func matchPanel(close: @escaping () -> Void) -> MultiviewMatchPanel {
+        MultiviewMatchPanel(session: self, close: close)
+    }
+
+    func allPanel() -> MultiviewAllPanel { MultiviewAllPanel(session: self) }
 
     func lutChanged(slot: Int) { tiles[slot].updateLUT() }
 

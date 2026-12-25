@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineCore
 import OpenCineAppKit
@@ -12,6 +13,8 @@ import OpenCineDJIApple
 /// second command pump: settings still go through the editor's borrowed `CameraSession`.
 @MainActor final class MultiviewTileControl: DJIControlPort {
     weak var tile: MultiviewSession.Tile?
+    /// This camera's lines in the log, each with its letter.
+    let journal = MultiviewTileJournal()
     /// Puts a frame on the tile's link: its sequence, or `nil` when it never left the phone.
     /// Tests replace it; production uses the tile's own driver.
     var transmit: (DjiAppleDatalink, Duml.Frame) -> UInt16? = { driver, frame in
@@ -45,6 +48,9 @@ import OpenCineDJIApple
         guard let tile else { return .notLinked }
         if tile.recovering { return .recovering }
         if tile.connecting { return .connecting(.negotiating) }
+        #if DEBUG
+            if MultiviewUIReview.camerasAnswer { return .ready }
+        #endif
         // A driver-internal rebuild stays `.ready`: the send itself reports it as not sent,
         // and the settings editor keeps its own rebuild check, as before.
         return tile.driver != nil && tile.controlHost != nil ? .ready : .notLinked
@@ -94,6 +100,23 @@ import OpenCineDJIApple
         }
         let clock = clock
         let window = confirmationWindow
+        let transmit = transmit
+        let order = MultiviewRecordOrder(
+            start: start, frame: frame, first: seq, clock: clock,
+            send: { [weak tile] in
+                guard let tile, tile.driver === driver else { return nil }
+                tile.log("multiview: record order repeated active=\(start)")
+                return transmit(driver, frame)
+            },
+            answer: { [weak tile] seq in
+                guard let reply = tile?.responses[seq], reply.cmdSet == frame.cmdSet,
+                    reply.cmdId == frame.cmdId
+                else { return nil }
+                return reply.payload
+            },
+            reported: { [weak tile] in
+                tile?.recordReport.flatMap { $0.receivedAt > sent ? $0.recording : nil }
+            })
         tile.recordingBusy = true
         tile.recordingNote = RecordAll.waiting
         onStage?(.sent)
@@ -101,19 +124,14 @@ import OpenCineDJIApple
             let outcome = await MultiviewRecordConfirmation.wait(
                 start: start, sentAt: sent, window: window, clock: clock,
                 current: { tile?.driver === driver },
-                reply: {
-                    guard let reply = tile?.responses[seq], reply.cmdSet == frame.cmdSet,
-                        reply.cmdId == frame.cmdId
-                    else { return nil }
-                    return reply.payload == [0]
-                },
+                reply: { order.poll() },
                 report: { tile?.recordReport },
                 acknowledged: { onStage?(.acknowledged) })
             guard tile?.driver === driver else { return }
             tile?.recordingBusy = false
             switch outcome {
             case .confirmed:
-                ControlLiveLog.line("multiview: station recording confirmed active=\(start)")
+                tile?.log("multiview: station recording confirmed active=\(start)")
                 onStage?(.confirmed)
             case .refused: onStage?(.refused)
             case .unconfirmed: onStage?(.unconfirmed)
@@ -122,7 +140,50 @@ import OpenCineDJIApple
     }
 }
 
+/// One tile's way into `control-live.log`: its lines, and its link's, begin with the letter the
+/// stage shows on it (`[B] multiview: repair…`). The link writes from its own queues.
+final class MultiviewTileJournal: @unchecked Sendable {
+    /// The link asks for the picture's flip once a second and writes three lines about it: with
+    /// three cameras they would fill the log in half an hour. One in ten seconds is enough.
+    static let flipEvery: TimeInterval = 10
+
+    private let write: @Sendable (String) -> Void
+    private let lock = NSLock()
+    private var letter: String?
+    private var flipAt = Date.distantPast
+
+    init(write: @escaping @Sendable (String) -> Void = { ControlLiveLog.line($0) }) {
+        self.write = write
+    }
+
+    /// The letter from now on. A camera that changes it says so once.
+    func follow(_ next: String?) {
+        let before: String? = lock.withLock {
+            defer { letter = next }
+            return letter
+        }
+        if let before, let next, before != next { write("multiview: camera \(before) is now \(next)") }
+    }
+
+    func line(_ text: String, at now: Date = Date()) {
+        let tagged: String? = lock.withLock {
+            if text.hasPrefix("flip: "), !text.hasPrefix("flip: skip") {
+                guard now.timeIntervalSince(flipAt) >= Self.flipEvery else { return nil }
+                flipAt = now
+            }
+            return letter.map { "[\($0)] \(text)" } ?? text
+        }
+        if let tagged { write(tagged) }
+    }
+}
+
 extension MultiviewSession.Tile {
+    /// A line of this camera's in the log.
+    func log(_ text: String) {
+        controlPort.journal.follow(letter)
+        controlPort.journal.line(text)
+    }
+
     /// Stable multicam slot: the tile's own identity, kept through layout, staging and rotation.
     var entryID: MonitorEntryID { MonitorEntryID(id) }
 

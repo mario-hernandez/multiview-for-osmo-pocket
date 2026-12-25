@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
 import MonitorPresentation
 import UIKit
@@ -45,7 +46,7 @@ open class PhysicalNavigationTests: SharedAppUITestCase {
             XCTAssertTrue(app.frame.contains(report.frame))
             capturePairingScreen("pairing-support-\(orientation.rawValue)")
             report.tap()
-            XCTAssertTrue(app.textViews["What happened?"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["support.report.copy"].waitForExistence(timeout: 5))
             capturePairingScreen("pairing-report-form-\(orientation.rawValue)")
             app.buttons["Close"].firstMatch.tap()
             XCTAssertTrue(report.waitForExistence(timeout: 5))
@@ -98,21 +99,8 @@ open class PhysicalNavigationTests: SharedAppUITestCase {
         attach(app, "support-diagnostic-options")
         app.buttons["support.diagnostics.disclosure"].tap()
         app.buttons["support.report.open"].tap()
-        XCTAssertTrue(app.textViews["What happened?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["support.report.copy"].waitForExistence(timeout: 5))
         attach(app, "support-native-form")
-        let addImages = app.buttons["support.report.images.add"]
-        for _ in 0..<3 where !addImages.isHittable { app.swipeUp() }
-        XCTAssertTrue(addImages.isHittable)
-        attach(app, "support-image-options")
-        addImages.tap()
-        let cancelPicker = app.buttons["Cancel"].firstMatch
-        XCTAssertTrue(cancelPicker.waitForExistence(timeout: 10))
-        cancelPicker.tap()
-        XCTAssertTrue(addImages.waitForExistence(timeout: 5))
-        let send = app.buttons["support.report.send"]
-        for _ in 0..<3 where !send.exists { app.swipeUp() }
-        XCTAssertTrue(send.exists)
-        XCTAssertFalse(send.isEnabled)
         app.buttons["Close"].firstMatch.tap()
         app.buttons["READ"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Privacy"].firstMatch.waitForExistence(timeout: 5))

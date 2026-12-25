@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// Persistent camera slots (four unless the stage has more) and the approved Multiview chrome.
@@ -47,6 +48,8 @@ public struct MultiviewPresentationLayout: Equatable, Sendable {
     public let record: MonitorRect
     public let portrait: Bool
     public let tablet: Bool
+    /// A phone held sideways has a camera cutout at the middle of one of its short edges.
+    public let hasCutout: Bool
     public let controlCellSize: Double
     public let sessionControlsHorizontal: Bool
     /// Landscape stages mount Live View's horizontal View Assist palette.
@@ -97,6 +100,7 @@ public struct MultiviewPresentationLayout: Equatable, Sendable {
             : live.display
 
         let cutout = max(0, max(safeArea.leading, safeArea.trailing))
+        hasCutout = !tablet && !portrait && cutout > 0
         let headerTop = (portrait || banded ? max(0, safeArea.top) : 0) + 12 + inset
         // Portrait Exit and Wi-Fi share the native button size in the top-left
         // corner, at Live View's portrait corner row (beside the island on

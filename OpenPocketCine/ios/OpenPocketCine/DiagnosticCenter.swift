@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import class OpenCineCore.LocalVPNNotice
 import OpenCineAppKit
@@ -13,7 +14,7 @@ final class DiagnosticCenter: DiagnosticCenterRuntime {
     private init() {
         super.init(
             host: .init(
-                product: "OpenPocketCine", subsystem: "com.opencapture.openpocketcine",
+                product: AppBrand.name, subsystem: "com.opencapture.openpocketcine",
                 journal: ControlLiveLog, redact: { DJICameraNetwork.redact($0) },
                 isSafeNetwork: { DJICameraNetwork.isAccessPoint($0) }, incidents: { AppDiagnostics.incidents },
                 localNetwork: { LocalNetworkAccess.status.rawValue },

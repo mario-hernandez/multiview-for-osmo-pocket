@@ -1,9 +1,11 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import Testing
 
 /// The app shell builds on Core, Multicam and the shared UI only: never an integration or an app
 /// (AGENTS.md boundaries). Brand names and mutable globals are checked with the shared UI rules
-/// (`SharedUIRulesTests`). Kotlin mirror: `AppKitRulesTest`.
+/// (`SharedUIRulesTests`). Kotlin mirror: `AppKitRulesTest`. One exception, by file: the wrist's view of
+/// the stage speaks the watch's own value types (`OpenCineRelay`, portable, on Core only).
 struct AppKitRules {
     @Test func appKitImportsNoIntegrationOrApp() throws {
         let root = URL(fileURLWithPath: #filePath)
@@ -29,13 +31,15 @@ struct AppKitRules {
             let text = try String(contentsOf: file, encoding: .utf8)
             for line in text.split(separator: "\n").map({ $0.trimmingCharacters(in: .whitespaces) })
             where line.hasPrefix("import ") {
-                #expect(allowed.contains(String(line.dropFirst("import ".count))), "\(file.lastPathComponent): \(line)")
+                let module = String(line.dropFirst("import ".count))
+                let wrist = file.lastPathComponent == "MultiviewCoordinator+Wrist.swift" && module == "OpenCineRelay"
+                #expect(wrist || allowed.contains(module), "\(file.lastPathComponent): \(line)")
             }
         }
         let manifest = try String(contentsOf: root.appending(path: "Package.swift"), encoding: .utf8)
         let target = try #require(manifest.firstMatch(of: #/\.target\(\s*name: "OpenCineAppKit",\s*dependencies: \[([^\]]*)\]/#))
         let dependencies = target.1.split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: ["\""]) }
-        #expect(!dependencies.isEmpty && Set(dependencies).isSubset(of: allowed))
+        #expect(!dependencies.isEmpty && Set(dependencies).isSubset(of: allowed.union(["OpenCineRelay"])))
     }
 
     /// The Apple composition layer sits above the app shell and the Apple runtimes only: never an

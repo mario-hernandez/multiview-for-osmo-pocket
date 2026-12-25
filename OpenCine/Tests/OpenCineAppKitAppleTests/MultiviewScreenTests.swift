@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
 import MonitorPresentation
 import MonitorUI
@@ -92,6 +93,51 @@ import UIKit
             #expect(rail, "Shown: \(window.labels()) \(window.identifiers())")
         }
     }
+
+    @Test func allComesBeforeTheCamerasAndGivesWayWhenOneIsLeft() async throws {
+        #expect(await HostedAccessibility.awaitRuntime())
+        let stage = ScreenFixture()
+        let c = stage.coordinator
+        c.members[0].camera = FakeStationCamera(name: "Wide")
+        c.members[2].camera = FakeStationCamera(name: "Side")
+        stage.screenHost.setsAllCameras = true
+        let window = stage.settings(initialSlot: 2)
+        defer { window.close() }
+        let all = await window.element {
+            HostedAccessibility.identifier($0) == "multiview.settings.camera.all"
+        }
+        let tab = try #require(all, "Shown: \(window.identifiers())")
+        #expect(tab.accessibilityLabel == "All")
+        #expect(stage.screenHost.opened == [2], "it still opens on the chosen camera")
+        #expect(!window.labels().contains("The light of all"))
+
+        window.activate(tab)
+        let shown = await HostedCondition.wait { window.labels().contains("The light of all") }
+        #expect(shown, "Shown: \(window.labels())")
+        #expect(stage.screenHost.closed > 0, "no camera's editor stays open under it")
+        #expect(window.identifiers().contains("multiview.settings.camera.0"))
+
+        // One camera leaves: its page for several gives way to the one that is left.
+        c.members[2].camera = nil
+        let left = await HostedCondition.wait { stage.screenHost.opened == [2, 0] }
+        #expect(left, "Opened: \(stage.screenHost.opened)")
+        #expect(!window.identifiers().contains("multiview.settings.camera.all"))
+        #expect(!window.labels().contains("The light of all"))
+    }
+
+    @Test func aHostThatDoesNotSetThemAllOffersNoSuchTab() async throws {
+        #expect(await HostedAccessibility.awaitRuntime())
+        let stage = ScreenFixture()
+        stage.coordinator.members[0].camera = FakeStationCamera(name: "Wide")
+        stage.coordinator.members[2].camera = FakeStationCamera(name: "Side")
+        let window = stage.settings(initialSlot: 0)
+        defer { window.close() }
+        let first = await window.element {
+            HostedAccessibility.identifier($0) == "multiview.settings.camera.0"
+        }
+        #expect(first != nil)
+        #expect(!window.identifiers().contains("multiview.settings.camera.all"))
+    }
 }
 
 /// A screen host of plain views.
@@ -99,10 +145,14 @@ import UIKit
 private final class PlainScreenHost: MultiviewScreenHost {
     var state: MultiviewCameraSettingsState?
     var opened: [Int] = []
+    var closed = 0
+    var setsAllCameras = false
 
     var editsCameraSettings: Bool { true }
     var appliesAutoLUT: Bool { true }
     func openCameraSettings(slot: Int) { opened.append(slot) }
+    func closeEditors() { closed += 1 }
+    func allPanel() -> some View { Text(verbatim: "The light of all") }
     func cameraSettings(slot: Int) -> MultiviewCameraSettingsState? { state }
     func picture(slot: Int, fill: Bool) -> some View { Color.black }
     func backdrop(
@@ -141,6 +191,14 @@ private final class ScreenFixture {
             journal: MultiviewJournalStorage(load: { nil }, save: { _ in true }),
             networks: MultiviewNetworkStorage(password: { _, _ in nil }, save: { _ in }))
         coordinator.host = screenHost
+    }
+
+    /// The settings popup, opened on `initialSlot`.
+    func settings(initialSlot: Int) -> HostedWindow {
+        host(
+            MultiviewCameraSettingsPanel(
+                coordinator: coordinator, host: screenHost, initialSlot: initialSlot,
+                viewport: CGSize(width: 402, height: 874), safeArea: EdgeInsets(), close: {}))
     }
 
     func host(_ view: some View) -> HostedWindow {

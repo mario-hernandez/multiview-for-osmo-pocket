@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorPresentation
 import OpenCineAppKit
 import OpenCineCore
@@ -136,12 +137,12 @@ import XCTest
         XCTAssertTrue(model.isProblemReportPresented, "The root report survives the session ending")
     }
 
-    /// In-app privacy matches the website (2026-10-16): it reads the shared reliability paragraph,
-    /// which names the random install identifier deleted on opt-out.
-    func testPrivacyReadsTheSharedReliabilityParagraph() throws {
+    /// This version sends no reports, and its privacy page says so instead of the shared paragraph.
+    func testPrivacySaysThatNothingIsSent() throws {
         guard case .text(let privacy) = MonitorLegalDocuments.app.privacy else { return XCTFail("privacy is bundled text") }
-        XCTAssertTrue(privacy.contains(MonitorSettingsCopy.reliabilityReportsPrivacy))
-        XCTAssertTrue(privacy.contains("install identifier"))
+        XCTAssertTrue(privacy.contains("it sends no reports of any kind"))
+        XCTAssertFalse(privacy.contains(MonitorSettingsCopy.reliabilityReportsPrivacy))
+        XCTAssertFalse(AppDiagnostics.reporting.isAvailable, "there is nowhere to send a report to")
     }
 
     func testAMissingBundledPageSaysSoInsteadOfShowingAnEmptyPage() async throws {

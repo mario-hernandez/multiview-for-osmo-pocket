@@ -1,8 +1,10 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineAppKit
 import OpenCineCore
 import OpenCineCoreTestSupport
 import OpenCineMulticam
+import OpenCineRelay
 import Testing
 
 /// The shared Multiview coordinator against fake seams: the behaviors OpenPocketCine's session
@@ -576,6 +578,245 @@ import Testing
         #expect(c.groupRecordingNote == "1 of 2 confirmed · check camera tiles")
         #expect(!c.groupRecordingBusy)
         c.stop()
+    }
+
+    /// Three cameras live on the stage, each reporting idle.
+    @available(macOS 14, *)
+    private func threeCameras(_ stage: Fixture) async -> MultiviewCoordinator<FakeMemberLink> {
+        await stage.configure()
+        for (slot, name) in ["Camera A", "Camera B", "Camera C"].enumerated() {
+            let camera = FakeStationCamera(name: name)
+            stage.links[slot].place(camera, at: "192.168.1.1\(slot + 2)")
+            await stage.coordinator.add(camera, slot: slot)
+            await stage.links[slot].fakeSession.cameraReportsStatus()
+            await stage.links[slot].fakeSession.setLiveViewReady(true)
+            await stage.links[slot].syncSnapshot()
+        }
+        return stage.coordinator
+    }
+
+    /// What the three cameras report about their takes, on both of a link's paths.
+    @available(macOS 14, *)
+    private func report(_ recording: [Bool], _ stage: Fixture) async {
+        for (slot, state) in recording.enumerated() {
+            stage.links[slot].recordReport = MultiviewRecordReport(
+                recording: state, receivedAt: stage.clock.date)
+            await stage.links[slot].fakeSession.cameraReportsRecording(state)
+            await stage.links[slot].syncSnapshot()
+        }
+    }
+
+    @available(macOS 14, *)
+    @Test func aBlockedGroupPressNamesTheCameraAndOffersTheOthers() async {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        #expect(c.recordContext(slot: nil).canConfirm)
+        #expect(c.recordContext(slot: nil).blockers.isEmpty)
+
+        await stage.links[1].fakeSession.cameraReportsRecording(nil)
+        await stage.links[1].syncSnapshot()
+        let blocked = c.recordContext(slot: nil)
+        #expect(!blocked.canConfirm, "strict stays the default")
+        #expect(blocked.canExplain)
+        #expect(blocked.blockers == ["B · Camera B: not reporting whether it is recording"])
+        #expect(
+            blocked.subset?.targets.flatMap(\.entries)
+                == [c.members[0].entryID, c.members[2].entryID])
+        #expect(!c.recordContext(slot: 1).canExplain, "one camera's own option says it itself")
+        c.stop()
+    }
+
+    @available(macOS 14, *)
+    @Test func aCameraThatStopsDuringTheTakeIsNamedAndOnlyItIsStartedAgain() async throws {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        await report([true, true, true], stage)
+        try await stage.tick(.seconds(1))
+        await until { c.recordWatch.isWatching }
+        #expect(c.recordAlerts.isEmpty)
+        #expect(!c.canRecordMissing)
+
+        for _ in 0..<3 {
+            await report([true, false, true], stage)
+            try await stage.tick(.seconds(1))
+            try await stage.clock.waitForSleeps(1)
+        }
+        await until { !c.recordAlerts.isEmpty }
+        #expect(c.recordAlerts.map(\.text) == ["B · Camera B has stopped recording"])
+        #expect(c.canRecordMissing)
+        #expect(c.recordMissingPlan.targets.flatMap(\.entries) == [c.members[1].entryID])
+        #expect(c.recordPlan(slot: nil).direction == .stop, "the group button would stop the others")
+
+        c.acknowledgeRecordAlert(c.members[1].entryID)
+        #expect(c.recordAlerts.isEmpty)
+        c.stop()
+    }
+
+    // MARK: The wrist
+
+    @available(macOS 14, *)
+    @Test func theWristStartsAndStopsEveryCameraWithSeparateOrders() async throws {
+        let stage = Fixture()
+        #expect(stage.coordinator.wristCommand(.startAll).error == WatchGroupCopy.openPhone, "the stage is not open")
+        stage.coordinator.start()
+        #expect(stage.coordinator.wristCommand(.startAll).error == WatchGroupCopy.noCameras)
+        let c = await threeCameras(stage)
+        await report([false, false, false], stage)
+        try await stage.tick(.seconds(1))
+        await until { c.wristGroup().cameras.allSatisfy { $0.recording == false } }
+        let idle = c.wristGroup()
+        #expect(idle.cameras.map(\.id) == ["A", "B", "C"])
+        #expect(idle.cameras.map(\.name) == ["Camera A", "Camera B", "Camera C"])
+        #expect(idle.press == .all && !idle.stops && idle.ready == 3 && idle.rollingSince == nil)
+
+        let early = c.wristCommand(.stopAll)
+        #expect(!early.accepted && early.error == WatchGroupCopy.alreadyStopped, "a late stop never starts")
+        #expect(c.wristCommand(.startMissing).error == WatchGroupCopy.noneRolling)
+        #expect(!c.groupRecordingBusy)
+
+        #expect(c.wristCommand(.startAll) == WatchCommandResult(accepted: true, isRecording: false, error: nil))
+        await until { c.groupRecordingBusy }
+        #expect(c.wristGroup().press == .waiting)
+        #expect(c.wristCommand(.startAll).error == WatchGroupCopy.waiting, "a second tap waits for the first")
+        await untilAsync {
+            var sent = 0
+            for link in stage.links.prefix(3) where await !link.fakeSession.wire.isEmpty { sent += 1 }
+            return sent == 3
+        }
+        for link in stage.links.prefix(3) { await link.fakeSession.advance(by: .seconds(1)) }
+        await until { !c.groupRecordingBusy }
+
+        await report([true, true, true], stage)
+        try await stage.tick(.seconds(1))
+        await until { c.wristGroup().cameras.allSatisfy { $0.recording == true } }
+        let rolling = c.wristGroup(previous: idle)
+        #expect(rolling.stops && rolling.press == .all && rolling.rollingSince != nil)
+        #expect(c.wristCommand(.startAll).error == WatchGroupCopy.alreadyRolling, "a repeated start never stops")
+        #expect(c.wristCommand(.stopAll).accepted)
+        await until { c.groupRecordingBusy }
+        c.stop()
+    }
+
+    @available(macOS 14, *)
+    @Test func theWristNamesTheBlockedCameraAndGoesOnOnlyWhenAsked() async throws {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        await report([false, false, false], stage)
+        try await stage.tick(.seconds(1))
+        await stage.links[1].fakeSession.cameraReportsRecording(nil)
+        await stage.links[1].syncSnapshot()
+        let group = c.wristGroup()
+        #expect(group.press == .some && group.ready == 2)
+        #expect(group.cameras.map(\.block) == [nil, .unknown, nil])
+        #expect(c.wristCommand(.startAll).error == "B: sin datos", "all means all")
+        #expect(!c.groupRecordingBusy)
+        #expect(c.wristCommand(.startReady).accepted)
+        await until { c.groupRecordingBusy }
+        await untilAsync {
+            let a = await stage.links[0].fakeSession.wire
+            let d = await stage.links[2].fakeSession.wire
+            return !a.isEmpty && !d.isEmpty
+        }
+        #expect(await stage.links[1].fakeSession.wire.isEmpty, "the blocked camera is never commanded")
+        c.stop()
+    }
+
+    @available(macOS 14, *)
+    @Test func aWristStopReachesTheCamerasThatAnswer() async throws {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        await report([true, true, true], stage)
+        try await stage.tick(.seconds(1))
+        await stage.links[1].fakeSession.cameraReportsRecording(nil)
+        await stage.links[1].syncSnapshot()
+        #expect(c.wristGroup().press == .some && c.wristGroup().stops)
+        #expect(c.wristCommand(.stopAll).accepted, "the wrist had not heard yet that B is not answering")
+        await untilAsync {
+            let a = await stage.links[0].fakeSession.wire
+            let d = await stage.links[2].fakeSession.wire
+            return !a.isEmpty && !d.isEmpty
+        }
+        c.stop()
+    }
+
+    @available(macOS 14, *)
+    @Test func theWristUsesTheLettersAndOrderOfTheTiles() async throws {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        await report([true, true, true], stage)
+        try await stage.tick(.seconds(1))
+        await until { c.recordWatch.isWatching }
+        c.presentation.move(1, to: 0)
+        #expect(c.wristGroup().cameras.map(\.id) == ["A", "B", "C"])
+        #expect(c.wristGroup().cameras.first?.name == "Camera B")
+        for _ in 0..<3 {
+            await report([true, false, true], stage)
+            try await stage.tick(.seconds(1))
+            try await stage.clock.waitForSleeps(1)
+        }
+        await until { !c.recordAlerts.isEmpty }
+        #expect(c.wristGroup().alerts.map(\.id) == ["A"])
+        #expect(c.recordAlerts.map(\.text) == ["A · Camera B has stopped recording"], "the phone says the same letter")
+        c.stop()
+    }
+
+    @available(macOS 14, *)
+    @Test func aStopAskedFromLiveViewIsQuietAndAnyOtherIsNot() async throws {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        await report([true, true, true], stage)
+        try await stage.tick(.seconds(1))
+        await until { c.recordWatch.isWatching }
+        stage.host.liveViewStops[0] = stage.clock.date
+        for _ in 0..<3 {
+            await report([false, false, true], stage)
+            try await stage.tick(.seconds(1))
+            try await stage.clock.waitForSleeps(1)
+        }
+        await until { !c.recordAlerts.isEmpty }
+        #expect(c.wristGroup().alerts.map(\.id) == ["B"])
+        c.stop()
+    }
+
+    @available(macOS 14, *)
+    @Test func theWristHearsOfAStoppedCameraAndStartsOnlyThatOne() async throws {
+        let stage = Fixture()
+        let c = await threeCameras(stage)
+        await report([true, true, true], stage)
+        try await stage.tick(.seconds(1))
+        await until { c.recordWatch.isWatching }
+        for _ in 0..<3 {
+            await report([true, false, true], stage)
+            try await stage.tick(.seconds(1))
+            try await stage.clock.waitForSleeps(1)
+        }
+        await until { !c.recordAlerts.isEmpty }
+        let group = c.wristGroup()
+        #expect(group.cameras.map(\.problem) == [nil, .stopped, nil])
+        #expect(group.canStartMissing && group.missing.map(\.id) == ["B"])
+        let before = WatchGroup(cameras: [], press: .all, stops: true, ready: 3, sentAt: stage.clock.date)
+        #expect(c.wristCommand(.dismissAlerts, shown: before).accepted)
+        #expect(c.wristGroup().alerts.map(\.id) == ["B"], "an alert the wrist never showed stays")
+        #expect(c.wristCommand(.dismissAlerts, shown: group).accepted)
+        #expect(c.wristGroup().alerts.isEmpty)
+        #expect(c.wristGroup().canStartMissing, "seen is not solved")
+
+        #expect(c.wristCommand(.startMissing).accepted)
+        await untilAsync { await !stage.links[1].fakeSession.wire.isEmpty }
+        #expect(await stage.links[0].fakeSession.wire.isEmpty)
+        #expect(await stage.links[2].fakeSession.wire.isEmpty)
+
+        await until { c.groupRecordingBusy }
+        c.setApplicationActive(false)
+        #expect(c.wristGroup().phoneActive, "a system alert over the app does not stop it")
+        #expect(c.wristCommand(.stopAll).error == WatchGroupCopy.waiting)
+        c.setInBackground(true)
+        #expect(!c.wristGroup().phoneActive)
+        #expect(c.wristCommand(.stopAll).error == WatchGroupCopy.openPhone, "a locked phone hears no camera")
+        c.setInBackground(false)
+        #expect(c.wristGroup().phoneActive)
+        c.stop()
+        #expect(!c.wristGroup().phoneActive, "a closed stage watches nothing")
     }
 
     @available(macOS 14, *)
@@ -1532,6 +1773,7 @@ private final class RecordingHost: MultiviewHost {
     var editorsClosed = 0
     var opensLiveView = false
     var readings: [Int: MultiviewTileReadings] = [:]
+    var liveViewStops: [Int: Date] = [:]
     var lutChanges: [Int] = []
     var autoLUT = false
     var edits = false
@@ -1548,6 +1790,7 @@ private final class RecordingHost: MultiviewHost {
     func falseColorChanged() { falseColorChanges += 1 }
     var editsCameraSettings: Bool { edits }
     func readings(slot: Int) -> MultiviewTileReadings? { readings[slot] }
+    func liveViewStop(slot: Int) -> Date? { liveViewStops[slot] }
     func lutChanged(slot: Int) { lutChanges.append(slot) }
     func admitsControls(slot: Int) -> Bool { admits }
 

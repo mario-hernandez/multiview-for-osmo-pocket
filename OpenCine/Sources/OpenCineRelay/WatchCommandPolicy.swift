@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// The phone's current camera facts. Native admission remains with the app's command path.
@@ -43,6 +44,8 @@ public enum WatchCommandPolicy {
         case .capture, .toggleRecord: return nil
         // Resume is answered by the relay owner and never dispatches a camera command.
         case .resume: return unavailable
+        // Orders to several cameras never reach the one-camera shutter.
+        case .group: return unavailable
         }
     }
 

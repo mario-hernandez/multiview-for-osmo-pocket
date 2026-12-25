@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineAppKit
 import Testing
@@ -65,6 +66,7 @@ private func decode(_ json: String) throws -> Journal.Stage {
         full.deviceAddress = "AA:BB"
         full.experimental = true
         full.lutEnabled = true
+        full.leftRecording = true
         let original = Journal.Stage(
             ssid: "Test network", hotspot: true, layout: "Grid", focusedIndex: 2,
             cameras: [full], pendingReset: [full], returnedToCameraWiFi: false, fill: true,
@@ -80,6 +82,13 @@ private func decode(_ json: String) throws -> Journal.Stage {
         #expect(!text.contains("fill") && !text.contains("pendingReset"))
         #expect(!text.contains("bleAddress"))
         #expect(try JSONDecoder().decode(Journal.Stage.self, from: data).fill == nil)
+    }
+
+    @Test func aCameraNobodyKnowsAboutSaysNothingOfItsTake() throws {
+        let data = try JSONEncoder().encode(stage(cameras: [camera(name: "A")]))
+        let text = String(decoding: data, as: UTF8.self)
+        #expect(!text.contains("leftRecording"), "older apps read the same stage as before")
+        #expect(try decode(text).cameras[0].leftRecording == nil)
     }
 
     @Test func rememberedCamerasKeepAStageWithoutANetworkAndDropWhatDoesNotFit() {

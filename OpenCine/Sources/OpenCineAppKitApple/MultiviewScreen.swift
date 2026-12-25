@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
     import MonitorPresentation
     import MonitorUI
@@ -16,6 +17,8 @@
         associatedtype SettingsPreview: View
         associatedtype SettingsControls: View
         associatedtype LiveView: View
+        associatedtype MatchPanel: View = EmptyView
+        associatedtype AllPanel: View = EmptyView
 
         /// `slot`'s picture inside its tile (the app's decoder surface), Fit or Fill.
         @ViewBuilder func picture(slot: Int, fill: Bool) -> Picture
@@ -45,6 +48,20 @@
         /// The settings popup's accessibility value while it shows `slot` (nil: no camera
         /// selected yet), a test probe; nil (the default) sets none.
         func settingsAccessibilityValue(slot: Int?) -> String?
+        /// The page that copies one camera's settings to the others, shown inside the ready sheet
+        /// while `matchesCameras`; `close` returns to the ready page.
+        @ViewBuilder func matchPanel(close: @escaping () -> Void) -> MatchPanel
+        /// The page that sets a value on every camera at once, under the settings popup's tab
+        /// «All» while `setsAllCameras`.
+        @ViewBuilder func allPanel() -> AllPanel
+    }
+
+    extension MultiviewScreenHost where MatchPanel == EmptyView {
+        public func matchPanel(close: @escaping () -> Void) -> EmptyView { EmptyView() }
+    }
+
+    extension MultiviewScreenHost where AllPanel == EmptyView {
+        public func allPanel() -> EmptyView { EmptyView() }
     }
 
     extension MultiviewScreenHost {
@@ -77,6 +94,13 @@
         @State private var settingsSlot: Int?
         /// The Timecode Jam panel is open (the TC tool, #454).
         @State private var showTimecode = false
+        /// The ready sheet is open, and on which of its two pages.
+        @State private var showReadiness = false
+        @State private var showMatch = false
+        /// The last shoot's card stands in for the network wizard.
+        @State private var showLastShoot = false
+        /// One of the stage's own popups is over it.
+        @State private var stagePopup = false
         @State private var stageGeometry = MultiviewStageGeometry()
 
         /// - Parameter startsSession: false for a review fixture: the stage is not started, and
@@ -98,7 +122,7 @@
                         .toolbar(.hidden, for: .navigationBar)
                         .statusBarHidden(true)
 
-                        .allowsHitTesting(!showNetwork && adding == nil && !coordinator.closing)
+                        .allowsHitTesting(!covered && !coordinator.closing)
                         .overlay {
                             if coordinator.closing {
                                 ProgressView(coordinator.networkRestore.closingProgress).padding()
@@ -106,12 +130,14 @@
                                         .ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
                             }
                         }
-                        .accessibilityHidden(showNetwork || adding != nil)
+                        .accessibilityHidden(covered)
                         .overlay {
                             if let slot = adding {
                                 cameraPicker(slot)
                             }
                         }
+                        .overlay { if showLastShoot { lastShootCard } }
+                        .onChange(of: adding != nil) { _, open in coordinator.addListOpen = open }
                         .fullScreenCover(item: $liveSlot, onDismiss: { coordinator.closeLiveView() }) {
                             live in
                             host.liveView(slot: live.slot) { liveSlot = nil }
@@ -133,12 +159,13 @@
                             coordinator.networkRestore.closeQuestion,
                             isPresented: $showLeave, titleVisibility: .visible
                         ) {
-                            Button(MultiviewNetworkRestore.closeAction) {
-                                Task { if await coordinator.closeStage() { dismiss() } }
-                            }
+                            Button(MultiviewNetworkRestore.closeAction) { leaveStage() }
                         }
                         .onChange(of: scenePhase) { _, phase in
-                            if startsSession { coordinator.setApplicationActive(phase == .active) }
+                            if startsSession {
+                                coordinator.setInBackground(phase == .background)
+                                coordinator.setApplicationActive(phase == .active)
+                            }
                         }
                         .onReceive(
                             NotificationCenter.default.publisher(
@@ -159,7 +186,11 @@
                             coordinator.persistStage()
                         }
                         .onAppear {
-                            showNetwork = coordinator.screenAppeared(startsSession: startsSession)
+                            let asks = coordinator.screenAppeared(startsSession: startsSession)
+                            // The last shoot's card first; the wizard is one press away in it.
+                            let lastShoot = asks && !showNetwork && coordinator.offersLastShoot
+                            showLastShoot = lastShoot
+                            showNetwork = asks && !lastShoot
                         }
                 }
                 .ignoresSafeArea(.container)
@@ -170,7 +201,7 @@
                     coordinator: coordinator, host: host,
                     cancel: {
                         showNetwork = false
-                        Task { if await coordinator.closeStage() { dismiss() } }
+                        leaveStage()
                     }, complete: { showNetwork = false }
                 )
                 .presentationDetents([.large])
@@ -186,12 +217,67 @@
                         .presentationBackground(MonitorTheme.background)
                 }
             }
+            .sheet(isPresented: $showReadiness, onDismiss: { showMatch = false }) {
+                readinessSheet
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+                    .presentationBackground(MonitorTheme.background)
+            }
+            // A take may start from the wrist or on the cameras: the red alarm, «Mark» and the stop
+            // button are on the stage, under the sheet.
+            .onChange(of: coordinator.anyRecording) { _, rolling in
+                if rolling { showReadiness = false }
+            }
+        }
+
+        /// The wizard, the last shoot's card or the Add list is over the stage.
+        private var covered: Bool { showNetwork || showLastShoot || adding != nil }
+
+        private var lastShootCard: some View {
+            MultiviewLastShootCard(
+                coordinator: coordinator,
+                changeNetwork: {
+                    showLastShoot = false
+                    showNetwork = true
+                },
+                finish: { showLastShoot = false },
+                close: {
+                    showLastShoot = false
+                    leaveStage()
+                })
+        }
+
+        /// The ready page, or the app's match page in its place.
+        @ViewBuilder
+        private var readinessSheet: some View {
+            if showMatch {
+                host.matchPanel(close: { showMatch = false })
+            } else {
+                MultiviewReadinessPanel(
+                    coordinator: coordinator,
+                    openSettings: { slot in
+                        showReadiness = false
+                        settingsSlot = slot
+                    }, match: openMatch, close: { showReadiness = false })
+            }
+        }
+
+        private var openMatch: (() -> Void)? {
+            guard host.matchesCameras else { return nil }
+            return { showMatch = true }
+        }
+
+        /// Closes the stage and leaves; it stays while a camera's cleanup is unfinished.
+        private func leaveStage() {
+            Task { if await coordinator.closeStage() { dismiss() } }
         }
 
         private func stageContent(viewport: MultiviewStageViewport) -> some View {
             let safe = viewport.safeArea
             let layout = viewport.layout
             let presentation = coordinator.presentation
+            let backdropOn =
+                liveSlot == nil && !covered && !coordinator.closing && !coordinator.darkRoom.isOn
             return MultiviewStage(
                 tiles: coordinator.members.indices.map(coordinator.stageTile), layout: layout,
                 viewport: viewport.size, safeArea: safe,
@@ -215,8 +301,8 @@
                 network: coordinator.choosesNetwork
                     ? MultiviewStageButton(
                         title: localized("Shared Wi-Fi"), value: coordinator.ssid, icon: .wifi,
-                        enabled: !(coordinator.busy || coordinator.connectingCameras || !startsSession),
-                        identifier: "multiview.network", action: { showNetwork = true }
+                        enabled: !(coordinator.busy || coordinator.connectingCameras),
+                        identifier: "multiview.network", action: { if startsSession { showNetwork = true } }
                     ) : nil,
                 // One tap reopens the remembered cameras discovery finds now (none: hidden).
                 reconnectLast: coordinator.lastCamerasFound > 0
@@ -224,7 +310,8 @@
                         title: MultiviewCopy.reconnectLast,
                         value: MultiviewCopy.lastCamerasFound(coordinator.lastCamerasFound),
                         icon: .refreshCw, identifier: "multiview.reconnectLast",
-                        action: { coordinator.reconnectLastCameras() }
+                        // A camera that may still be recording is looked for over the network.
+                        action: { coordinator.resumeLastShoot() }
                     ) : nil,
                 geometry: stageGeometry,
                 actions: MultiviewStageActions(
@@ -234,12 +321,11 @@
                     recordContext: coordinator.recordContext(slot:),
                     record: { plan, slot in await coordinator.record(plan, together: slot == nil) },
                     popupsClosed: closePopups,
-                    toggleFalseColor: { coordinator.toggleFalseColor() }),
+                    toggleFalseColor: { coordinator.toggleFalseColor() },
+                    popupChanged: { stagePopup = $0 }, holdDisplay: holdDisplay),
                 picture: { host.picture(slot: $0, fill: presentation.fill) },
                 backdrop: host.backdrop(
-                    layout: layout, geometry: stageGeometry,
-                    enabled: liveSlot == nil && !showNetwork && adding == nil
-                        && !coordinator.closing)
+                    layout: layout, geometry: stageGeometry, enabled: backdropOn)
             )
             .multiviewStageState(presentation)
             .multiviewStageServices(
@@ -247,7 +333,30 @@
                     availability: coordinator.toolAvailability, automaticLUT: true,
                     openTimecodeJam: openTimecodeJam))
             .multiviewStageVisible(liveSlot == nil)
+            .overlay(alignment: .topLeading) {
+                MultiviewTakeTool(
+                    coordinator: coordinator, place: layout.takeTool,
+                    openReadiness: {
+                        showReadiness = true
+                        coordinator.readinessOpened()
+                    })
+                    // It is drawn over the stage's popups: under one it dims, and a press goes to them.
+                    .opacity(stagePopup ? 0.4 : 1).allowsHitTesting(!stagePopup)
+            }
             .overlay { settingsPanel(viewport: viewport.size, safe: safe) }
+            // Over the stage and all its tools, and under every notice.
+            .overlay { MultiviewDarkRoom(coordinator: coordinator) }
+            .overlay(alignment: .top) {
+                MultiviewTakeNotices(coordinator: coordinator)
+                    .padding(.horizontal, 16)
+                    .padding(.top, safe.top + 8)
+            }
+        }
+
+        /// Holding DISP: the veil for a dark room, where the stage offers it.
+        private var holdDisplay: (() -> Void)? {
+            guard coordinator.offersDarkRoom else { return nil }
+            return { coordinator.enterDarkRoom() }
         }
 
         /// The TC tool's action: opens the Timecode Jam panel; nil while the app jams no camera.
@@ -290,7 +399,11 @@
             case MultiviewCameraAction.experimental:
                 Task { await coordinator.tryExperimentalNetwork(slot: slot) }
             // A removed camera's options close with it.
-            case MultiviewCameraAction.remove: Task { _ = coordinator.remove(slot: slot) }
+            case MultiviewCameraAction.remove:
+                Task {
+                    coordinator.leaveLastShoot()
+                    _ = coordinator.remove(slot: slot)
+                }
             default: break
             }
         }
@@ -307,7 +420,7 @@
             if coordinator.members.contains(where: { $0.camera != nil }) {
                 showLeave = true
             } else {
-                Task { if await coordinator.closeStage() { dismiss() } }
+                leaveStage()
             }
         }
 
@@ -321,6 +434,56 @@
                 adding = nil
                 Task { coordinator.enqueueAdd(pickerRow: id, slot: slot) }
             }
+        }
+    }
+
+    /// Every notice of the take, in one column over the stage: the red alarm always first, then
+    /// the amber warnings, then what the last press did, what the take left on the cards, how long
+    /// nobody watched and since when nothing records. Its own view, so a notice redraws neither the
+    /// stage nor its pictures.
+    private struct MultiviewTakeNotices<Link: MultiviewMemberLink>: View
+    where Link.Camera: Sendable {
+        let coordinator: MultiviewCoordinator<Link>
+
+        var body: some View {
+            let alerts = coordinator.recordAlerts
+            VStack(spacing: 8) {
+                if !alerts.isEmpty {
+                    MultiviewRecordAlerts(
+                        alerts: alerts, canRecordMissing: coordinator.canRecordMissing,
+                        recordMissing: {
+                            await coordinator.record(coordinator.recordMissingPlan, together: true)
+                        },
+                        dismiss: { coordinator.acknowledgeRecordAlert($0.entry) })
+                }
+                MultiviewTakeWarnings(coordinator: coordinator)
+                MultiviewRecordNote(coordinator: coordinator)
+                MultiviewTakeReceipt(coordinator: coordinator)
+                MultiviewAwayNote(coordinator: coordinator)
+                MultiviewPauseNote(coordinator: coordinator)
+            }
+        }
+    }
+
+    /// The take's own button at `MultiviewPresentationLayout.takeTool`: «Mark» while a take runs
+    /// (`takeToolMarks`), also on a clean screen; «Ready?» otherwise, with the rest of the tools.
+    private struct MultiviewTakeTool<Link: MultiviewMemberLink>: View
+    where Link.Camera: Sendable {
+        let coordinator: MultiviewCoordinator<Link>
+        let place: MonitorRect
+        let openReadiness: () -> Void
+
+        var body: some View {
+            Group {
+                if coordinator.takeToolMarks {
+                    MultiviewMarkButton(coordinator: coordinator, size: place.width)
+                } else if !coordinator.presentation.clean, !coordinator.memberSlots.isEmpty {
+                    MultiviewReadinessButton(
+                        coordinator: coordinator, size: place.width, open: openReadiness)
+                }
+            }
+            .frame(width: place.width, height: place.height)
+            .position(x: place.midX, y: place.midY)
         }
     }
 

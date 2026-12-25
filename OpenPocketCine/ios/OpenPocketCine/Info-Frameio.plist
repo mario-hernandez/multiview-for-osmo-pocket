@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Modified in 2026. See CHANGES.md at the top of the repository. -->
 <plist version="1.0">
 <dict>
     <key>SentryDSN</key>
@@ -46,9 +47,9 @@
 	<key>GCSupportsControllerUserInteraction</key>
 	<true/>
 	<key>NSMotionUsageDescription</key>
-	<string>OpenPocketCine uses phone motion for gimbal control and headphone motion to aim the gimbal with AirPods.</string>
+	<string>Multiview uses the motion of the iPhone and AirPods to aim the gimbal.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>OpenPocketCine uses the microphone for voice commands you arm and live streams you start.</string>
+	<string>Multiview uses the microphone for the voice commands you turn on and for the sound of a live stream you start.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_opc-mon._tcp</string>

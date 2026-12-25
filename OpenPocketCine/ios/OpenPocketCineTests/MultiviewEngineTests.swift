@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import OpenCineAppKit
 import OpenCineCore
 import OpenCineCoreTestSupport
@@ -195,8 +196,11 @@ import OpenCineDJIApple
         XCTAssertFalse(session.groupRecordingBusy)
         // Negative window: no rollback stop may follow within it.
         try await Task.sleep(for: .milliseconds(300))
-        // Only the three starts went out: no stop for a or b because c timed out.
-        XCTAssertEqual(frames.count, 3)
+        // One start each, and c's single repeat (its packet may have been lost): no stop for a or b
+        // because c timed out.
+        XCTAssertEqual(frames.map(\.0).filter { $0 == a.id }.count, 1)
+        XCTAssertEqual(frames.map(\.0).filter { $0 == b.id }.count, 1)
+        XCTAssertEqual(frames.map(\.0).filter { $0 == c.id }.count, 2)
         XCTAssertTrue(frames.allSatisfy { $0.1 == Commands.recordStart().payload })
         XCTAssertEqual(a.recordingActive, true)
         XCTAssertEqual(b.recordingActive, true)
@@ -225,6 +229,86 @@ import OpenCineDJIApple
         clock.advance(by: .seconds(8))
         await run.value
         XCTAssertEqual(tile.recordingNote, "Recording command rejected · check camera")
+    }
+
+    // MARK: Repeating a lost record order
+
+    /// An order whose clock, replies and take report the test drives.
+    private final class OrderHarness {
+        let clock = ManualHostClock()
+        var answers: [UInt16: [UInt8]] = [:]
+        var reported: Bool?
+        private(set) var sends = 0
+        private(set) var order: MultiviewRecordOrder!
+
+        @MainActor init(start: Bool, frame: Duml.Frame? = nil) {
+            order = MultiviewRecordOrder(
+                start: start, frame: frame ?? (start ? Commands.recordStart() : Commands.recordStop()),
+                first: 1, clock: clock.clock,
+                send: { [unowned self] in
+                    sends += 1
+                    return UInt16(1 + sends)
+                }, answer: { [unowned self] in answers[$0] }, reported: { [unowned self] in reported })
+        }
+
+        @MainActor @discardableResult func poll(after milliseconds: Int) -> Bool? {
+            clock.advance(by: .milliseconds(milliseconds))
+            return order.poll()
+        }
+    }
+
+    func testALostStartIsRepeatedOnceAndNeverBeforeAPocket4ProCanAnswer() {
+        let harness = OrderHarness(start: true)
+        harness.poll(after: 600)
+        harness.poll(after: 500)
+        XCTAssertEqual(harness.sends, 0, "a Pocket 4 Pro may still be answering")
+        XCTAssertNil(harness.poll(after: 100))
+        XCTAssertEqual(harness.sends, 1)
+        harness.poll(after: 6000)
+        XCTAssertEqual(harness.sends, 1, "one repeat only")
+        harness.answers[2] = [0]
+        XCTAssertEqual(harness.poll(after: 100), true)
+    }
+
+    func testAlreadyRecordingOnTheRepeatIsNotARefusal() {
+        let harness = OrderHarness(start: true)
+        harness.poll(after: 1200)
+        harness.answers[2] = [0xDF]
+        XCTAssertNil(harness.poll(after: 100), "the camera's own report decides")
+        let refused = OrderHarness(start: true)
+        refused.answers[1] = [0xDF]
+        XCTAssertEqual(refused.poll(after: 100), false, "the first order's refusal still counts")
+    }
+
+    func testAnAnsweredOrRollingStartIsNotRepeated() {
+        let answered = OrderHarness(start: true)
+        answered.answers[1] = [0]
+        XCTAssertEqual(answered.poll(after: 600), true)
+        answered.poll(after: 5000)
+        XCTAssertEqual(answered.sends, 0)
+        let rolling = OrderHarness(start: true)
+        rolling.reported = true
+        rolling.poll(after: 5000)
+        XCTAssertEqual(rolling.sends, 0)
+    }
+
+    func testAStopTheCameraAcceptedButIgnoredIsRepeatedUntilItReportsIdle() {
+        let harness = OrderHarness(start: false)
+        harness.answers[1] = [0]
+        harness.reported = true
+        XCTAssertEqual(harness.poll(after: 1200), true)
+        XCTAssertEqual(harness.sends, 1)
+        harness.poll(after: 2000)
+        XCTAssertEqual(harness.sends, 2)
+        harness.reported = false
+        harness.poll(after: 5000)
+        XCTAssertEqual(harness.sends, 2)
+    }
+
+    func testTheShutterToggleIsNeverRepeated() {
+        let harness = OrderHarness(start: true, frame: Commands.shutterTrigger(start: true))
+        harness.poll(after: 5000)
+        XCTAssertEqual(harness.sends, 0)
     }
 
     func testSingleCameraRefusalIsReportedOnItsTileOnly() async throws {

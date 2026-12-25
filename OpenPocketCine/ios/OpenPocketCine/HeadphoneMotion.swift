@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineAppKitApple
 import OpenPocketViewCore
@@ -37,7 +38,7 @@ extension HeadphoneMotionBridge {
     /// This app's bridge: its name in the permission note, the gimbal reach and stream rate.
     static func appBridge() -> HeadphoneMotionBridge {
         HeadphoneMotionBridge(
-            appName: "OpenPocketCine", bounds: HeadTrack.Reach.bounds,
+            appName: AppBrand.name, bounds: HeadTrack.Reach.bounds,
             sampleInterval: GimbalStick.streamInterval, hudInterval: LiveChromeThrottle.statusInterval,
             log: ControlLiveLog.line)
     }

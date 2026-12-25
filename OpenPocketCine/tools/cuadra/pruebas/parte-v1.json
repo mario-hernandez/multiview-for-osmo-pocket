@@ -1,0 +1,354 @@
+{
+  "formato": "multiview-take-log",
+  "version": 1,
+  "app": "1.1.0",
+  "creado": "2026-12-23T18:40:12.345+01:00",
+  "zona": "Europe/Madrid",
+  "rodaje": "6F1C2B7A-3D4E-4A55-9C10-8E2D7F6B5A41",
+  "tomas": [
+    {
+      "numero": 1,
+      "inicio": "2026-12-23T18:40:12.345+01:00",
+      "fin": "2026-12-23T19:31:41.020+01:00",
+      "cerrada": true,
+      "camaras": [
+        {
+          "letra": "A",
+          "nombre": "OsmoPocket4P-4A17",
+          "modelo": "Osmo Pocket 4 Pro",
+          "tramos": [
+            {
+              "inicio": "2026-12-23T18:40:12.345+01:00",
+              "fin": "2026-12-23T19:31:40.510+01:00",
+              "fin_motivo": "orden",
+              "codigo_inicio": "18:40:12:08",
+              "codigo_fin": "19:31:40:12"
+            }
+          ],
+          "ficha_inicio": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 87,
+            "tarjeta_s": 3600
+          },
+          "ficha_fin": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 61,
+            "tarjeta_s": 512
+          },
+          "guardado_bytes": 49210720256
+        },
+        {
+          "letra": "B",
+          "nombre": "OsmoPocket4P-7C2E",
+          "modelo": "Osmo Pocket 4 Pro",
+          "tramos": [
+            {
+              "inicio": "2026-12-23T18:40:12.710+01:00",
+              "fin": "2026-12-23T18:40:20.710+01:00",
+              "fin_motivo": "sola",
+              "codigo_inicio": "18:40:05:17",
+              "codigo_fin": "18:40:13:17"
+            },
+            {
+              "inicio": "2026-12-23T18:40:31.480+01:00",
+              "fin": "2026-12-23T19:31:40.800+01:00",
+              "fin_motivo": "orden",
+              "codigo_inicio": "18:40:24:12",
+              "codigo_fin": "19:31:33:20"
+            }
+          ],
+          "ficha_inicio": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 72,
+            "tarjeta_s": 8100
+          },
+          "ficha_fin": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 47,
+            "tarjeta_s": 5023
+          },
+          "guardado_bytes": 48956964864
+        },
+        {
+          "letra": "C",
+          "nombre": "OsmoPocket4P-B903",
+          "modelo": "Osmo Pocket 4 Pro",
+          "tramos": [
+            {
+              "inicio": "2026-12-23T18:40:13.120+01:00",
+              "fin": "2026-12-23T19:31:41.020+01:00",
+              "fin_motivo": "orden",
+              "codigo_inicio": null,
+              "codigo_fin": null
+            }
+          ],
+          "ficha_inicio": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "auto",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "auto",
+            "lente": "3x",
+            "bateria": 64,
+            "tarjeta_s": null
+          },
+          "ficha_fin": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "auto",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "auto",
+            "lente": "3x",
+            "bateria": 38,
+            "tarjeta_s": null
+          }
+        }
+      ],
+      "incidencias": [
+        {
+          "hora": "2026-12-23T18:40:20.710+01:00",
+          "letra": "B",
+          "tipo": "parada",
+          "texto": "B · OsmoPocket4P-7C2E se ha parado sola"
+        },
+        {
+          "hora": "2026-12-23T18:40:31.480+01:00",
+          "letra": "B",
+          "tipo": "volvio",
+          "texto": "B · OsmoPocket4P-7C2E vuelve a grabar"
+        },
+        {
+          "hora": "2026-12-23T19:30:12.345+01:00",
+          "letra": "A",
+          "tipo": "tarjeta",
+          "texto": "A · OsmoPocket4P-4A17: tarjeta para 10 minutos"
+        }
+      ],
+      "marcas": [
+        {
+          "hora": "2026-12-23T18:52:40.250+01:00",
+          "origen": "reloj",
+          "nota": "",
+          "camara_en_grande": "A"
+        }
+      ],
+      "salud": [
+        {
+          "hora": "2026-12-23T18:41:12.345+01:00",
+          "camaras": [
+            {
+              "letra": "A",
+              "imagen": true,
+              "bateria": 87,
+              "tarjeta_s": 3540
+            },
+            {
+              "letra": "B",
+              "imagen": true,
+              "bateria": 72,
+              "tarjeta_s": 8051
+            },
+            {
+              "letra": "C",
+              "imagen": true,
+              "bateria": 64,
+              "tarjeta_s": null
+            }
+          ],
+          "iphone": {
+            "calor": "normal",
+            "bateria": 54
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "inicio": "2026-12-23T19:40:02.200+01:00",
+      "fin": "2026-12-23T19:42:10.640+01:00",
+      "cerrada": true,
+      "camaras": [
+        {
+          "letra": "A",
+          "nombre": "OsmoPocket4P-4A17",
+          "modelo": "Osmo Pocket 4 Pro",
+          "tramos": [
+            {
+              "inicio": "2026-12-23T19:40:02.200+01:00",
+              "fin": "2026-12-23T19:42:10.120+01:00",
+              "fin_motivo": "orden",
+              "codigo_inicio": "19:40:02:05",
+              "codigo_fin": "19:42:10:03"
+            }
+          ],
+          "ficha_inicio": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 59,
+            "tarjeta_s": 5400
+          },
+          "ficha_fin": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 58,
+            "tarjeta_s": 5272
+          }
+        },
+        {
+          "letra": "B",
+          "nombre": "OsmoPocket4P-7C2E",
+          "modelo": "Osmo Pocket 4 Pro",
+          "tramos": [
+            {
+              "inicio": "2026-12-23T19:40:02.560+01:00",
+              "fin": "2026-12-23T19:42:10.360+01:00",
+              "fin_motivo": "orden",
+              "codigo_inicio": "19:39:55:14",
+              "codigo_fin": "19:42:03:09"
+            }
+          ],
+          "ficha_inicio": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 45,
+            "tarjeta_s": 5023
+          },
+          "ficha_fin": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "5600K",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "manual",
+            "lente": "1x",
+            "bateria": 44,
+            "tarjeta_s": 4895
+          }
+        },
+        {
+          "letra": "C",
+          "nombre": "OsmoPocket4P-B903",
+          "modelo": "Osmo Pocket 4 Pro",
+          "tramos": [
+            {
+              "inicio": "2026-12-23T19:40:02.980+01:00",
+              "fin": "2026-12-23T19:42:10.640+01:00",
+              "fin_motivo": "orden",
+              "codigo_inicio": null,
+              "codigo_fin": null
+            }
+          ],
+          "ficha_inicio": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "auto",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "auto",
+            "lente": "3x",
+            "bateria": 36,
+            "tarjeta_s": null
+          },
+          "ficha_fin": {
+            "modo": "video",
+            "resolucion": "4K",
+            "fps": 25,
+            "vertical": false,
+            "color": "D-Log M",
+            "balance": "auto",
+            "iso": 400,
+            "obturador": 50,
+            "exposicion": "auto",
+            "lente": "3x",
+            "bateria": 35,
+            "tarjeta_s": null
+          }
+        }
+      ],
+      "incidencias": [],
+      "marcas": [
+        {
+          "hora": "2026-12-23T19:41:05.000+01:00",
+          "origen": "iphone",
+          "nota": "",
+          "camara_en_grande": "C"
+        }
+      ],
+      "salud": []
+    }
+  ]
+}

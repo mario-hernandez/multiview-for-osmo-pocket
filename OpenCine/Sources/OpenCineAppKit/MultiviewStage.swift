@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import MonitorPresentation
 import OpenCineCore
@@ -283,6 +284,51 @@ public struct MultiviewPickerRow: Hashable, Sendable, Identifiable {
     }
 }
 
+/// The cameras a stop could start instead, while others already roll.
+public struct MultiviewMissingCameras: Hashable, Sendable {
+    /// Commands only the cameras that are not rolling.
+    public let plan: RecordPlan
+    /// The cameras it starts.
+    public let entries: [MonitorEntryID]
+    /// "Record B and C too".
+    public let title: String
+    /// Why starting them like this is a bad idea, one line each; empty when nothing is red.
+    public let warnings: [String]
+
+    public init(
+        plan: RecordPlan, entries: [MonitorEntryID], title: String, warnings: [String] = []
+    ) {
+        self.plan = plan
+        self.entries = entries
+        self.title = title
+        self.warnings = warnings
+    }
+}
+
+/// What a record press reads once, at the moment it is pressed, and whom it tells when it ends
+/// without sending anything. It is no part of the approval: two contexts never differ by it, so a
+/// card that loses a minute, or a camera that is late for a second, cannot close the question on
+/// screen.
+public struct MultiviewRecordPress: Hashable, Sendable {
+    /// Why starting `plan` as the cameras are now is a bad idea, one line each.
+    public var warnings: @MainActor @Sendable (_ plan: RecordPlan) -> [String]
+    public var missing: @MainActor @Sendable () -> MultiviewMissingCameras?
+    public var dropped: @MainActor @Sendable () -> Void
+
+    public init(
+        warnings: @escaping @MainActor @Sendable (RecordPlan) -> [String] = { _ in [] },
+        missing: @escaping @MainActor @Sendable () -> MultiviewMissingCameras? = { nil },
+        dropped: @escaping @MainActor @Sendable () -> Void = {}
+    ) {
+        self.warnings = warnings
+        self.missing = missing
+        self.dropped = dropped
+    }
+
+    public static func == (_: Self, _: Self) -> Bool { true }
+    public func hash(into _: inout Hasher) {}
+}
+
 /// A record confirmation applies to the plan the operator saw: the same cameras, sessions,
 /// links (control epochs), modes, command availability and reported recording states, as the
 /// engine's admission fingerprint records them. Timestamps and routine telemetry are excluded so
@@ -294,8 +340,20 @@ public struct MultiviewRecordContext: Hashable, Sendable {
     /// The app's own confirmation question (an eligible-subset plan naming the cameras it
     /// commands); `nil` asks the shared `question(single:)`.
     public let prompt: String?
+    /// One line per camera that blocks a group press: which one and why.
+    public let blockers: [String]
+    /// The same press for the cameras that can take it, offered only when the full one is blocked.
+    public let subset: RecordPlan?
+    /// Read when the control is pressed, never compared.
+    public let press: MultiviewRecordPress
 
-    public init(plan: RecordPlan, busy: Bool = false, closing: Bool = false, prompt: String? = nil) {
+    public init(
+        plan: RecordPlan, busy: Bool = false, closing: Bool = false, prompt: String? = nil,
+        blockers: [String] = [], subset: RecordPlan? = nil, press: MultiviewRecordPress = .init()
+    ) {
+        self.blockers = blockers
+        self.subset = subset
+        self.press = press
         self.plan = plan
         self.busy = busy
         self.closing = closing
@@ -317,6 +375,19 @@ public struct MultiviewRecordContext: Hashable, Sendable {
         }
     }
 
+    /// A press is blocked and nothing else is in the way: the control answers with the reasons.
+    public var canExplain: Bool { !busy && !closing && plan.isRefused && !blockers.isEmpty }
+
+    /// Why one named camera cannot take a record press ("B · Close-up: not connected").
+    public static func reason(_ reason: ExclusionReason) -> String {
+        switch reason {
+        case .busy, .cameraTransitioning: return localized("busy, try again in a moment")
+        case .rejected(.recordingStateUnknown): return localized("not reporting whether it is recording")
+        case .rejected(.unavailable(.mode)): return localized("not in a video mode")
+        default: return localized("not connected")
+        }
+    }
+
     /// The confirmation question for every camera, or for one (`single`).
     public func question(single: Bool) -> String {
         single
@@ -326,7 +397,7 @@ public struct MultiviewRecordContext: Hashable, Sendable {
 
     /// A group command is coordinated dispatch, not synchronized recording.
     public static let groupNote =
-        "Each camera confirms independently; recording is not synchronized."
+        localized("Each camera confirms independently; recording is not synchronized.")
 }
 
 extension MultiviewTile {

@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorPresentation
 import MonitorUI
 import OpenCineAppKit
@@ -8,16 +9,11 @@ import UIKit
 
 
 enum OpenPocketCineLinks {
-    static let source = URL(string: "https://github.com/erik-sutton95/OpenPocketCine")
-    static let support = URL(
-        string: "https://github.com/erik-sutton95/OpenPocketCine/discussions/categories/q-a")
-    static let reportProblem = URL(
-        string: "https://github.com/erik-sutton95/OpenPocketCine/issues/new?template=bug_report.yml"
-    )
-    static let featureRequest = URL(
-        string: "https://github.com/erik-sutton95/OpenPocketCine/discussions/new?category=ideas-feature-requests")
-    static let privacy = URL(string: "https://openpocketcine.app/privacy/")
-    static let terms = URL(string: "https://openpocketcine.app/terms/")
+    /// This version's own page: the author of the original app does not support it.
+    static let source = URL(string: "https://github.com/mario-hernandez/multiview-for-osmo-pocket")
+    static let reportProblem = URL(string: "https://github.com/mario-hernandez/multiview-for-osmo-pocket/issues/new")
+    static let featureRequest = reportProblem
+    static let terms = URL(string: "https://github.com/mario-hernandez/multiview-for-osmo-pocket/blob/main/LICENSE")
 }
 
 extension OperatorHaptics {

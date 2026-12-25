@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineCore
 
@@ -180,8 +181,18 @@ public struct WatchRelayState: Codable, Equatable, Sendable {
     public let batteryReading: BatteryReading?
     /// Camera-reported exhaustion, independent of low charge.
     public let batteryExhausted: Bool?
+    /// Several cameras (the phone's Multiview); nil with one camera, and absent on the wire then.
+    public private(set) var group: WatchGroup?
     private var batteryReadingWasDeclared: Bool
     private var batteryExhaustedWasDeclared: Bool
+
+    /// The phone's Multiview: the group replaces the one-camera readouts.
+    public init(group: WatchGroup) {
+        self.init(
+            isRecording: group.anyRecording, timecode: "", media: "", cameraBatteryPercent: -1,
+            cameraName: "", connection: group.cameras.isEmpty ? .noCamera : .connected, feedLive: true)
+        self.group = group
+    }
 
     /// True when nothing the wrist renders as state differs from `other`.
     /// Timecode ticks with the frame stream; including it would put a state
@@ -197,6 +208,15 @@ public struct WatchRelayState: Codable, Equatable, Sendable {
             && feedLive == other.feedLive
             && isPhotography == other.isPhotography
             && feedAspectRatio == other.feedAspectRatio
+            && groupMatches(other)
+    }
+
+    private func groupMatches(_ other: WatchRelayState) -> Bool {
+        switch (group, other.group) {
+        case (nil, nil): true
+        case (let mine?, let theirs?): mine.matches(theirs)
+        default: false
+        }
     }
 
     public func replacing(isRecording: Bool) -> WatchRelayState {
@@ -213,6 +233,7 @@ public struct WatchRelayState: Codable, Equatable, Sendable {
             batteryReading: batteryReading, batteryExhausted: batteryExhausted)
         replacement.batteryReadingWasDeclared = batteryReadingWasDeclared
         replacement.batteryExhaustedWasDeclared = batteryExhaustedWasDeclared
+        replacement.group = group
         return replacement
     }
 
@@ -250,10 +271,11 @@ public struct WatchRelayState: Codable, Equatable, Sendable {
             : relayLegacyBattery(self.cameraBatteryPercent)
         batteryExhaustedWasDeclared = container.contains(.batteryExhausted)
         batteryExhausted = try container.decodeIfPresent(Bool.self, forKey: .batteryExhausted)
+        group = try container.decodeIfPresent(WatchGroup.self, forKey: .group)
 
     }
     private enum CodingKeys: String, CodingKey {
-        case isRecording, timecode, media, cameraBatteryPercent, cameraName, connection, feedLive, isPhotography, feedAspectRatio, batteryReading, batteryExhausted
+        case isRecording, timecode, media, cameraBatteryPercent, cameraName, connection, feedLive, isPhotography, feedAspectRatio, batteryReading, batteryExhausted, group
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -273,6 +295,7 @@ public struct WatchRelayState: Codable, Equatable, Sendable {
         if batteryExhaustedWasDeclared {
             try container.encode(batteryExhausted, forKey: .batteryExhausted)
         }
+        try container.encodeIfPresent(group, forKey: .group)
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -287,6 +310,7 @@ public struct WatchRelayState: Codable, Equatable, Sendable {
             && lhs.feedAspectRatio == rhs.feedAspectRatio
             && lhs.batteryReading == rhs.batteryReading
             && lhs.batteryExhausted == rhs.batteryExhausted
+            && lhs.group == rhs.group
     }
 
 }
@@ -306,21 +330,64 @@ public struct WatchRelayFrame: Codable, Equatable, Sendable {
 }
 
 /// Watch → phone command.
-public enum WatchRelayCommand: String, Codable, Equatable, Sendable {
+public enum WatchRelayCommand: Codable, Equatable, Sendable {
     /// Toggle recording (start if stopped, stop if recording).
     case toggleRecord
     /// The watch came back to the foreground: resend a snapshot and restart the frame pump.
     case resume
     /// Release the shutter. Photo / SuperNight only.
     case capture
+    /// Orders to the phone's Multiview (``WatchGroupCommand``).
+    case startAll, stopAll, startReady, stopReady, startMissing, dismissAlerts
+    /// The only one that carries something: which tap, and how long ago it was.
+    case mark(WatchMark)
+
+    /// Every order without a payload travels as its bare name, as in the deployed versions.
+    private static let words: [(word: String, command: WatchRelayCommand)] = [
+        ("toggleRecord", .toggleRecord), ("resume", .resume), ("capture", .capture),
+        ("startAll", .startAll), ("stopAll", .stopAll), ("startReady", .startReady),
+        ("stopReady", .stopReady), ("startMissing", .startMissing), ("dismissAlerts", .dismissAlerts),
+    ]
+    private enum CodingKeys: String, CodingKey { case mark }
+
+    public init(from decoder: any Decoder) throws {
+        if let word = try? decoder.singleValueContainer().decode(String.self) {
+            guard let known = Self.words.first(where: { $0.word == word }) else {
+                throw DecodingError.dataCorrupted(
+                    .init(codingPath: decoder.codingPath, debugDescription: "unknown order"))
+            }
+            self = known.command
+            return
+        }
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self = .mark(try container.decode(WatchMark.self, forKey: .mark))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        if case .mark(let mark) = self {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(mark, forKey: .mark)
+            return
+        }
+        guard let known = Self.words.first(where: { $0.command == self }) else {
+            throw EncodingError.invalidValue(
+                self, .init(codingPath: encoder.codingPath, debugDescription: "order without a name"))
+        }
+        var container = encoder.singleValueContainer()
+        try container.encode(known.word)
+    }
 }
 
 /// Phone → watch reply acknowledging a ``WatchRelayCommand``.
 public struct WatchCommandResult: Codable, Equatable, Sendable {
-    public init(accepted: Bool, isRecording: Bool, error: String?) {
+    public init(
+        accepted: Bool, isRecording: Bool, error: String?, note: String? = nil, mark: Int? = nil
+    ) {
         self.accepted = accepted
         self.isRecording = isRecording
         self.error = error
+        self.note = note
+        self.mark = mark
     }
 
     /// Accepted by the phone's command path; camera acknowledgement may still be pending.
@@ -328,6 +395,10 @@ public struct WatchCommandResult: Codable, Equatable, Sendable {
     /// Recording as the phone reports it, independent of command acceptance.
     public let isRecording: Bool
     public let error: String?
+    /// Something to know about an order that was taken. Absent on the wire when there is nothing.
+    public let note: String?
+    /// The place in the take of the mark this answers, where the phone's report counts it.
+    public let mark: Int?
 }
 
 public enum WatchRelayEnvelopeError: Error, Equatable, Sendable {

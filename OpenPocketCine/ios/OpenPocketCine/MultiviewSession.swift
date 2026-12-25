@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import Observation
 import OpenCineAppKit
@@ -26,9 +27,16 @@ final class MultiviewSession {
         /// The tile's picture stream, named for the multicam engine.
         var stream: StreamID { member.stream }
         var liveModel: AppModel?
+        /// The letter the stage shows on this tile now, for the log; nil for a tile off a stage.
+        var letter: String? { letterNow?() }
+        @ObservationIgnored var letterNow: (@MainActor () -> String?)?
+        /// The last stop asked from Live View, kept after the camera is given back.
+        @ObservationIgnored var liveStopAt: Date?
         // A settings editor borrows only the command/status path. It never owns the feed.
         var controlsModel: AppModel?
         func retireControls() {
+            // Its own settings may have changed the ceiling: the next second asks for it.
+            if controlsModel != nil { isoLimitBeats = 0 }
             controlsModel?.captureSheet = nil
             controlsModel?.captureDrum = nil
             controlsModel?.control.unbind()
@@ -47,6 +55,7 @@ final class MultiviewSession {
                 retireControls()
                 if driver !== oldValue {
                     recordingBusy = false
+                    isoLimitColor = nil
                     control.linkDidChange()
                 }
             }
@@ -94,8 +103,21 @@ final class MultiviewSession {
         var checkForegroundDecoder = false
         var settings = CameraStatus()
         @ObservationIgnored var pose = GimbalStickMapping()
+        /// When the gimbal last said where it points, and when the camera last said that it follows
+        /// somebody, on its current link; nil until it does.
+        @ObservationIgnored var aimedAt: Date?
+        @ObservationIgnored var followedAt: Date?
         @ObservationIgnored var latestSettings = CameraStatus()
         @ObservationIgnored var settingsPublishedAt = Date.distantPast
+        /// The reading of the automatic ISO's ceiling (`pollIsoLimit`): the color it was said in,
+        /// the seconds counted and the reads without an answer.
+        @ObservationIgnored var isoLimitColor: ColorMode?
+        @ObservationIgnored var isoLimitBeats = 0
+        @ObservationIgnored var isoLimitUnanswered = 0
+        /// Puts that read on the link: its sequence. Tests replace it.
+        @ObservationIgnored var readIsoLimit: @MainActor (DjiAppleDatalink) -> UInt16 = {
+            $0.sendUntracked(Commands.getIsoLimit())
+        }
         let sampleBus = LiveFrameSampleBus()
         var lutEnabled: Bool {
             get { member.lutEnabled }
@@ -110,7 +132,21 @@ final class MultiviewSession {
             let previousFlip = latestSettings.selfieFlip
             CameraStatusDecoder.apply(frame, to: &latestSettings, model: camera.model)
             decoder.refreshSourceCalibration()
-            if frame.cmdSet == 4, frame.cmdId == 5 { pose.applyAttitude(frame.payload) }
+            if frame.cmdSet == 2, frame.cmdId == 0x8E,
+                CameraParam.parseGetReply(frame.payload)?.pid == CameraParam.isoLimit.rawValue
+            {
+                isoLimitUnanswered = 0
+            }
+            if frame.cmdSet == 4, frame.cmdId == 5 {
+                pose.applyAttitude(frame.payload)
+                if GimbalStick.isAttitude(frame.payload) { aimedAt = Date() }
+            }
+            // Some fifteen times a second while it follows somebody, and nothing once it does not.
+            if frame.cmdSet == 2, frame.cmdId == 0x89,
+                TrackingBox.parseLivePush(frame.payload) != nil
+            {
+                followedAt = Date()
+            }
             if frame.cmdSet == 4, frame.cmdId == 0x27 {
                 _ = pose.noteBodyFace(latestSettings.gimbalFace)
             }
@@ -198,6 +234,10 @@ final class MultiviewSession {
             if previewFresh != fresh { previewFresh = fresh }
             if fresh { previewFrames = decoder.sourcePresentations }
         }
+        #if DEBUG
+            /// The demonstration's made-up cameras have no link to sample.
+            func reviewPreview(fresh: Bool) { previewFresh = fresh }
+        #endif
         func hasFreshPicture(since: Date, now: Date = Date()) -> Bool {
             guard publishing, !connecting, let driver,
                 !decoder.referenceRecoveryNeeded,
@@ -282,7 +322,7 @@ final class MultiviewSession {
             driver.startLiveView(receiver: camera.model.liveViewEnableReceiver)
             lastEnable = Date()
             enableSends += 1
-            ControlLiveLog.line("multiview: assist VT handoff enable")
+            log("multiview: assist VT handoff enable")
         }
         /// Install the input callbacks for exactly this tile's current endpoint.
         func bindPreviewInput(_ driver: DjiAppleDatalink) {
@@ -297,7 +337,7 @@ final class MultiviewSession {
                     // Per access unit: re-writing these notified the whole tile view
                     // at the feed rate.
                     if !tile.hasPicture {
-                        ControlLiveLog.line("multiview: station preview enqueued")
+                        tile.log("multiview: station preview enqueued")
                         tile.hasPicture = true
                     }
                     tile.onStatus?(.live)
@@ -362,6 +402,16 @@ final class MultiviewSession {
     /// host: the tiles' pictures, Live View, editors and background time are Pocket's.
     @ObservationIgnored let coordinator: MultiviewCoordinator<Tile>
     @ObservationIgnored private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
+    /// The take's report on disk, and the settings copier of the ready sheet.
+    @ObservationIgnored let shootLogStore = ShootLogStore()
+    @ObservationIgnored let matcher = MultiviewMatcher()
+    /// The same copier with values picked for every camera (the settings popup's «All»), and what
+    /// was last sent with it.
+    @ObservationIgnored let forAll = MultiviewMatcher(picked: [])
+    @ObservationIgnored lazy var allChoice = MultiviewAllChoice.load(takeValues)
+    /// iOS's own notices, and what the take's tools keep between sessions (nil keeps nothing).
+    @ObservationIgnored let phoneNotices = MultiviewPhoneNotices()
+    @ObservationIgnored var takeValues: UserDefaults? = .standard
     /// The app's model, for the record confirmation preference, the HDR display and the saved
     /// cameras' networks the screen reads; set once when the screen creates the session.
     @ObservationIgnored weak var appModel: AppModel?
@@ -457,7 +507,11 @@ final class MultiviewSession {
         },
         saveStage: @escaping (MultiviewStageJournal.Stage?) -> Bool = MultiviewStageStore.save,
         loadNetwork: @escaping (String, Bool) -> SharedNetworkStore.Network? =
-            MultiviewNetworkStore.load(ssid:hotspot:)
+            MultiviewNetworkStore.load(ssid:hotspot:),
+        // Saved networks come oldest first: the last one is the last shoot's.
+        lastNetwork: @escaping () -> SharedNetworkStore.Network? = {
+            MultiviewNetworkStore.savedNetworks().last
+        }
     ) {
         let tiles = (0..<MultiviewQualificationPolicy.tileCount).map { _ in Tile() }
         self.tiles = tiles
@@ -479,10 +533,18 @@ final class MultiviewSession {
                 save: {
                     MultiviewNetworkStore.save(
                         ssid: $0.ssid, password: $0.password, hotspot: $0.hotspot)
+                },
+                last: {
+                    lastNetwork().map { MultiviewSavedNetwork(ssid: $0.ssid, hotspot: $0.hotspot) }
                 }),
             budget: MultiviewQualificationPolicy.budget,
             failureMessage: { djiConnectionFailureDescription($0, fallback: $0.localizedDescription) })
         coordinator.host = self
+        for (slot, tile) in tiles.enumerated() {
+            tile.letterNow = { [weak self] in self?.presentation.letter(slot) }
+        }
+        // A camera lost during a take is looked for until it is back.
+        coordinator.keepsTryingDuringTake = true
     }
 
     private func slot(_ tile: Tile) -> Int {
@@ -597,15 +659,21 @@ extension MultiviewSession: MultiviewHost {
         for tile in tiles where tile.liveModel != nil {
             tile.lutEnabled = tile.liveModel?.assist.lutEnabled ?? tile.lutEnabled
             if let session = tile.liveModel?.session { tile.pose = session.multiviewPose }
+            tile.liveStopAt = tile.liveModel?.session.stopOrderedAt ?? tile.liveStopAt
             tile.liveModel?.session.releaseMultiview()
             tile.liveModel?.multiviewExit = nil
             tile.liveModel = nil
+            tile.forgetIsoLimit()
             tile.decoder.onSourceFrame = nil
             tile.decoder.feedUpscaler = .off
             tile.decoder.effectsProvider = nil
             tile.decoder.transferProvider = nil
             tile.updateLUT()
         }
+    }
+
+    func liveViewStop(slot: Int) -> Date? {
+        tiles[slot].liveModel?.session.stopOrderedAt ?? tiles[slot].liveStopAt
     }
 
     func closeEditors() {
@@ -628,6 +696,8 @@ extension MultiviewSession: MultiviewHost {
             tile.updateLUT()
             tile.previewStarted = nil
             tile.recordingObservation = nil
+            (tile.aimedAt, tile.followedAt) = (nil, nil)
+            tile.liveStopAt = nil
             tile.responses.removeAll()
             tile.hasPicture = false
             tile.decoder.onHandoffNeedsIDR = nil

@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
 import OpenCineAppKit
 import SwiftUI
@@ -31,24 +32,29 @@ import UIKit
 
 extension View {
     /// Install once at the app root, above monitor, playback and settings surfaces.
-    @MainActor public func monitorScreenWake(enabled: Bool) -> some View {
-        modifier(MonitorScreenWakeModifier(enabled: enabled))
+    /// - Parameter whileInactive: keeps it also under a system alert (a call, a warning), when
+    ///   nobody may be near the phone to close it.
+    @MainActor public func monitorScreenWake(enabled: Bool, whileInactive: Bool = false) -> some View {
+        modifier(MonitorScreenWakeModifier(enabled: enabled, whileInactive: whileInactive))
     }
 }
 
 @MainActor private struct MonitorScreenWakeModifier: ViewModifier {
     let enabled: Bool
+    let whileInactive: Bool
     @Environment(\.scenePhase) private var phase
     @State private var owner = MonitorScreenWakeOwner()
 
+    private var sceneUp: Bool { phase == .active || (whileInactive && phase == .inactive) }
+
     func body(content: Content) -> some View {
         content
-            .onAppear { owner.update(enabled: enabled, sceneActive: phase == .active) }
+            .onAppear { owner.update(enabled: enabled, sceneActive: sceneUp) }
             .onChange(of: enabled) { _, value in
-                owner.update(enabled: value, sceneActive: phase == .active)
+                owner.update(enabled: value, sceneActive: sceneUp)
             }
-            .onChange(of: phase) { _, value in
-                owner.update(enabled: enabled, sceneActive: value == .active)
+            .onChange(of: sceneUp) { _, value in
+                owner.update(enabled: enabled, sceneActive: value)
             }
             .onDisappear { owner.retire() }
     }

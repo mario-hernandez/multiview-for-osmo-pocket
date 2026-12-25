@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineCore
 import OpenCineMedia
@@ -67,7 +68,7 @@ public enum MonitorCapturePresentation {
 
     /// Whether a readout's drawn value stands for a value the camera has not reported.
     public static func isUnreported(_ drawn: String) -> Bool {
-        unreportedMarks.contains(drawn) || drawn == "Not set"
+        unreportedMarks.contains(drawn) || drawn == "Not set" || drawn == localized("Not set")
     }
 
     /// An unreported readout whose owner offers nothing to edit is inert: it is disabled and opens

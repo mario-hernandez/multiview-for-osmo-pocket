@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorUI
 import OpenCineAppKit
 import OpenCineAppKitApple
@@ -117,7 +118,7 @@ final class OperatorFacingCopyTests: XCTestCase {
             NDAssist.notationHelp,
             SettingsHelpCopy.themeHelp,
             MonitorSettingsCopy.shareDiagnostics,
-            MonitorSettingsCopy.sourceHelp(app: "OpenPocketCine"),
+            MonitorSettingsCopy.sourceHelp(app: AppBrand.name),
             MonitorSettingsCopy.automaticReports,
             MonitorSettingsCopy.automaticReportsUnavailable,
             MonitorSettingsCopy.deleteSavedFeedReports,

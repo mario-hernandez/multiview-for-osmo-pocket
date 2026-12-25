@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorPresentation
 import MonitorUI
 import OpenCineCameraControls
@@ -23,9 +24,10 @@ struct SettingsRootView: View {
     var safeArea: EdgeInsets = EdgeInsets()
     var onClose: (() -> Void)? = nil
     @Environment(AppModel.self) private var model
+    @State private var showsShootReports = ShootLogFiles.opensAtOnce
 
     var body: some View {
-        MonitorOperatorSettingsScreen(shell: model.shell, brand: "OpenPocketCine",
+        MonitorOperatorSettingsScreen(shell: model.shell, brand: AppBrand.name,
             preferences: OperatorPrefs.common, display: OperatorPrefs.display, assist: model.assist,
             library: model.session.mediaLibrary, operatorSession: model.operatorSession,
             configuration: configuration.withCameraPresets(model.cameraPresets)
@@ -46,6 +48,7 @@ struct SettingsRootView: View {
                     } : nil)
             }
         }
+        .sheet(isPresented: $showsShootReports) { ShootLogView() }
         .onDisappear {
             // The flag lives on the assist model, so Settings closing from outside (the session
             // ending, starting to watch) must clear it, or the next Settings opens on the manager.
@@ -64,7 +67,7 @@ struct SettingsRootView: View {
     private var configuration: MonitorOperatorSettingsConfiguration<MonitorLUTLooks> {
         let transfer = model.monitorTransfer ?? model.monitorColorMode.map(MonitorTransfer.init) ?? .rec709
         return .init(safeArea: safeArea, phase: model.session.phase.label, isLive: model.isLive,
-            sharingSubtitle: MonitorSettingsCopy.sharingSubtitle(app: "OpenPocketCine"),
+            sharingSubtitle: MonitorSettingsCopy.sharingSubtitle(app: AppBrand.name),
             close: closeSettings,
             disconnect: {
                 model.settingsAccount.retire()
@@ -93,7 +96,7 @@ struct SettingsRootView: View {
             support: support,
             information: .init(theme: "DJI Black", protocolName: "DUML / BLE + Wi-Fi", version: Self.appVersionText,
                 themeHelp: SettingsHelpCopy.themeHelp, protocolHelp: "Camera control speaks DUML over Bluetooth and the camera's Wi-Fi. No DJI SDK is bundled or required.",
-                versionHelp: MonitorSettingsCopy.versionHelp(app: "OpenPocketCine")))
+                versionHelp: MonitorSettingsCopy.versionHelp(app: AppBrand.name)))
     }
 
     private func feedback() { OperatorSettingsHaptics.selection(enabled: model.hapticsEnabled) }
@@ -109,7 +112,8 @@ struct SettingsRootView: View {
                     detail: camera.modelName + (network.map { " · \($0)" } ?? ""), network: network)
             }, savedHelp: "Pair from the home list. Settings does not start a new pair; that stays on Your cameras.",
             processing: .init(upscaler: Binding(get: { FeedUpscaleSwitch.shared.upscaler },
-                set: { FeedUpscaleSwitch.shared.upscaler = $0 })))
+                set: { FeedUpscaleSwitch.shared.upscaler = $0 })),
+            sourceGroups: [ShootLogView.settingsGroup { showsShootReports = true }])
     }
 
     private var sharing: MonitorSettingsSharingSource {
@@ -173,27 +177,27 @@ struct SettingsRootView: View {
         .init(consent: Binding(get: { AppDiagnostics.reporting.isOptedIn }, set: AppDiagnostics.reporting.setConsent),
             available: AppDiagnostics.reporting.isAvailable, automaticHelp: MonitorSettingsCopy.automaticReports,
             unavailableHelp: MonitorSettingsCopy.automaticReportsUnavailable,
-            sourceHelp: MonitorSettingsCopy.sourceHelp(app: "OpenPocketCine"), termsHelp: MonitorSettingsCopy.termsHelp(app: "OpenPocketCine"),
+            sourceHelp: MonitorSettingsCopy.sourceHelp(app: AppBrand.name), termsHelp: MonitorSettingsCopy.termsHelp(app: AppBrand.name),
             model: model.settingsSupport, actions: model.settingsSupportActions, links: [featureRequestLink].compactMap { $0 }, privacy: nil,
             source: browserDestination("settings.source", "Source Code", OpenPocketCineLinks.source),
             terms: browserDestination("settings.terms", "Terms of Use", OpenPocketCineLinks.terms),
-            reportTitle: "Report a problem", reportActionTitle: "Open", diagnosticsHelp: DiagnosticsSendCopy.shareHelp(),
+            reportTitle: String(localized: "Report a problem"), reportActionTitle: String(localized: "Open"), diagnosticsHelp: DiagnosticsSendCopy.shareHelp(),
             report: { model.isProblemReportPresented = true },
             shareReport: { AnyView(MonitorActivityShareSheet(items: [$0])) },
             deleteStoredReports: { AppDiagnostics.incidents.deleteStoredIncidents {} },
             deleteReportsHelp: MonitorSettingsCopy.deleteSavedFeedReports,
-            supportEmail: "support@openpocketcine.app", legal: .settings)
+            supportEmail: DiagnosticsSendCopy.issues, legal: .settings)
     }
     private var featureRequestLink: MonitorSettingsSupportLink? {
         browserDestination("settings.featureRequest", "Request a feature", OpenPocketCineLinks.featureRequest).map {
-            .init(destination: $0, help: "Suggest an idea on GitHub Discussions. Needs a GitHub account.",
+            .init(destination: $0, help: "Suggest an idea in a GitHub issue. Needs a GitHub account.",
                 actionTitle: "Open", accessibilityLabel: "Request a feature")
         }
     }
     private func browserDestination(_ id: String, _ title: String, _ url: URL?) -> MonitorSettingsBrowserDestination? {
         url.map {
             .init(id: id, title: title, url: $0,
-                confirmationMessage: MonitorSettingsCopy.browserConfirmation(title: title, app: "OpenPocketCine"))
+                confirmationMessage: MonitorSettingsCopy.browserConfirmation(title: title, app: AppBrand.name))
         }
     }
     static var appVersionText: String { MonitorSettingsAppInformation.version() }

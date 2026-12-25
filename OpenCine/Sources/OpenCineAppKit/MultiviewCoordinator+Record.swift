@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineCore
 import OpenCineMulticam
@@ -147,13 +148,18 @@ extension MultiviewCoordinator {
 
     public func multicamSnapshot(of slots: [Int]? = nil) -> MulticamSnapshot {
         let chosen = (slots ?? memberSlots).filter { members[$0].camera != nil }
+        // A lost camera that is looked for by itself is not busy: it is not there. Told apart, each
+        // look would change the plan and close the question the operator is reading.
+        let lookedFor = retryMemory.look?.entry
         return MulticamSnapshot(
             cameras: chosen.map { links[$0].snapshot },
             pictures: Dictionary(
                 uniqueKeysWithValues: chosen.map { (members[$0].stream, links[$0].pictureHealth) }),
             busy: Set(
                 chosen.filter {
-                    members[$0].recordingBusy || members[$0].connecting || members[$0].recovering
+                    let member = members[$0]
+                    return member.recordingBusy || member.recovering
+                        || (member.connecting && member.entryID != lookedFor)
                 }.map { members[$0].entryID }),
             now: clock.now())
     }
@@ -173,19 +179,42 @@ extension MultiviewCoordinator {
 
     /// The record plan for every member (`nil`) or one slot, with what blocks it now.
     public func recordContext(slot: Int?) -> MultiviewRecordContext {
-        MultiviewRecordContext(
-            plan: recordPlan(slot: slot), busy: busy || groupRecordingBusy, closing: closing)
+        let plan = recordPlan(slot: slot)
+        let press = recordPress(together: slot == nil, asked: plan.direction)
+        guard slot == nil, plan.isRefused else {
+            return MultiviewRecordContext(
+                plan: plan, busy: busy || groupRecordingBusy, closing: closing, press: press)
+        }
+        // Strict stays the default. When it blocks, the operator sees which camera and why, and
+        // may choose to go on with the others.
+        let subset = RecordPlan.make(
+            plan.direction, policy: .eligibleSubset, entries: plan.requested,
+            in: multicamGroup(), at: multicamSnapshot())
+        return MultiviewRecordContext(
+            plan: plan, busy: busy || groupRecordingBusy, closing: closing,
+            blockers: recordBlockers(plan), subset: subset.isExecutable ? subset : nil,
+            press: press)
     }
 
     /// Sends an approved plan: one explicit start or stop per camera, revalidated first, each
     /// outcome on its own member. A partial result is never compensated.
     public func record(_ plan: RecordPlan, together: Bool) async {
-        guard !busy, !closing, !groupRecordingBusy else { return }
+        guard !busy, !closing, !groupRecordingBusy else {
+            recordDropped(plan.direction)
+            return
+        }
         if together {
+            recordNoticeStarts()
             groupRecordingBusy = true
             groupRecordingNote = RecordAll.progress(plan.direction)
         }
         defer { if together { groupRecordingBusy = false } }
+        let watched = recordWatch
+        // Stopping the group also settles the cameras that had already stopped by themselves.
+        let settled = plan.direction == .stop ? plan.satisfied : []
+        let ordered = (plan.targets + settled).flatMap(\.entries)
+        recordWatch.willSend(plan.direction, to: ordered, at: clock.date())
+        shootLogWillSend(plan.direction, to: ordered, at: clock.date())
         let sessions = Dictionary(
             memberSlots.map { (links[$0].session.id, links[$0].session) }) { first, _ in first }
         guard
@@ -193,8 +222,20 @@ extension MultiviewCoordinator {
                 plan, in: multicamGroup(), at: multicamSnapshot(), sessions: sessions)
         else {
             // Stale: a camera, link or mode changed after the operator approved.
-            if together { groupRecordingNote = RecordAll.changed }
+            recordWatch = watched
+            shootLogDidFinish(plan, result: nil, at: clock.date())
+            if together {
+                groupRecordingNote = RecordAll.changed
+                groupRecordingBusy = false
+            }
+            recordDropped(plan.direction)
             return
+        }
+        shootLogDidFinish(plan, result: result, at: clock.date())
+        if plan.direction == .stop {
+            readinessMemory.stopped.formUnion(ordered)
+        } else {
+            readinessMemory.stopped.subtract(ordered)
         }
         let group = multicamGroup()
         for member in members {
@@ -209,6 +250,7 @@ extension MultiviewCoordinator {
             members[$0].recordingAvailable && recordingActive(slot: $0) == start
         }
         groupRecordingNote = RecordAll.summary(result, allMatch: allMatch)
+        recordFinished(plan, result)
     }
 
     /// The stage's values for `slot`, nil while it is empty: the app's readings with the tally,
@@ -236,7 +278,8 @@ extension MultiviewCoordinator {
         if preview || member.failureMessage != nil {
             actions.append(
                 MultiviewCameraAction(
-                    MultiviewCameraAction.reconnect, "Reconnect", enabled: settled, closes: true))
+                    MultiviewCameraAction.reconnect, localized("Reconnect"), enabled: settled,
+                    closes: true))
         }
         if offersExperimentalJoin, member.failureMessage != nil, !member.experimental,
             member.identity == nil
@@ -253,6 +296,7 @@ extension MultiviewCoordinator {
                     || closing)))
         let note = member.recordingNote
         let showsStatus = !readings.hasPicture || member.failureMessage != nil || member.recovering
+        let looking = member.failureMessage == nil ? nil : retryNote(slot: slot)
         return MultiviewTile(
             name: readings.name, model: readings.model, format: readings.format,
             storage: readings.storage, timecode: readings.timecode,
@@ -261,17 +305,20 @@ extension MultiviewCoordinator {
                 waiting: member.recordingBusy, holding: member.recovering,
                 failed: member.failureMessage != nil),
             recording: recording == true, lut: member.lutEnabled, note: note,
-            tileNote: MultiviewTile.tileNote(note), readouts: readings.readouts,
+            tileNote: MultiviewTile.tileNote(note) ?? movedNote(slot: slot),
+            readouts: readings.readouts,
             status: showsStatus
                 ? MultiviewTileStatus(
                     text: member.recovering
                         ? localized("Restoring picture…")
-                        : member.failureMessage == nil ? member.status : "Connection failed · Options",
-                    detail: member.failureMessage ?? member.status,
+                        : member.failureMessage == nil
+                            ? MultiviewCopy.shown(member.status)
+                            : looking ?? "Connection failed · Options",
+                    detail: looking ?? member.failureMessage ?? MultiviewCopy.shown(member.status),
                     inProgress: member.recovering
                         || (member.failureMessage == nil && !member.networkVerified))
                 : nil,
-            detail: member.status, failure: member.failureMessage,
+            detail: MultiviewCopy.shown(member.status), failure: member.failureMessage,
             footnote: member.networkVerified && !preview
                 ? localized("Remove this camera to enable group recording for your other cameras.") : nil,
             actions: actions, accessibilityValue: readings.accessibilityValue,

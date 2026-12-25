@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {
-
+      "shouldTranslate" : false
     },
     "%@ %@" : {
       "localizations" : {
@@ -11,20 +11,54 @@
             "state" : "new",
             "value" : "%1$@ %2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
         }
       }
     },
     "%@ Hz" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Hz"
+          }
+        }
+      }
     },
     "%@ is removed from this phone. The camera is unchanged." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ se borrará de este iPhone. La cámara no cambiará."
+          }
+        }
+      }
     },
     "%@ isn't fully cached yet." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ aún no está descargado del todo."
+          }
+        }
+      }
     },
     "%@ needs the internet. Hop off the camera's Wi-Fi to sign in and pick a project; the camera reconnects automatically when you're done." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ necesita internet. Sal de la wifi de la cámara para iniciar sesión y elegir un proyecto. La cámara volverá a conectarse sola cuando acabes."
+          }
+        }
+      }
     },
     "%@ of %@" : {
       "localizations" : {
@@ -33,23 +67,64 @@
             "state" : "new",
             "value" : "%1$@ of %2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@"
+          }
         }
       }
     },
     "%@ preview" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa de %@"
+          }
+        }
+      }
     },
     "%@ ratios" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ guías"
+          }
+        }
+      }
     },
     "%@ s after REC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ s después de REC"
+          }
+        }
+      }
     },
     "%@ s before REC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ s antes de REC"
+          }
+        }
+      }
     },
     "%@ takes the monitor as it is now." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ guardará el monitor tal como está ahora."
+          }
+        }
+      }
     },
     "%@ · %@" : {
       "localizations" : {
@@ -58,17 +133,36 @@
             "state" : "new",
             "value" : "%1$@ · %2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
         }
       }
     },
     "%@%%" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%%"
+          }
+        }
+      }
     },
     "%@. %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "%1$@. %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "%1$@. %2$@"
           }
         }
@@ -81,17 +175,36 @@
             "state" : "new",
             "value" : "%1$@: %2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
         }
       }
     },
     "%lld" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "%lld clip%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "%1$lld clip%2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "%1$lld clip%2$@"
           }
         }
@@ -104,143 +217,450 @@
             "state" : "new",
             "value" : "%1$lld clip%2$@ found so far"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld clip%2$@ por ahora"
+          }
         }
       }
     },
     "%lld s" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        }
+      }
     },
     "%lld%%" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
     },
     "--" : {
-
+      "shouldTranslate" : false
     },
     "0 B" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 B"
+          }
+        }
+      }
     },
     "0 Hz" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 Hz"
+          }
+        }
+      }
     },
     "120 s reached. Save or cancel this move." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has llegado a 120 s. Guarda o cancela este movimiento."
+          }
+        }
+      }
     },
     "5600K" : {
-
+      "shouldTranslate" : false
     },
     "A to B duration" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración de A a B"
+          }
+        }
+      }
     },
     "A → B duration" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración A → B"
+          }
+        }
+      }
     },
     "AF Box" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marco AF"
+          }
+        }
+      }
     },
     "AF-S · AF-C · tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AF-S · AF-C · seguimiento"
+          }
+        }
+      }
     },
     "APERTURE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DIAFRAGMA"
+          }
+        }
+      }
     },
     "AUDIO" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AUDIO"
+          }
+        }
+      }
     },
     "AWB Lock" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AWB fijo"
+          }
+        }
+      }
     },
     "About 20 seconds. Keep the phone clamped to the camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unos 20 segundos. Deja el iPhone bien sujeto a la cámara."
+          }
+        }
+      }
     },
     "Add points" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir puntos"
+          }
+        }
+      }
     },
     "Add to favorites" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a favoritos"
+          }
+        }
+      }
     },
     "Allow %@ to control the camera?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Permitir que %@ controle la cámara?"
+          }
+        }
+      }
     },
     "Already joined? Choose the shared feed below. Keep the camera connection inside the app on the sharing phone only." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Ya estás en la red? Elige abajo la imagen compartida. Solo el iPhone que comparte se conecta a la cámara desde la app."
+          }
+        }
+      }
     },
     "Also switch off VR on the lens." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apaga también el VR del objetivo."
+          }
+        }
+      }
     },
     "Angle · actual %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ángulo · real %@"
+          }
+        }
+      }
     },
     "Angle · speed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ángulo · velocidad"
+          }
+        }
+      }
     },
     "Aperture strategy" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de diafragma"
+          }
+        }
+      }
     },
     "Apply this monitor tool to the displayed picture." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pondrá esta ayuda sobre la imagen."
+          }
+        }
+      }
     },
     "Arm R3" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar R3"
+          }
+        }
+      }
     },
     "Arm, then click the right stick to start. Click again to stop." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo y pulsa el stick derecho para empezar. Púlsalo otra vez para parar."
+          }
+        }
+      }
     },
     "Armed · Click R3 to start" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo · Pulsa R3 para empezar"
+          }
+        }
+      }
     },
     "Audio control unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control de audio no disponible"
+          }
+        }
+      }
     },
     "Audio controls unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles de audio no disponibles"
+          }
+        }
+      }
     },
     "Audio options" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones de audio"
+          }
+        }
+      }
     },
     "Auto Native ISO" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO nativo auto"
+          }
+        }
+      }
     },
     "Auto native ISO" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO nativo auto"
+          }
+        }
+      }
     },
     "Auto · Rec.709" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto · Rec.709"
+          }
+        }
+      }
     },
     "Availability" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dónde está"
+          }
+        }
+      }
     },
     "Available on this phone" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En este iPhone"
+          }
+        }
+      }
     },
     "B to C duration" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración de B a C"
+          }
+        }
+      }
     },
     "B → C duration" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración B → C"
+          }
+        }
+      }
     },
     "BATTERY" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BATERÍA"
+          }
+        }
+      }
     },
     "Back" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        }
+      }
     },
     "Back to cameras" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a las cámaras"
+          }
+        }
+      }
     },
     "Back to media" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a la galería"
+          }
+        }
+      }
     },
     "Bake LUT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incrustar LUT"
+          }
+        }
+      }
     },
     "Bake exposure" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incrustar exposición"
+          }
+        }
+      }
     },
     "Bit rate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitrate"
+          }
+        }
+      }
     },
     "Browse" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        }
+      }
     },
     "CACHING %@ %@" : {
       "localizations" : {
@@ -249,116 +669,367 @@
             "state" : "new",
             "value" : "CACHING %1$@ %2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DESCARGANDO %1$@ %2$@"
+          }
         }
       }
     },
     "CODEC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CÓDEC"
+          }
+        }
+      }
     },
     "COLOR" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COLOR"
+          }
+        }
+      }
     },
     "CONTROL · %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONTROL · %@"
+          }
+        }
+      }
     },
     "CONTROL · YOU" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONTROL · TÚ"
+          }
+        }
+      }
     },
     "Calibrate Head Lock" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrar el seguimiento de cabeza"
+          }
+        }
+      }
     },
     "Calibrate phone mount" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrar el soporte del iPhone"
+          }
+        }
+      }
     },
     "Calibrate your phone mount" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibra el soporte del iPhone"
+          }
+        }
+      }
     },
     "Calibration complete" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibración terminada"
+          }
+        }
+      }
     },
     "Camera + local cache" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara + copia local"
+          }
+        }
+      }
     },
     "Camera Control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control de cámara"
+          }
+        }
+      }
     },
     "Camera battery" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batería de cámara"
+          }
+        }
+      }
     },
     "Camera battery %@ percent" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batería de la cámara: %@ por ciento"
+          }
+        }
+      }
     },
     "Camera battery unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batería de cámara: sin datos"
+          }
+        }
+      }
     },
     "Camera feedback lost" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara ha dejado de mandar datos"
+          }
+        }
+      }
     },
     "Camera original" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original de cámara"
+          }
+        }
+      }
     },
     "Camera recording" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara está grabando"
+          }
+        }
+      }
     },
     "Camera turn timed out" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara ha tardado demasiado en girar"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
     },
     "Captured" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grabado"
+          }
+        }
+      }
     },
     "Card Read Speed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de tarjeta"
+          }
+        }
+      }
     },
     "Center" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centrar"
+          }
+        }
+      }
     },
     "Channel · wind · direction · vocal" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canal · viento · dirección · voz"
+          }
+        }
+      }
     },
     "Check camera direction" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira hacia dónde apunta la cámara"
+          }
+        }
+      }
     },
     "Check the live view, gimbal feedback and zoom. Turn off head tracking." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que hay imagen y que responden el estabilizador y el zoom. Apaga el seguimiento de cabeza."
+          }
+        }
+      }
     },
     "Check the saved move against current camera limits." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que el movimiento guardado cabe en los límites actuales de la cámara."
+          }
+        }
+      }
     },
     "Checking…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculando…"
+          }
+        }
+      }
     },
     "Choose a feed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir imagen"
+          }
+        }
+      }
     },
     "Choose a focus mode supported by the connected camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un modo de foco que admita la cámara conectada."
+          }
+        }
+      }
     },
     "Choose the phone's position relative to the camera. Keep the mount unchanged during a take; rotating the whole rig needs no new selection." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige cómo va el iPhone respecto a la cámara. No toques el soporte durante la toma. Si giras todo el equipo, no hace falta elegir otra vez."
+          }
+        }
+      }
     },
     "CineStop" : {
-
+      "shouldTranslate" : false
     },
     "Clean view" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista limpia"
+          }
+        }
+      }
     },
     "Clear" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
+          }
+        }
+      }
     },
     "Clear %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar %@"
+          }
+        }
+      }
     },
     "Clear LUT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar LUT"
+          }
+        }
+      }
     },
     "Clear LUT?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar la LUT?"
+          }
+        }
+      }
     },
     "Clear cache?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Vaciar la caché?"
+          }
+        }
+      }
     },
     "Clip %@ of %@" : {
       "localizations" : {
@@ -367,155 +1038,497 @@
             "state" : "new",
             "value" : "Clip %1$@ of %2$@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clip %1$@ de %2$@"
+          }
         }
       }
     },
     "Close" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        }
+      }
     },
     "Close filters" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar filtros"
+          }
+        }
+      }
     },
     "Codec" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Códec"
+          }
+        }
+      }
     },
     "Codec and color" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Códec y color"
+          }
+        }
+      }
     },
     "Color" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        }
+      }
     },
     "Color mode" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de color"
+          }
+        }
+      }
     },
     "Color mode chip on the status bar." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modo de color, en la barra de estado."
+          }
+        }
+      }
     },
     "Colour" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        }
+      }
     },
     "Compensation" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compensación"
+          }
+        }
+      }
     },
     "Configure" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar"
+          }
+        }
+      }
     },
     "Connect a camera with gimbal feedback." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta una cámara que dé la posición del estabilizador."
+          }
+        }
+      }
     },
     "Connect a gamepad with a right stick button for remote start." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta un mando con botón en el stick derecho para empezar a distancia."
+          }
+        }
+      }
     },
     "Connect to arrange this on the monitor." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta una cámara para colocar esto en el monitor."
+          }
+        }
+      }
     },
     "Connect your camera to calibrate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta la cámara para calibrar"
+          }
+        }
+      }
     },
     "Connected" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectada"
+          }
+        }
+      }
     },
     "Continue" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
     },
     "Continuous autofocus" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autofoco continuo"
+          }
+        }
+      }
     },
     "Continuous zoom" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom continuo"
+          }
+        }
+      }
     },
     "Control Requested" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piden el control"
+          }
+        }
+      }
     },
     "Controls" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles"
+          }
+        }
+      }
     },
     "Convert log" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convertir el log"
+          }
+        }
+      }
     },
     "Converted log" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log convertido"
+          }
+        }
+      }
     },
     "Could not clear the cache. Try again." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido vaciar la caché. Prueba otra vez."
+          }
+        }
+      }
     },
     "Could not read the cache." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido leer la caché."
+          }
+        }
+      }
     },
     "Couldn't share this photo" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido compartir la foto"
+          }
+        }
+      }
     },
     "Couldn't turn IBIS back on. Check it on the camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido volver a activar el IBIS. Míralo en la cámara."
+          }
+        }
+      }
     },
     "Couldn’t Delete LUT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido borrar la LUT"
+          }
+        }
+      }
     },
     "Couldn’t Reach the Internet" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión a internet"
+          }
+        }
+      }
     },
     "Couldn’t Share Diagnostics" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido compartir el diagnóstico"
+          }
+        }
+      }
     },
     "Create" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear"
+          }
+        }
+      }
     },
     "Creates a blank project in your workspace." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creará un proyecto vacío en tu espacio de trabajo."
+          }
+        }
+      }
     },
     "Creative" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creativas"
+          }
+        }
+      }
     },
     "Crush/Clip Compensation" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margen de negros/blancos"
+          }
+        }
+      }
     },
     "Custom" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A medida"
+          }
+        }
+      }
     },
     "Cut short" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ha cortado"
+          }
+        }
+      }
     },
     "DISP" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DISP"
+          }
+        }
+      }
     },
     "DLM ≈" : {
-
+      "shouldTranslate" : false
     },
     "Decline" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechazar"
+          }
+        }
+      }
     },
     "Delete" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
+          }
+        }
+      }
     },
     "Delete %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar %@"
+          }
+        }
+      }
     },
     "Delete %@ items from the camera?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar %@ archivos de la cámara?"
+          }
+        }
+      }
     },
     "Delete LUT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar LUT"
+          }
+        }
+      }
     },
     "Delete all" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar todo"
+          }
+        }
+      }
     },
     "Delete photo" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar foto"
+          }
+        }
+      }
     },
     "Delete preset?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar el preset?"
+          }
+        }
+      }
     },
     "Delete saved feed reports" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar informes de imagen guardados"
+          }
+        }
+      }
     },
     "Delete the whole burst series" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar toda la ráfaga"
+          }
+        }
+      }
     },
     "Delete this log?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar este registro?"
+          }
+        }
+      }
     },
     "Delete this photo from the camera?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar esta foto de la cámara?"
+          }
+        }
+      }
     },
     "Deleting %lld %@…" : {
       "localizations" : {
@@ -524,719 +1537,2384 @@
             "state" : "new",
             "value" : "Deleting %1$lld %2$@…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrando %1$lld %2$@…"
+          }
         }
       }
     },
     "Deny" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No permitir"
+          }
+        }
+      }
     },
     "Details" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalles"
+          }
+        }
+      }
     },
     "Diagnostics" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnóstico"
+          }
+        }
+      }
     },
     "Dismiss tip" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar consejo"
+          }
+        }
+      }
     },
     "Divider" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separador"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecho"
+          }
+        }
+      }
     },
     "Download failed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descarga ha fallado"
+          }
+        }
+      }
     },
     "Download over internet" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar por internet"
+          }
+        }
+      }
     },
     "Drag to move the gimbal. Double-tap to recenter. Triple-tap to flip." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra para mover el estabilizador. Dos toques: centrar. Tres toques: girar la cámara."
+          }
+        }
+      }
     },
     "Duration" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duración"
+          }
+        }
+      }
     },
     "EV" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EV"
+          }
+        }
+      }
     },
     "EV follows faces to middle gray. Several faces use the median." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El EV lleva las caras al gris medio. Con varias, usa la mediana."
+          }
+        }
+      }
     },
     "EV meter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medidor de EV"
+          }
+        }
+      }
     },
     "EXPOSURE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EXPOSICIÓN"
+          }
+        }
+      }
     },
     "EXPOSURE MODE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MODO DE EXPOSICIÓN"
+          }
+        }
+      }
     },
     "Edit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar"
+          }
+        }
+      }
     },
     "Editing %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editando %@"
+          }
+        }
+      }
     },
     "Empty" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vacío"
+          }
+        }
+      }
     },
     "Encoded code percentage. Source calibration unavailable." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porcentaje de la señal codificada. No hay calibración para esta señal."
+          }
+        }
+      }
     },
     "End of settings" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Final de los ajustes"
+          }
+        }
+      }
     },
     "Expand motion control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir el panel de movimientos"
+          }
+        }
+      }
     },
     "Experimental" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental"
+          }
+        }
+      }
     },
     "Exposure" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exposición"
+          }
+        }
+      }
     },
     "Extended zoom" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom ampliado"
+          }
+        }
+      }
     },
     "FILL" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LLENAR"
+          }
+        }
+      }
     },
     "FILTER" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FILTRAR"
+          }
+        }
+      }
     },
     "FIT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENTERA"
+          }
+        }
+      }
     },
     "FOCUS" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOCO"
+          }
+        }
+      }
     },
     "FOCUS PULL" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAMBIO DE FOCO"
+          }
+        }
+      }
     },
     "FORMAT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FORMATO"
+          }
+        }
+      }
     },
     "Face" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara"
+          }
+        }
+      }
     },
     "Face Priority" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prioridad a caras"
+          }
+        }
+      }
     },
     "Face priority" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prioridad a caras"
+          }
+        }
+      }
     },
     "False color options" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones de falso color"
+          }
+        }
+      }
     },
     "False color reads the source signal. Stops center on middle gray; IRE and Limits show monitoring levels." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El falso color lee la señal de origen. La escala en pasos se centra en el gris medio; IRE y Límites muestran niveles de monitor."
+          }
+        }
+      }
     },
     "False color reference" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escala de falso color"
+          }
+        }
+      }
     },
     "Favorite this shot" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcar como favorita"
+          }
+        }
+      }
     },
     "Feed Upscaler" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reescalado de imagen"
+          }
+        }
+      }
     },
     "File" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivo"
+          }
+        }
+      }
     },
     "Filename, capture date, and size (best-effort JSON sidecar)." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre, fecha de grabación y tamaño, en un JSON aparte cuando se pueda."
+          }
+        }
+      }
     },
     "Fill" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llenar"
+          }
+        }
+      }
     },
     "Fill frame with feed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llenar el recuadro con la imagen"
+          }
+        }
+      }
     },
     "Find shared feeds" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar imágenes compartidas"
+          }
+        }
+      }
     },
     "Fit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entera"
+          }
+        }
+      }
     },
     "Fit feed in frame" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver la imagen entera"
+          }
+        }
+      }
     },
     "Focus and face-tracking brackets on the feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcos de foco y de seguimiento de caras, sobre la imagen."
+          }
+        }
+      }
     },
     "Focus box locked" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marco de foco bloqueado"
+          }
+        }
+      }
     },
     "Focus box locked. Long-press it to unlock." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marco de foco bloqueado. Mantenlo pulsado para soltarlo."
+          }
+        }
+      }
     },
     "Focus box unlocked" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marco de foco libre"
+          }
+        }
+      }
     },
     "Focus setup and transport on the feed. A running move keeps Stop and Pause in every view." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El cambio de foco y sus botones, sobre la imagen. Con uno en marcha, «Parar» y «Pausar» estarán en todas las vistas."
+          }
+        }
+      }
     },
     "Focus tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguimiento de foco"
+          }
+        }
+      }
     },
     "Format" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato"
+          }
+        }
+      }
     },
     "Frame rate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotogramas"
+          }
+        }
+      }
     },
     "GIMBAL" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CÁMARA"
+          }
+        }
+      }
     },
     "GYRO ARMED" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GYRO LISTO"
+          }
+        }
+      }
     },
     "GYRO ERROR" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERROR GYRO"
+          }
+        }
+      }
     },
     "GYRO GAPS" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HUECOS GYRO"
+          }
+        }
+      }
     },
     "GYRO OFFLINE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GYRO SIN CÁMARA"
+          }
+        }
+      }
     },
     "GYRO REC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GYRO REC"
+          }
+        }
+      }
     },
     "GYRO SAVING" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GYRO GUARDANDO"
+          }
+        }
+      }
     },
     "Gamepad connected" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mando conectado"
+          }
+        }
+      }
     },
     "Gamepad disconnected" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mando desconectado"
+          }
+        }
+      }
     },
     "Get started" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
+          }
+        }
+      }
     },
     "Gimbal control unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede mover el estabilizador"
+          }
+        }
+      }
     },
     "Gimbal controls" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controles del estabilizador"
+          }
+        }
+      }
     },
     "Gimbal outside control range" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El estabilizador está fuera de su recorrido"
+          }
+        }
+      }
     },
     "Gimbal stick" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joystick del estabilizador"
+          }
+        }
+      }
     },
     "Grant" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        }
+      }
     },
     "Grant to %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir a %@"
+          }
+        }
+      }
     },
     "Gyro logging" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro del giroscopio"
+          }
+        }
+      }
     },
     "Gyro logs" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros del giroscopio"
+          }
+        }
+      }
     },
     "Gyro logs could not be opened." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido abrir los registros del giroscopio."
+          }
+        }
+      }
     },
     "Gyro stopped because recording events could not be saved in time." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El giroscopio se ha parado: no se han guardado a tiempo los datos de la grabación."
+          }
+        }
+      }
     },
     "Gyro stopped because samples were lost." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El giroscopio se ha parado: se han perdido muestras."
+          }
+        }
+      }
     },
     "Gyro stopped because the sensor stopped reporting." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El giroscopio se ha parado: el sensor ha dejado de dar datos."
+          }
+        }
+      }
     },
     "Gyroflow can't correct footage the camera already stabilized." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gyroflow no puede corregir un vídeo que la cámara ya ha estabilizado."
+          }
+        }
+      }
     },
     "HEAD" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CABEZA"
+          }
+        }
+      }
     },
     "HLG" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLG"
+          }
+        }
+      }
     },
     "Hidden" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oculto"
+          }
+        }
+      }
     },
     "Hide photo info" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar datos de la foto"
+          }
+        }
+      }
     },
     "Highlight" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altas luces"
+          }
+        }
+      }
     },
     "Histo" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histo"
+          }
+        }
+      }
     },
     "Hold %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa %@"
+          }
+        }
+      }
     },
     "Hold steadier" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujétala más firme"
+          }
+        }
+      }
     },
     "Hold still while the ring fills" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No muevas nada hasta que se llene el anillo"
+          }
+        }
+      }
     },
     "Hold the camera level" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon la cámara a nivel"
+          }
+        }
+      }
     },
     "Hold the phone steady" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujeta firme el iPhone"
+          }
+        }
+      }
     },
     "Hold the phone steady, then turn or tilt to steer. Record Move saves the path. Start video REC separately." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujeta firme el iPhone y gíralo o inclínalo para guiar. «Memorizar» guardará el recorrido. El vídeo se graba aparte, con REC."
+          }
+        }
+      }
     },
     "Hop" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir"
+          }
+        }
+      }
     },
     "Hop to the curve's native ISO when the color mode changes." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al cambiar el modo de color, pasará al ISO nativo de la curva."
+          }
+        }
+      }
     },
     "How this phone reaches the camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo se conecta el iPhone a la cámara."
+          }
+        }
+      }
     },
     "IMU" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMU"
+          }
+        }
+      }
     },
     "IRE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IRE"
+          }
+        }
+      }
     },
     "ISO" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO"
+          }
+        }
+      }
     },
     "ISO %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO %@"
+          }
+        }
+      }
     },
     "ISO, shutter, white balance, and the rest of the capture strip." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO, obturador, balance de blancos y el resto de la barra de captura."
+          }
+        }
+      }
     },
     "Import .cube" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar .cube"
+          }
+        }
+      }
     },
     "Include metadata" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir metadatos"
+          }
+        }
+      }
     },
     "Instant Playback" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver última toma"
+          }
+        }
+      }
     },
     "Instant playback" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última toma"
+          }
+        }
+      }
     },
     "Internet required" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hace falta internet"
+          }
+        }
+      }
     },
     "Join" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrar"
+          }
+        }
+      }
     },
     "Joining…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrando…"
+          }
+        }
+      }
     },
     "Keep %@ in clean view" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener %@ en la vista limpia"
+          }
+        }
+      }
     },
     "Keep focus adjusting as the subject moves through frame." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irá corrigiendo el foco mientras el sujeto se mueva por el cuadro."
+          }
+        }
+      }
     },
     "Keep focus on the selected subject as it moves through frame." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantendrá el foco en el sujeto elegido mientras se mueva por el cuadro."
+          }
+        }
+      }
     },
     "Keep it on" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar activo"
+          }
+        }
+      }
     },
     "Keep originals downloaded for playback." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los originales se quedarán descargados para reproducirlos."
+          }
+        }
+      }
     },
     "Kelvin · auto · tint" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelvin · auto · tinte"
+          }
+        }
+      }
     },
     "L3G10" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L3G10"
+          }
+        }
+      }
     },
     "LOG" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOG"
+          }
+        }
+      }
     },
     "LUT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUT"
+          }
+        }
+      }
     },
     "LUT baked" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con LUT"
+          }
+        }
+      }
     },
     "Leave" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir"
+          }
+        }
+      }
     },
     "Leave camera Wi-Fi?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir de la wifi de la cámara?"
+          }
+        }
+      }
     },
     "Leave camera Wi‑Fi to sign in?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir de la wifi de la cámara para iniciar sesión?"
+          }
+        }
+      }
     },
     "Leave camera Wi‑Fi?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir de la wifi de la cámara?"
+          }
+        }
+      }
     },
     "Left-to-right, for a camera pointed back at you." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De izquierda a derecha, para una cámara que te apunta a ti."
+          }
+        }
+      }
     },
     "Limits" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Límites"
+          }
+        }
+      }
     },
     "Link Health" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado de la conexión"
+          }
+        }
+      }
     },
     "Link Speed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad de la conexión"
+          }
+        }
+      }
     },
     "Link is clean. · Stable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conexión va bien. · Estable"
+          }
+        }
+      }
     },
     "Link is weak. · Poor" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conexión va floja. · Mala"
+          }
+        }
+      }
     },
     "Live zoom readout on the feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El zoom actual, sobre la imagen."
+          }
+        }
+      }
     },
     "Live-view rate and link bars." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotogramas por segundo de la imagen y barras de señal."
+          }
+        }
+      }
     },
     "Log gyro with camera recordings" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrar el giroscopio al grabar"
+          }
+        }
+      }
     },
     "Log out" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar sesión"
+          }
+        }
+      }
     },
     "Looks apply on this phone. The file on the camera is unchanged." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El look solo se ve en este iPhone. El archivo de la cámara no cambia."
+          }
+        }
+      }
     },
     "Looks for the displayed picture" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks para la imagen en pantalla"
+          }
+        }
+      }
     },
     "Luma waveform" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forma de onda de luminancia"
+          }
+        }
+      }
     },
     "METER" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MEDICIÓN"
+          }
+        }
+      }
     },
     "MODE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MODO"
+          }
+        }
+      }
     },
     "MOUNT MOVED" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOPORTE MOVIDO"
+          }
+        }
+      }
     },
     "MOV preserves quality; MP4 is more widely compatible." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOV conserva la calidad; MP4 se abre en más sitios."
+          }
+        }
+      }
     },
     "Magnifies only the chroma trace; the graticule stays at unity. The vectorscope reads the camera signal through the built-in display tone map, whatever LUT is on, so chroma stays meaningful." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amplía solo la traza de color; la retícula no cambia de escala. El vectorscopio lee la señal de la cámara ya convertida para pantalla, sea cual sea la LUT activa, para que el color siga siendo fiable."
+          }
+        }
+      }
     },
     "Magnify" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ampliar"
+          }
+        }
+      }
     },
     "Mark %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca de foco %@"
+          }
+        }
+      }
     },
     "Mark %@, missed focus" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca de foco %@, fallada"
+          }
+        }
+      }
     },
     "Matrix" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matricial"
+          }
+        }
+      }
     },
     "Media" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galería"
+          }
+        }
+      }
     },
     "Media unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivo no disponible"
+          }
+        }
+      }
     },
     "Metering" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medición"
+          }
+        }
+      }
     },
     "Meters the camera's audio. Available while live view is up." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mide el sonido de la cámara. Solo funciona con imagen en directo."
+          }
+        }
+      }
     },
     "Meters the playing clip." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mide el sonido del clip que se reproduce."
+          }
+        }
+      }
     },
     "Midtone" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medios"
+          }
+        }
+      }
     },
     "Minimize" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimizar"
+          }
+        }
+      }
     },
     "Minimize motion control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimizar el panel de movimientos"
+          }
+        }
+      }
     },
     "Mode" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo"
+          }
+        }
+      }
     },
     "More settings below" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay más ajustes debajo"
+          }
+        }
+      }
     },
     "Motion Control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimientos"
+          }
+        }
+      }
     },
     "Motion limit or timing gap" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tope de movimiento o corte en los datos"
+          }
+        }
+      }
     },
     "Mount moved at %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte movido en %@"
+          }
+        }
+      }
     },
     "Mount this phone firmly to the camera. Synchronize exported logs in Gyroflow." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fija bien el iPhone a la cámara. Los registros exportados se sincronizan en Gyroflow."
+          }
+        }
+      }
     },
     "Move + zoom · %@ / 120 s" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento + zoom · %@ / 120 s"
+          }
+        }
+      }
     },
     "Move captured. Save or cancel this move." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento listo. Guárdalo o cancélalo."
+          }
+        }
+      }
     },
     "Move complete" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento terminado"
+          }
+        }
+      }
     },
     "Move saved" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento guardado"
+          }
+        }
+      }
     },
     "Move · %@ / 120 s" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento · %@ / 120 s"
+          }
+        }
+      }
     },
     "Moving to the start" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yendo al inicio"
+          }
+        }
+      }
     },
     "ND Suggestion" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ND sugerido"
+          }
+        }
+      }
     },
     "NEW HOLD" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NUEVA PAUSA"
+          }
+        }
+      }
     },
     "New %@ project" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyecto nuevo en %@"
+          }
+        }
+      }
     },
     "Next" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        }
+      }
     },
     "No LUT selected. Pick one in view assists." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay LUT elegida. Elige una en «Ayudas de imagen»."
+          }
+        }
+      }
     },
     "No camera connected" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cámara conectada"
+          }
+        }
+      }
     },
     "No gaps" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin huecos"
+          }
+        }
+      }
     },
     "No live path." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay imagen en directo."
+          }
+        }
+      }
     },
     "No logs yet" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay registros"
+          }
+        }
+      }
     },
     "No marks yet." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay marcas de foco."
+          }
+        }
+      }
     },
     "No media service is available for this camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con esta cámara no se puede ver la galería."
+          }
+        }
+      }
     },
     "No move saved. Try a longer move with live feedback." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El movimiento no se ha guardado. Haz uno más largo y sin perder los datos de la cámara."
+          }
+        }
+      }
     },
     "No shooting data in this file" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo no trae datos de disparo"
+          }
+        }
+      }
     },
     "Not calibrated" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin calibrar"
+          }
+        }
+      }
     },
     "Not connected" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conectar"
+          }
+        }
+      }
     },
     "Not measured" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin medir"
+          }
+        }
+      }
     },
     "Not now" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        }
+      }
     },
     "Not set" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin definir"
+          }
+        }
+      }
     },
     "Now" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya"
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "On-screen gimbal stick." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El joystick del estabilizador, en pantalla."
+          }
+        }
+      }
     },
     "Open" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir"
+          }
+        }
+      }
     },
     "Open Media" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir galería"
+          }
+        }
+      }
     },
     "Open Operator Setup" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes"
+          }
+        }
+      }
     },
     "Opening the download page…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abriendo la página de descarga…"
+          }
+        }
+      }
     },
     "Opens follow, speed, ramp, and motion control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrirá seguimiento, velocidad, rampa y movimientos"
+          }
+        }
+      }
     },
     "Opens the monitor with an eye on each element you can show or hide." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrirá el monitor con un ojo en cada elemento que puedas mostrar u ocultar."
+          }
+        }
+      }
     },
     "Operator menu" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir al menú"
+          }
+        }
+      }
     },
     "Originals and playback proxies downloaded from the camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originales y proxies de reproducción descargados de la cámara."
+          }
+        }
+      }
     },
     "Other" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros"
+          }
+        }
+      }
     },
     "Output curve" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curva de salida"
+          }
+        }
+      }
     },
     "PITCH" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TILT"
+          }
+        }
+      }
     },
     "PROJECT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROYECTO"
+          }
+        }
+      }
     },
     "Pan limit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tope de pan"
+          }
+        }
+      }
     },
     "Parade" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parade"
+          }
+        }
+      }
     },
     "Passcode" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave"
+          }
+        }
+      }
     },
     "Path smoothness" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fluidez del recorrido"
+          }
+        }
+      }
     },
     "Pause" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        }
+      }
     },
     "Phone Control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guiar con iPhone"
+          }
+        }
+      }
     },
     "Phone and camera battery cluster." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las baterías del iPhone y de la cámara."
+          }
+        }
+      }
     },
     "Phone battery" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batería del iPhone"
+          }
+        }
+      }
     },
     "Phone motion is unavailable." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El iPhone no da datos de movimiento."
+          }
+        }
+      }
     },
     "Phone motion lost. Hold the screen facing you." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ha perdido el movimiento del iPhone. Sujétalo con la pantalla hacia ti."
+          }
+        }
+      }
     },
     "Phone mount" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte del iPhone"
+          }
+        }
+      }
     },
     "Photo" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto"
+          }
+        }
+      }
     },
     "Photo format" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de foto"
+          }
+        }
+      }
     },
     "Photo preview for %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa de la foto %@"
+          }
+        }
+      }
     },
     "Picture" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagen"
+          }
+        }
+      }
     },
     "Picture direction changed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha cambiado el sentido de la imagen"
+          }
+        }
+      }
     },
     "Play Move" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetir"
+          }
+        }
+      }
     },
     "Playing · %@ s" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repitiendo · %@ s"
+          }
+        }
+      }
     },
     "Preparing image…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando la imagen…"
+          }
+        }
+      }
     },
     "Preparing move" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando el movimiento"
+          }
+        }
+      }
     },
     "Preparing…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando…"
+          }
+        }
+      }
     },
     "Prioritize a product presented close to the camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dará prioridad al producto que acerques a la cámara."
+          }
+        }
+      }
     },
     "Processing" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procesado"
+          }
+        }
+      }
     },
     "Product showcase" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar producto"
+          }
+        }
+      }
     },
     "Project name" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del proyecto"
+          }
+        }
+      }
     },
     "Querying card storage…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultando la tarjeta…"
+          }
+        }
+      }
     },
     "REC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REC"
+          }
+        }
+      }
     },
     "REC SETUP" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AJUSTES REC"
+          }
+        }
+      }
     },
     "REC, timecode, format, and FPS along the top of the feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REC, código de tiempo, formato y FPS, en lo alto de la imagen."
+          }
+        }
+      }
     },
     "RESET" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAMBIAR"
+          }
+        }
+      }
     },
     "RGB histogram, scale 0 to 100" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histograma RGB, escala de 0 a 100"
+          }
+        }
+      }
     },
     "RGB parade" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parade RGB"
+          }
+        }
+      }
     },
     "RGB waveform" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forma de onda RGB"
+          }
+        }
+      }
     },
     "Rail media button." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El botón de la galería, en la barra lateral."
+          }
+        }
+      }
     },
     "Rail record lamp. Stays available while rolling." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El botón de grabar, en la barra lateral. Seguirá a mano mientras grabes."
+          }
+        }
+      }
     },
     "Rail settings button. Always an escape hatch." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El botón de ajustes, en la barra lateral. Siempre tendrás por dónde salir."
+          }
+        }
+      }
     },
     "Raise trace intensity when the chroma plot is hard to read." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sube la intensidad de la traza si te cuesta leer el color."
+          }
+        }
+      }
     },
     "Ready" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        }
+      }
     },
     "Ready for Gyroflow" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo para Gyroflow"
+          }
+        }
+      }
     },
     "Recalibrate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recalibrar"
+          }
+        }
+      }
     },
     "Recalibrate now?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Recalibrar ahora?"
+          }
+        }
+      }
     },
     "Recall" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargar"
+          }
+        }
+      }
     },
     "Recall %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargar %@"
+          }
+        }
+      }
     },
     "Recenter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centrar"
+          }
+        }
+      }
     },
     "Reconnecting" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconectando"
+          }
+        }
+      }
     },
     "Reconnecting… %lld of %lld" : {
       "localizations" : {
@@ -1245,638 +3923,2093 @@
             "state" : "new",
             "value" : "Reconnecting… %1$lld of %2$lld"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconectando… %1$lld de %2$lld"
+          }
         }
       }
     },
     "Record Move" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memorizar"
+          }
+        }
+      }
     },
     "Recorded Move" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mov. memorizado"
+          }
+        }
+      }
     },
     "Recording codec chip on the status bar." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El códec de grabación, en la barra de estado."
+          }
+        }
+      }
     },
     "Recording format" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de grabación"
+          }
+        }
+      }
     },
     "Recording move" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memorizando"
+          }
+        }
+      }
     },
     "Recording options" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones de grabación"
+          }
+        }
+      }
     },
     "Recording resolution and frame rate." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolución y fotogramas por segundo de la grabación."
+          }
+        }
+      }
     },
     "Recording started. Calibrate again after you stop." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha empezado la grabación. Calibra otra vez cuando pares."
+          }
+        }
+      }
     },
     "Registered subject priority" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prioridad al sujeto registrado"
+          }
+        }
+      }
     },
     "Release" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soltar"
+          }
+        }
+      }
     },
     "Remaining media time on the status bar." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tiempo que queda en la tarjeta, en la barra de estado."
+          }
+        }
+      }
     },
     "Remote shutter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disparador remoto"
+          }
+        }
+      }
     },
     "Remove downloaded picture files while keeping the clip list." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrará los archivos descargados y conservará la lista de clips."
+          }
+        }
+      }
     },
     "Remove favorite star" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar la estrella de favorito"
+          }
+        }
+      }
     },
     "Remove from favorites" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de favoritos"
+          }
+        }
+      }
     },
     "Remove mark %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar la marca de foco %@"
+          }
+        }
+      }
     },
     "Removes downloaded picture files while keeping the clip list." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se borrarán los archivos descargados y se conservará la lista de clips."
+          }
+        }
+      }
     },
     "Rename preset" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renombrar preset"
+          }
+        }
+      }
     },
     "Repeat back and forth until Stop." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetirá ida y vuelta hasta que pulses «Parar»."
+          }
+        }
+      }
     },
     "Report a problem" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisar de un fallo"
+          }
+        }
+      }
     },
     "Report unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe no disponible"
+          }
+        }
+      }
     },
     "Request control" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedir control"
+          }
+        }
+      }
     },
     "Requested…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedido…"
+          }
+        }
+      }
     },
     "Reset" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar"
+          }
+        }
+      }
     },
     "Reset tint to neutral" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devolver el tinte a neutro"
+          }
+        }
+      }
     },
     "Resize ND meter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el tamaño del medidor ND"
+          }
+        }
+      }
     },
     "Resize histogram" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el tamaño del histograma"
+          }
+        }
+      }
     },
     "Resize parade" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el tamaño del parade"
+          }
+        }
+      }
     },
     "Resize traffic lights" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el tamaño del semáforo RGB"
+          }
+        }
+      }
     },
     "Resize vectorscope" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el tamaño del vectorscopio"
+          }
+        }
+      }
     },
     "Resize waveform" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el tamaño de la forma de onda"
+          }
+        }
+      }
     },
     "Resolution · frame rate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolución · fotogramas"
+          }
+        }
+      }
     },
     "Restart" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiniciar"
+          }
+        }
+      }
     },
     "Resume" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reanudar"
+          }
+        }
+      }
     },
     "Retry" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        }
+      }
     },
     "Retry connection" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar conexión"
+          }
+        }
+      }
     },
     "Return to Multiview" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver al Multiview"
+          }
+        }
+      }
     },
     "Returning to saved direction" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volviendo a la dirección guardada"
+          }
+        }
+      }
     },
     "Returns exposure to Auto" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La exposición volverá a Auto"
+          }
+        }
+      }
     },
     "Run" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar"
+          }
+        }
+      }
     },
     "Running timecode on the status bar." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El código de tiempo en marcha, en la barra de estado."
+          }
+        }
+      }
     },
     "SET" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIJAR"
+          }
+        }
+      }
     },
     "SHOOTING MODE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MODO DE CAPTURA"
+          }
+        }
+      }
     },
     "SHUTTER" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OBT."
+          }
+        }
+      }
     },
     "Sample rate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestreo"
+          }
+        }
+      }
     },
     "Save" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar"
+          }
+        }
+      }
     },
     "Save current settings" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar los ajustes actuales"
+          }
+        }
+      }
     },
     "Save over preset?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Guardar encima del preset?"
+          }
+        }
+      }
     },
     "Save preset" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar preset"
+          }
+        }
+      }
     },
     "Save to Photos" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar en Fotos"
+          }
+        }
+      }
     },
     "Saved motion logs" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros guardados"
+          }
+        }
+      }
     },
     "Saved · %@ s" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado · %@ s"
+          }
+        }
+      }
     },
     "Saved · %@ s with zoom" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado · %@ s con zoom"
+          }
+        }
+      }
     },
     "Saves the camera's current exposure and white balance." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardará la exposición y el balance de blancos que tiene ahora la cámara."
+          }
+        }
+      }
     },
     "Saves the monitor as it is now. The camera is unchanged." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardará el monitor tal como está ahora. La cámara no cambiará."
+          }
+        }
+      }
     },
     "Select" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir"
+          }
+        }
+      }
     },
     "Sensitivity" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensibilidad"
+          }
+        }
+      }
     },
     "Set focus once. Tap the picture to choose the focus point." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enfocará una sola vez. Toca la imagen para elegir el punto de foco."
+          }
+        }
+      }
     },
     "Sets the current heading as forward" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dirección actual pasará a ser el frente"
+          }
+        }
+      }
     },
     "Setting not available" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste no disponible"
+          }
+        }
+      }
     },
     "Share" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
+          }
+        }
+      }
     },
     "Share (%@)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir (%@)"
+          }
+        }
+      }
     },
     "Share Diagnostics" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir diagnóstico"
+          }
+        }
+      }
     },
     "Share a log with the matching camera video, then select its lens and mount orientation in Gyroflow." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte el registro junto con su vídeo de la cámara y elige en Gyroflow el objetivo y la orientación del soporte."
+          }
+        }
+      }
     },
     "Share a log with the matching camera video, then select its lens in Gyroflow. A configured phone mount is included in each new log." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte el registro junto con su vídeo de la cámara y elige el objetivo en Gyroflow. Si has configurado el soporte del iPhone, irá incluido en cada registro nuevo."
+          }
+        }
+      }
     },
     "Share log" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir registro"
+          }
+        }
+      }
     },
     "Share photo" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir foto"
+          }
+        }
+      }
     },
     "Sharing unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede compartir"
+          }
+        }
+      }
     },
     "Sharing unavailable in Multiview" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el Multiview no se puede compartir"
+          }
+        }
+      }
     },
     "Shift toward amber" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llevar hacia ámbar"
+          }
+        }
+      }
     },
     "Shift toward blue" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llevar hacia azul"
+          }
+        }
+      }
     },
     "Shift toward green" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llevar hacia verde"
+          }
+        }
+      }
     },
     "Shift toward magenta" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llevar hacia magenta"
+          }
+        }
+      }
     },
     "Shooting mode" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de captura"
+          }
+        }
+      }
     },
     "Short confirmation pulses for switches, settings and controls." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una vibración corta confirmará cada toque en interruptores, ajustes y controles."
+          }
+        }
+      }
     },
     "Show %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver %@"
+          }
+        }
+      }
     },
     "Show RAW Video" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver vídeo RAW"
+          }
+        }
+      }
     },
     "Show photo info" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos de la foto"
+          }
+        }
+      }
     },
     "Show the native monitor in HDR when the display supports it." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El monitor se verá en HDR si la pantalla lo admite."
+          }
+        }
+      }
     },
     "Shown" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visible"
+          }
+        }
+      }
     },
     "Shows feed frame rate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrará los fotogramas por segundo de la imagen"
+          }
+        }
+      }
     },
     "Shows or hides this on %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo mostrará u ocultará en %@"
+          }
+        }
+      }
     },
     "Shows signal strength" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrará la intensidad de la señal"
+          }
+        }
+      }
     },
     "Shutter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obturador"
+          }
+        }
+      }
     },
     "Side-rail lock. Remounts while the interface is locked." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El bloqueo, en la barra lateral. Volverá a salir mientras la pantalla esté bloqueada."
+          }
+        }
+      }
     },
     "Sign in" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión"
+          }
+        }
+      }
     },
     "Sign in from Settings → Storage first." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes, inicia sesión en Ajustes → Almacenamiento."
+          }
+        }
+      }
     },
     "Sign in to %@ from Settings → Storage to upload." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para subir, inicia sesión en %@ desde Ajustes → Almacenamiento."
+          }
+        }
+      }
     },
     "Single autofocus" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autofoco simple"
+          }
+        }
+      }
     },
     "Size" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño"
+          }
+        }
+      }
     },
     "Size unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño desconocido"
+          }
+        }
+      }
     },
     "Skip clips already on %@ unless enabled." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se saltará los clips que ya estén en %@, salvo que lo actives."
+          }
+        }
+      }
     },
     "Slowly tilt the lens up" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclina el objetivo hacia arriba, despacio"
+          }
+        }
+      }
     },
     "Small gaps" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huecos breves"
+          }
+        }
+      }
     },
     "Smoothness" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fluidez"
+          }
+        }
+      }
     },
     "Some interrupted logs could not be recovered. Saved logs are still here." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunos registros interrumpidos no se han podido recuperar. Los guardados siguen aquí."
+          }
+        }
+      }
     },
     "Some loss on the link. · Watch" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se pierde algo de señal. · Regular"
+          }
+        }
+      }
     },
     "Speed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad"
+          }
+        }
+      }
     },
     "Split comparison" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pantalla partida"
+          }
+        }
+      }
     },
     "Standby / recording chip on the status bar." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STBY o REC, en la barra de estado."
+          }
+        }
+      }
     },
     "Start" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
+          }
+        }
+      }
     },
     "Start delay" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta atrás"
+          }
+        }
+      }
     },
     "Start recording" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar a grabar"
+          }
+        }
+      }
     },
     "Start recording?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Empezar a grabar?"
+          }
+        }
+      }
     },
     "Starting in %lld s" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezará en %lld s"
+          }
+        }
+      }
     },
     "Starts" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza"
+          }
+        }
+      }
     },
     "Status" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado"
+          }
+        }
+      }
     },
     "Steadier picture uses more delay when the radio is busy." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una imagen más estable llegará con más retardo cuando la wifi vaya cargada."
+          }
+        }
+      }
     },
     "Steer" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guiar"
+          }
+        }
+      }
     },
     "Step %@ done" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %@ hecho"
+          }
+        }
+      }
     },
     "Step %@ of 3" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %@ de 3"
+          }
+        }
+      }
     },
     "Still recording" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue grabando"
+          }
+        }
+      }
     },
     "Stop" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar"
+          }
+        }
+      }
     },
     "Stop & Save" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar y guardar"
+          }
+        }
+      }
     },
     "Stop & Save replaces this move." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Parar y guardar» sustituirá este movimiento."
+          }
+        }
+      }
     },
     "Stop REC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar REC"
+          }
+        }
+      }
     },
     "Stop Tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de seguir"
+          }
+        }
+      }
     },
     "Stop head tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de seguir la cabeza"
+          }
+        }
+      }
     },
     "Stop recording" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar la grabación"
+          }
+        }
+      }
     },
     "Stop recording to calibrate" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja de grabar para calibrar"
+          }
+        }
+      }
     },
     "Stop recording?" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Parar la grabación?"
+          }
+        }
+      }
     },
     "Stop subject tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de seguir al sujeto"
+          }
+        }
+      }
     },
     "Stopped" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parado"
+          }
+        }
+      }
     },
     "Stops AirPods gimbal tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El estabilizador dejará de seguir a los AirPods"
+          }
+        }
+      }
     },
     "Storage remaining" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio libre"
+          }
+        }
+      }
     },
     "Subject lock tracking" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguimiento de sujeto"
+          }
+        }
+      }
     },
     "Subject tracking is controlling the gimbal." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El seguimiento del sujeto está moviendo el estabilizador."
+          }
+        }
+      }
     },
     "Switches between Matrix and Face Priority metering" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiará entre medición matricial y prioridad a la cara"
+          }
+        }
+      }
     },
     "Switching networks…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiando de red…"
+          }
+        }
+      }
     },
     "Take back" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperar"
+          }
+        }
+      }
     },
     "Tap an eye to show or hide it" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca un ojo para mostrar u ocultar"
+          }
+        }
+      }
     },
     "Tap cycles 1 and 3 times. Double tap cycles 6 and 12 times. Hold opens the continuous zoom dial." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un toque alterna entre 1 y 3 aumentos. Dos toques, entre 6 y 12. Si mantienes pulsado, se abrirá la rueda de zoom continuo."
+          }
+        }
+      }
     },
     "Tap cycles camera zoom stops. Hold opens the continuous zoom dial." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un toque pasa por los saltos de zoom de la cámara. Si mantienes pulsado, se abrirá la rueda de zoom continuo."
+          }
+        }
+      }
     },
     "Tap the picture to move the AF point as usual." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la imagen para mover el punto AF, como siempre."
+          }
+        }
+      }
     },
     "Tap the picture to place marks, up to %@. Drag a mark to move it." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la imagen para poner marcas de foco, hasta %@. Arrastra una para moverla."
+          }
+        }
+      }
     },
     "Tap the toolbar button to show or hide the centre crosshair." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el botón de la barra para mostrar u ocultar la cruz central."
+          }
+        }
+      }
     },
     "Test" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medir"
+          }
+        }
+      }
     },
     "Test Link Speed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medir velocidad"
+          }
+        }
+      }
     },
     "Testing…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo…"
+          }
+        }
+      }
     },
     "That didn't line up. Let's try once more." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ha cuadrado. Vamos a probar otra vez."
+          }
+        }
+      }
     },
     "The LUT could not be deleted." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido borrar la LUT."
+          }
+        }
+      }
     },
     "The camera changed. Let's start over." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha cambiado la cámara. Empezamos de nuevo."
+          }
+        }
+      }
     },
     "The camera didn't accept the change. IBIS is still on." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara no ha aceptado el cambio. El IBIS sigue encendido."
+          }
+        }
+      }
     },
     "The camera disconnected. Calibrate again when it's back." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ha desconectado la cámara. Calibra otra vez cuando vuelva."
+          }
+        }
+      }
     },
     "The camera this monitor shows." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara que se ve en este monitor."
+          }
+        }
+      }
     },
     "The gyro log could not be deleted." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido borrar el registro del giroscopio."
+          }
+        }
+      }
     },
     "The gyro log could not be saved." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido guardar el registro del giroscopio."
+          }
+        }
+      }
     },
     "The view-assist strip under the feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra de ayudas, debajo de la imagen."
+          }
+        }
+      }
     },
     "This clip is not cached on the phone." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este clip no está descargado en este iPhone."
+          }
+        }
+      }
     },
     "This feed needs a passcode." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta imagen pide una clave."
+          }
+        }
+      }
     },
     "This log can't be shared yet." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este registro aún no se puede compartir."
+          }
+        }
+      }
     },
     "This media is no longer available." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo ya no está disponible."
+          }
+        }
+      }
     },
     "This phone's gyroscope is unavailable." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El giroscopio de este iPhone no está disponible."
+          }
+        }
+      }
     },
     "This removes the stored LUT from this device. This action cannot be undone." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se borrará la LUT guardada en este dispositivo. No se podrá deshacer."
+          }
+        }
+      }
     },
     "Tilt limit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tope de tilt"
+          }
+        }
+      }
     },
     "Tilt up and lean to one side" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apunta hacia arriba y ladea la cámara"
+          }
+        }
+      }
     },
     "Tint %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinte %@"
+          }
+        }
+      }
     },
     "Tint pad" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuadro de tinte"
+          }
+        }
+      }
     },
     "Today" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy"
+          }
+        }
+      }
     },
     "Traffic Lights" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semáforo RGB"
+          }
+        }
+      }
     },
     "Turn off IBIS" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar IBIS"
+          }
+        }
+      }
     },
     "Turn off IBIS for Gyroflow" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apaga el IBIS para usar Gyroflow"
+          }
+        }
+      }
     },
     "Turn on Gyro" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar giroscopio"
+          }
+        }
+      }
     },
     "Turn on a LUT before baking one into the file." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa una LUT antes de incrustarla en el archivo."
+          }
+        }
+      }
     },
     "Unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible"
+          }
+        }
+      }
     },
     "Units" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades"
+          }
+        }
+      }
     },
     "Unknown" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin datos"
+          }
+        }
+      }
     },
     "Unlock exposure" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear exposición"
+          }
+        }
+      }
     },
     "Upload destination in your %@ workspace." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En qué proyecto de tu espacio de %@ se subirá."
+          }
+        }
+      }
     },
     "Upload service" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio de subida"
+          }
+        }
+      }
     },
     "Use last calibration" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar última calibración"
+          }
+        }
+      }
     },
     "VOICE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOZ"
+          }
+        }
+      }
     },
     "Vector" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vector"
+          }
+        }
+      }
     },
     "Vectorscope" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vectorscopio"
+          }
+        }
+      }
     },
     "Video" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vídeo"
+          }
+        }
+      }
     },
     "View Assist" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayudas de imagen"
+          }
+        }
+      }
     },
     "View assists that stay on in clean view" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayudas de imagen que seguirán en la vista limpia"
+          }
+        }
+      }
     },
     "WAITING FOR LIVE VIEW" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESPERANDO IMAGEN"
+          }
+        }
+      }
     },
     "WATCHING" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VIENDO"
+          }
+        }
+      }
     },
     "WB" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WB"
+          }
+        }
+      }
     },
     "WHITE BALANCE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BALANCE DE BLANCOS"
+          }
+        }
+      }
     },
     "Waiting for audio" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando sonido"
+          }
+        }
+      }
     },
     "Waiting for live view" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando imagen"
+          }
+        }
+      }
     },
     "Waiting for live view. %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando imagen. %@"
+          }
+        }
+      }
     },
     "Waiting for picture" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando imagen"
+          }
+        }
+      }
     },
     "Waiting for the camera" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando a la cámara"
+          }
+        }
+      }
     },
     "Waiting for the link." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando la conexión."
+          }
+        }
+      }
     },
     "Watch a feed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver imagen compartida"
+          }
+        }
+      }
     },
     "Watchers" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observadores"
+          }
+        }
+      }
     },
     "Watchers enter this once. Leave empty for an open feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se pedirá una sola vez a cada observador. En blanco, la imagen quedará abierta a todos."
+          }
+        }
+      }
     },
     "Watching" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viendo"
+          }
+        }
+      }
     },
     "Wave" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onda"
+          }
+        }
+      }
     },
     "Waypoints" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntos"
+          }
+        }
+      }
     },
     "We'll hop to home Wi‑Fi or cellular so you can sign in and pick a project. The camera reconnects automatically when you're done." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El iPhone pasará a la wifi de casa o a los datos móviles para que inicies sesión y elijas un proyecto. La cámara volverá a conectarse sola cuando acabes."
+          }
+        }
+      }
     },
     "Where log ends and the LUT starts. Drag the line on the picture or set it here." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donde acaba el log y empieza la LUT. Arrastra la línea sobre la imagen o ajústala aquí."
+          }
+        }
+      }
     },
     "Write the LUT exposure pull into the file so it matches the monitor. Off bakes the cube at 0.0." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incrustará en el archivo el ajuste de exposición de la LUT, para que se vea como en el monitor. Si lo apagas, la LUT se incrustará con 0.0."
+          }
+        }
+      }
     },
     "YAW" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAN"
+          }
+        }
+      }
     },
     "YRGB parade" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parade YRGB"
+          }
+        }
+      }
     },
     "Yesterday" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayer"
+          }
+        }
+      }
     },
     "Your gyro data now lines up with this camera." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos del giroscopio ya cuadran con esta cámara."
+          }
+        }
+      }
     },
     "Your phone mount moved during that take." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El soporte del iPhone se movió en esa toma."
+          }
+        }
+      }
     },
     "ZOOM" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZOOM"
+          }
+        }
+      }
     },
     "Zoom" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom"
+          }
+        }
+      }
     },
     "Zoom %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom %@"
+          }
+        }
+      }
     },
     "Zoom %@, digital crop" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom %@, recorte digital"
+          }
+        }
+      }
     },
     "calibrated mount" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "soporte calibrado"
+          }
+        }
+      }
     },
     "delete." : {
-
+      "shouldTranslate" : false
     },
     "not calibrated" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sin calibrar"
+          }
+        }
+      }
     },
     "over." : {
-
+      "shouldTranslate" : false
     },
     "rename." : {
-
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

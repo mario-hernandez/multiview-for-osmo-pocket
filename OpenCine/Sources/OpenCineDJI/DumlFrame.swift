@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// DUML wire framing for DJI Osmo cameras, ported from the Osmosis
@@ -72,6 +73,16 @@ public enum Duml {
         if bytes.isEmpty { return "-" }
         let head = bytes.prefix(limit).map { String(format: "%02X", $0) }.joined(separator: " ")
         return bytes.count > limit ? head + "…" : head
+    }
+
+    /// Payload text for a journal line. The Wi-Fi password reply (07/0E) and the station join
+    /// (07/47) carry a password in clear, so only their size is written.
+    public static func journalPayload(_ frame: Frame) -> String {
+        switch (frame.cmdSet, frame.cmdId) {
+        case (0x07, 0x0E), (0x07, 0x47):
+            return frame.payload.count > 2 ? "<hidden \(frame.payload.count)B>" : hex(frame.payload)
+        default: return hex(frame.payload)
+        }
     }
 
     public struct Frame: Equatable, Sendable {

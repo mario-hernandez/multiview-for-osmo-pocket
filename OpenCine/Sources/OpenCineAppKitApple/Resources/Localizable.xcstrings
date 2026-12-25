@@ -2,283 +2,945 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@ preview" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa de %@"
+          }
+        }
+      }
     },
     "%lld" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "Allow Location to show this Mac’s Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da permiso de ubicación para ver la wifi de este Mac"
+          }
+        }
+      }
     },
     "Allow Location to show this iPhone’s Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da permiso de ubicación para ver la wifi de este iPhone"
+          }
+        }
+      }
     },
     "Allow Others to Join" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir a otros conectarse"
+          }
+        }
+      }
     },
     "BEFORE YOU CONNECT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ANTES DE CONECTAR"
+          }
+        }
+      }
     },
     "Bluetooth Remote Shutter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disparador Bluetooth"
+          }
+        }
+      }
     },
     "Calibrate Head Lock" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrar el seguimiento de cabeza"
+          }
+        }
+      }
     },
     "Camera" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara"
+          }
+        }
+      }
     },
     "Camera Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wifi de cámara"
+          }
+        }
+      }
     },
     "Camera picture" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagen de la cámara"
+          }
+        }
+      }
     },
     "Camera within range" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara al alcance de la red"
+          }
+        }
+      }
     },
     "Cameras are using this network. Remove them before changing it." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay cámaras en esta red. Quítalas antes de cambiarla."
+          }
+        }
+      }
     },
     "Cameras join %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las cámaras entrarán en %@"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
     },
     "Change network" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar de red"
+          }
+        }
+      }
     },
     "Choose a known network, or Other network." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una red conocida o toca «Otra red»."
+          }
+        }
+      }
     },
     "Choose the network" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige la red"
+          }
+        }
+      }
     },
     "Close anyway" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar igualmente"
+          }
+        }
+      }
     },
     "Connect over Hotspot" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar por punto de acceso"
+          }
+        }
+      }
     },
     "Connect over Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar por wifi"
+          }
+        }
+      }
     },
     "Connected" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectada"
+          }
+        }
+      }
     },
     "Connected · password saved" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectada · contraseña guardada"
+          }
+        }
+      }
     },
     "Connecting…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectando…"
+          }
+        }
+      }
     },
     "Couldn't save %@ to Photos." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido guardar %@ en Fotos."
+          }
+        }
+      }
     },
     "Devices can see each other" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los dispositivos se ven entre sí"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecho"
+          }
+        }
+      }
     },
     "Finishing camera scan…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminando la búsqueda…"
+          }
+        }
+      }
     },
     "Guest networks with client isolation block the picture." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las redes de invitados que aíslan los dispositivos no dejan pasar la imagen."
+          }
+        }
+      }
     },
     "HOTSPOT NAME" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOMBRE DEL PUNTO DE ACCESO"
+          }
+        }
+      }
     },
     "HOTSPOT PASSWORD" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONTRASEÑA DEL PUNTO DE ACCESO"
+          }
+        }
+      }
     },
     "Hide password" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar contraseña"
+          }
+        }
+      }
     },
     "Host" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfitrión"
+          }
+        }
+      }
     },
     "Hotspot" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto de acceso"
+          }
+        }
+      }
     },
     "Hotspot name" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del punto de acceso"
+          }
+        }
+      }
     },
     "IN SETTINGS › PERSONAL HOTSPOT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN AJUSTES › PUNTO DE ACCESO PERSONAL"
+          }
+        }
+      }
     },
     "Join camera Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrar en la wifi de la cámara"
+          }
+        }
+      }
     },
     "Lets the camera join without a prompt." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara podrá entrar sin que salga ningún aviso."
+          }
+        }
+      }
     },
     "Looking for networks nearby…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando redes cercanas…"
+          }
+        }
+      }
     },
     "Maximize Compatibility" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximizar la compatibilidad"
+          }
+        }
+      }
     },
     "Multiview" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiview"
+          }
+        }
+      }
     },
     "NEARBY" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CERCA"
+          }
+        }
+      }
     },
     "NETWORK" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RED"
+          }
+        }
+      }
     },
     "Network name" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre de la red"
+          }
+        }
+      }
     },
     "Networks appear here as it finds them" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las redes saldrán aquí según las encuentre"
+          }
+        }
+      }
     },
     "Next" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        }
+      }
     },
     "No networks found yet" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no ha salido ninguna red"
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "On the watching device, open Camera and scan this code. Tap Join Network, then return to %@ → Watch a feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el otro dispositivo, abre Cámara y escanea este código. Toca el aviso para entrar en la red y vuelve a %@ → Ver imagen compartida."
+          }
+        }
+      }
     },
     "Open Settings" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
+        }
+      }
     },
     "Other network" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra red"
+          }
+        }
+      }
     },
     "Other network…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra red…"
+          }
+        }
+      }
     },
     "PASSWORD" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONTRASEÑA"
+          }
+        }
+      }
     },
     "Password" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña"
+          }
+        }
+      }
     },
     "Password saved" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña guardada"
+          }
+        }
+      }
     },
     "Personal Hotspot is on" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto de acceso personal activado"
+          }
+        }
+      }
     },
     "Personal Hotspot not detected yet. It can appear once the camera joins." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no se detecta el punto de acceso personal. Puede aparecer cuando entre la cámara."
+          }
+        }
+      }
     },
     "Ready" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista"
+          }
+        }
+      }
     },
     "Reconnecting" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconectando"
+          }
+        }
+      }
     },
     "SAVED ON THIS IPHONE" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GUARDADAS EN ESTE IPHONE"
+          }
+        }
+      }
     },
     "SAVED ON THIS MAC" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GUARDADAS EN ESTE MAC"
+          }
+        }
+      }
     },
     "SET" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIJADO"
+          }
+        }
+      }
     },
     "Saved in this Mac’s Keychain. Every camera you add joins it." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardará en el llavero de este Mac. Todas las cámaras que añadas entrarán en esta red."
+          }
+        }
+      }
     },
     "Saved in this iPhone’s Keychain. Multiview can reuse it." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardará en el llavero de este iPhone. El Multiview podrá volver a usarla."
+          }
+        }
+      }
     },
     "Scan again" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar otra vez"
+          }
+        }
+      }
     },
     "Settings › %@ › Location. Only the Wi-Fi name is used." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes › %@ › Ubicación. Solo se usa el nombre de la wifi."
+          }
+        }
+      }
     },
     "Shared Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wifi compartida"
+          }
+        }
+      }
     },
     "Show password" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar contraseña"
+          }
+        }
+      }
     },
     "System Settings › Privacy & Security › Location Services. Only the Wi-Fi name is used." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes del Sistema › Privacidad y seguridad › Localización. Solo se usa el nombre de la wifi."
+          }
+        }
+      }
     },
     "THIS IPHONE IS ON" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESTE IPHONE ESTÁ EN"
+          }
+        }
+      }
     },
     "THIS IPHONE’S HOTSPOT" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PUNTO DE ACCESO DE ESTE IPHONE"
+          }
+        }
+      }
     },
     "THIS MAC IS ON" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESTE MAC ESTÁ EN"
+          }
+        }
+      }
     },
     "The camera is looking for networks…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara está buscando redes…"
+          }
+        }
+      }
     },
     "The camera is looking for this iPhone’s hotspot…" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara está buscando el punto de acceso de este iPhone…"
+          }
+        }
+      }
     },
     "The camera joins this network. This Mac must be on it too, by Wi-Fi or Ethernet." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara entrará en esta red. Este Mac también tiene que estar en ella, por wifi o por cable."
+          }
+        }
+      }
     },
     "The camera leaves its own Wi-Fi and joins this one." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara dejará su propia wifi y entrará en esta."
+          }
+        }
+      }
     },
     "The scan did not finish. Try Scan again." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La búsqueda no ha terminado. Toca «Buscar otra vez»."
+          }
+        }
+      }
     },
     "This Mac must be on it, by Wi-Fi or Ethernet" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este Mac tiene que estar en ella, por wifi o por cable"
+          }
+        }
+      }
     },
     "This Mac’s current network" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La red actual de este Mac"
+          }
+        }
+      }
     },
     "This camera can’t list networks" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta cámara no puede buscar redes"
+          }
+        }
+      }
     },
     "This code shares the camera’s Wi-Fi password. Keep this phone connected to the camera; watching devices only join the shared feed." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este código lleva la contraseña de la wifi de la cámara. Deja este iPhone conectado a la cámara. Los otros dispositivos solo recibirán la imagen compartida."
+          }
+        }
+      }
     },
     "This iPhone joins it too" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este iPhone también entrará"
+          }
+        }
+      }
     },
     "This iPhone’s name, as in Settings › General › About › Name." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nombre de este iPhone, como sale en Ajustes › General › Información › Nombre."
+          }
+        }
+      }
     },
     "Turn on Precise Location to show this Mac’s Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa «Ubicación exacta» para ver la wifi de este Mac"
+          }
+        }
+      }
     },
     "Turn on Precise Location to show this iPhone’s Wi-Fi" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa «Ubicación exacta» para ver la wifi de este iPhone"
+          }
+        }
+      }
     },
     "Turn the camera on to find networks" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enciende la cámara para buscar redes"
+          }
+        }
+      }
     },
     "Unavailable" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible"
+          }
+        }
+      }
     },
     "Uses 2.4 GHz, which every %@ camera supports." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usará 2,4 GHz, que vale para todas las cámaras %@."
+          }
+        }
+      }
     },
     "WPA2 or WPA2/WPA3 mixed" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WPA2 o WPA2/WPA3 mixto"
+          }
+        }
+      }
     },
     "WPA3-only networks can refuse some cameras." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las redes solo WPA3 pueden rechazar algunas cámaras."
+          }
+        }
+      }
     },
     "Wi-Fi code unavailable. Reconnect the camera or join its Wi-Fi in Settings." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay código de la wifi. Vuelve a conectar la cámara o entra en su wifi desde Ajustes."
+          }
+        }
+      }
     },
     "iOS keeps it private: copy it from Settings › Personal Hotspot once. It is remembered here." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS no la comparte: cópiala una vez de Ajustes › Punto de acceso personal. Se quedará guardada aquí."
+          }
+        }
+      }
     },
     "no SET" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sin fijar"
+          }
+        }
+      }
+    },
+    "All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

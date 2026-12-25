@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineRelay
 import Testing
@@ -206,6 +207,8 @@ import Testing
                         allowed = ["Foundation", "OpenCineCore"]
                     } else if name == "WatchUIImagePreviewEncoder.swift" {
                         allowed.formUnion(["ImageIO", "UniformTypeIdentifiers"])
+                    } else if name == "WatchGroupKeeper.swift" {
+                        allowed.insert("UserNotifications")
                     }
                     for line in text.split(separator: "\n") {
                         let trimmed = line.trimmingCharacters(in: .whitespaces)
@@ -233,6 +236,18 @@ import Testing
                     }
                     #expect(text.firstMatch(of: brands) == nil, "\(name) names a brand")
                     #expect(text.hasPrefix("#if os(iOS)"), "\(name) is not platform-gated")
+                    #expect(!text.contains("\u{2014}"), "\(name) has an em dash")
+                } else if target == "OpenCineAppKit", name == "MultiviewCoordinator+Wrist.swift" {
+                    // The Multiview stage on the wrist: the coordinator's plans as watch wire values.
+                    let allowed: Set<String> = [
+                        "Foundation", "OpenCineCore", "OpenCineMulticam", "OpenCineRelay",
+                    ]
+                    for line in text.split(separator: "\n") {
+                        let trimmed = line.trimmingCharacters(in: .whitespaces)
+                        guard trimmed.hasPrefix("import ") else { continue }
+                        #expect(allowed.contains(String(trimmed.dropFirst(7))), "\(name): \(trimmed)")
+                    }
+                    #expect(text.firstMatch(of: brands) == nil, "\(name) names a brand")
                     #expect(!text.contains("\u{2014}"), "\(name) has an em dash")
                 } else {
                     #expect(!text.contains("OpenCineRelay"), "\(target)/\(name) uses OpenCineRelay")

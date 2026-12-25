@@ -17,7 +17,7 @@ dst="${dst_dir}/Package.resolved"
 
 if [ ! -f "$src" ]; then
   echo "error: missing committed SPM lockfile: ${src}" >&2
-  echo "Run: just ios-resolve" >&2
+  echo "Run: xcodegen generate, and let Xcode resolve the packages" >&2
   exit 1
 fi
 

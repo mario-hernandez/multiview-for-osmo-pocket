@@ -1,15 +1,15 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 import OpenCineAppKit
 import OpenCineCameraControls
-import OpenCineSentryApple
 import OpenPocketViewCore
 import UIKit
 
 /// The app's diagnostics: OpenCine's reporting runtime with this app's names, destination,
-/// camera network and OpenCine's Sentry adapter.
+/// camera network and a silent sink (Multiview sends no reports).
 enum AppDiagnostics {
     static let host = DiagnosticsHost(
-        product: "OpenPocketCine", listingName: "OpenPocketCine",
+        product: AppBrand.name, listingName: AppBrand.name,
         releasePackage: "com.opencapture.openpocketcine",
         version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
             ?? "unknown",
@@ -17,7 +17,7 @@ enum AppDiagnostics {
         environment: environment,
         sourceRevision: Bundle.main.object(forInfoDictionaryKey: "OPCSourceRevision") as? String
             ?? "unknown",
-        supportEmail: "support@openpocketcine.app",
+        supportEmail: DiagnosticsSendCopy.issues,
         redact: { DJICameraNetwork.redact($0) })
     static let consent = ReliabilityReportingConsent()
     static let dsn = ReliabilityReportingDSN {
@@ -44,13 +44,13 @@ enum AppDiagnostics {
     }()
     static let reporting = ReliabilityReporting(
         host: host, consent: consent, dsn: dsn, gate: gate, origin: origin,
-        sink: SentryReliabilitySink(
-            host: host, consent: consent, urlProtocol: AppReliabilityURLProtocol.self))
+        sink: SilentReliabilitySink())
     /// The SDK transport's forwarding session over this runtime (`AppReliabilityURLProtocol`).
     static let forwarder = ReliabilityReportingForwarder(reporting: reporting)
     #if DEBUG
         static let verification = ReliabilityReportingVerification(
-            sentry: reporting, isActive: { UIApplication.shared.applicationState == .active })
+            reporting: reporting, sdkEnabled: { false }, crash: {},
+            isActive: { UIApplication.shared.applicationState == .active })
     #endif
     static let incidents = FeedIncidentRuntime(
         reporting: reporting,
@@ -73,9 +73,10 @@ enum AppDiagnostics {
 }
 
 /// Where an operator sends copied or shared diagnostics. Only a TestFlight build has TestFlight
-/// feedback; App Store, Xcode and development builds name the support address and GitHub issues.
+/// feedback; every other build names this version's GitHub issues.
 enum DiagnosticsSendCopy {
-    static let supportEmail = "support@openpocketcine.app"
+    /// Where the shared texts expect a support address.
+    static let issues = "github.com/mario-hernandez/multiview-for-osmo-pocket/issues"
 
     static func isTestFlight(_ environment: String) -> Bool {
         environment == ReliabilityEnvironment.testflight.rawValue
@@ -85,7 +86,7 @@ enum DiagnosticsSendCopy {
     static func copiedNote(environment: String = AppDiagnostics.host.environment) -> String {
         isTestFlight(environment)
             ? "Diagnostics copied. Paste into TestFlight feedback"
-            : "Diagnostics copied. Send them to \(supportEmail) or a GitHub issue"
+            : "Diagnostics copied. Paste them into a GitHub issue"
     }
 
     /// The Share Diagnostics help on the Settings Support card.
@@ -93,8 +94,13 @@ enum DiagnosticsSendCopy {
         isTestFlight(environment)
             ? MonitorSettingsCopy.shareDiagnostics
             : "Saves a report with connection events, warnings, and crashes. No name, location, or "
-                + "Wi-Fi password. Email it to \(supportEmail) or attach it to a GitHub issue."
+                + "Wi-Fi password. Attach it to a GitHub issue."
     }
+}
+
+/// The phone could not write the report somebody asked for.
+struct DiagnosticsNotSaved: LocalizedError {
+    var errorDescription: String? { "This phone couldn't save the report. Free some space and try again." }
 }
 
 /// The Sentry SDK's URL protocol over this app's reporting runtime.

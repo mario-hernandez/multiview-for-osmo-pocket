@@ -1,0 +1,13 @@
+Multiview for Osmo Pocket
+Changes and new files: Copyright 2026 Mario Hernández
+
+This is a modified version of OpenPocketCine and OpenCine.
+OpenPocketCine: Copyright 2026 Erik Sutton and OpenPocketCine contributors
+OpenCine: Copyright 2026 Erik Sutton and OpenCine contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The original notices are kept in full in
+OpenPocketCine/NOTICE and OpenCine/NOTICE. Third-party software is listed in OpenPocketCine/THIRD-PARTY-NOTICES.md
+and OpenCine/THIRD-PARTY-NOTICES.md. The files changed from the originals are listed in CHANGES.md.
+
+This project is not affiliated with or endorsed by SZ DJI Technology Co., Ltd. "DJI", "Osmo", "Osmo Pocket",
+"Osmo Nano" and "Mimo" are its trademarks, used for identification only.

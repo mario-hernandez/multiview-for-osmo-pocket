@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Observation
 import OpenCineCore
 import OpenCineHostedTestSupport
@@ -201,6 +202,48 @@ import OpenCineDJIApple
         XCTAssertNil(borrowed.gimbalStartCountdown)
         XCTAssertNil(borrowed.datalink)
         XCTAssertFalse(driver.isClosed, "The tile still owns its transport")
+    }
+
+    /// Head tracking and a programmed move run the gimbal Fast with the tilt unlocked. Given back
+    /// before it went idle, the camera must not stay that way for the rest of the shoot.
+    func testReturningABorrowedCameraPutsItsGimbalBack() {
+        let borrowed = CameraSession(borrowing: HevcDecoder())
+        let driver = DjiAppleDatalink(
+            port: 9004, tcpPoke: false, pairingToken: "test", stationHost: "192.168.1.10")
+        defer { driver.close() }
+        let camera = DjiAppleSighting(
+            id: UUID(), name: "OsmoPocket4P-Test",
+            model: .resolve(modelId: 0x22, name: "OsmoPocket4P-Test"), modelId: 0x22)
+        borrowed.updateMultiview(camera: camera, driver: driver, status: CameraStatus())
+        borrowed.gimbalSpeed = .slow
+        borrowed.gimbalMode = .tiltLocked
+        borrowed.gimbal.prepHeadTrack()
+        // What the camera then reports back.
+        borrowed.gimbalSpeed = .fast
+        borrowed.gimbalMode = .follow
+
+        borrowed.releaseMultiview()
+
+        // The restore needs the link, so these only change if it ran before the link was let go.
+        XCTAssertEqual(borrowed.gimbalSpeed, .slow)
+        XCTAssertEqual(borrowed.gimbalMode, .tiltLocked)
+        XCTAssertNil(borrowed.datalink)
+        XCTAssertFalse(driver.isClosed, "The tile still owns its transport")
+    }
+
+    func testReturningABorrowedCameraLeavesAnUntouchedGimbalAlone() {
+        let borrowed = CameraSession(borrowing: HevcDecoder())
+        let driver = DjiAppleDatalink(
+            port: 9004, tcpPoke: false, pairingToken: "test", stationHost: "192.168.1.10")
+        defer { driver.close() }
+        let camera = DjiAppleSighting(
+            id: UUID(), name: "OsmoPocket4P-Test",
+            model: .resolve(modelId: 0x22, name: "OsmoPocket4P-Test"), modelId: 0x22)
+        borrowed.updateMultiview(camera: camera, driver: driver, status: CameraStatus())
+        borrowed.gimbalSpeed = .fast
+        borrowed.releaseMultiview()
+        XCTAssertEqual(borrowed.gimbalSpeed, .fast)
+        XCTAssertEqual(borrowed.gimbalMode, .follow)
     }
 
     func testBorrowedLiveViewCannotStartSharingOrChangeItsPreference() {

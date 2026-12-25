@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// Local scheduling and presentation actions. Their deployed representation stays in the codec.
@@ -5,6 +6,11 @@ public enum RelayWatchAction: Equatable, Sendable {
     case toggleRecord
     case capture
     case resume
+    /// An order to several cameras; the phone's Multiview answers it.
+    case group(WatchGroupCommand)
+
+    var isGroup: Bool { if case .group = self { true } else { false } }
+    var isMark: Bool { if case .group(.mark) = self { true } else { false } }
 }
 
 public struct RelayWatchSourceFacts: Equatable, Sendable {
@@ -35,6 +41,15 @@ public protocol RelayWatchCodec: Sendable {
     func action(_ command: Command) -> RelayWatchAction
     func result(accepted: Bool, isRecording: Bool, error: String?) -> Result
     func error(_ result: Result) -> String?
+    /// What to tell the operator when the phone never answered a command sent over `state`.
+    func noAnswer(_ state: State) -> String?
+    /// `state` left the phone before `current`: the two delivery paths do not keep order.
+    func isOlder(_ state: State, than current: State) -> Bool
+}
+
+extension RelayWatchCodec {
+    public func noAnswer(_ state: State) -> String? { nil }
+    public func isOlder(_ state: State, than current: State) -> Bool { false }
 }
 
 public enum RelayWatchEnvelope: Sendable {
@@ -81,6 +96,13 @@ public struct WatchRelayCodec: RelayWatchCodec {
         case .toggleRecord: .toggleRecord
         case .capture: .capture
         case .resume: .resume
+        case .group(.startAll): .startAll
+        case .group(.stopAll): .stopAll
+        case .group(.startReady): .startReady
+        case .group(.stopReady): .stopReady
+        case .group(.startMissing): .startMissing
+        case .group(.dismissAlerts): .dismissAlerts
+        case .group(.mark(let mark)): .mark(mark)
         }
     }
     public func action(_ command: WatchRelayCommand) -> RelayWatchAction {
@@ -88,12 +110,27 @@ public struct WatchRelayCodec: RelayWatchCodec {
         case .toggleRecord: .toggleRecord
         case .capture: .capture
         case .resume: .resume
+        case .startAll: .group(.startAll)
+        case .stopAll: .group(.stopAll)
+        case .startReady: .group(.startReady)
+        case .stopReady: .group(.stopReady)
+        case .startMissing: .group(.startMissing)
+        case .dismissAlerts: .group(.dismissAlerts)
+        case .mark(let mark): .group(.mark(mark))
         }
     }
     public func result(accepted: Bool, isRecording: Bool, error: String?) -> WatchCommandResult {
         .init(accepted: accepted, isRecording: isRecording, error: error)
     }
     public func error(_ result: WatchCommandResult) -> String? { result.error }
+    /// With several cameras a lost order must be said: the operator is away from the phone.
+    public func noAnswer(_ state: WatchRelayState) -> String? {
+        state.group == nil ? nil : WatchGroupCopy.noAnswer
+    }
+    public func isOlder(_ state: WatchRelayState, than current: WatchRelayState) -> Bool {
+        guard let mine = state.group, let shown = current.group else { return false }
+        return mine.sentAt < shown.sentAt
+    }
 }
 
 @MainActor public protocol RelayWatchScheduled: AnyObject {

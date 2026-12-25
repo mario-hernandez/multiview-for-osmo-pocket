@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorPresentation
 import OpenCineAppUITesting
 import XCTest
@@ -270,11 +271,11 @@ final class MonitorUIFlowTests: SharedAppUITestCase {
             XCTAssertTrue(report.waitForExistence(timeout: 5))
             for _ in 0..<4 where !report.isHittable { app.swipeUp() }
             report.tap()
-            XCTAssertTrue(app.textViews["What happened?"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["support.report.copy"].waitForExistence(timeout: 5))
             capture("settings-report-\(orientation.rawValue)")
             app.buttons["Close"].firstMatch.tap()
             XCTAssertTrue(system.waitForExistence(timeout: 5))
-            XCTAssertFalse(app.textViews["What happened?"].exists)
+            XCTAssertFalse(app.buttons["support.report.copy"].exists)
             XCTAssertTrue(system.isSelected)
         }
     }
@@ -975,7 +976,7 @@ final class MonitorUIFlowTests: SharedAppUITestCase {
         XCTAssertTrue(tabs.waitForExistence(timeout: 10))
         let sections = [
             ("Link", "Connection state and link behavior."),
-            ("Sharing", "Share this feed with OpenPocketCine devices on the same camera Wi-Fi."),
+            ("Sharing", "Share this feed with Multiview devices on the same camera Wi-Fi."),
             ("View Assist", "Behavior for live-view tools."),
             ("Controls", "Touch behavior and safety."),
             ("Display", "Live view buttons and chrome."),
@@ -1260,7 +1261,7 @@ final class MonitorUIFlowTests: SharedAppUITestCase {
             (
                 "pair-bluetooth",
                 [
-                    "OpenPocketCine needs Bluetooth access to find the camera. Open Settings, turn on Bluetooth for OpenPocketCine, then try again.",
+                    "Multiview needs Bluetooth access to find the camera. Open Settings, turn on Bluetooth for Multiview, then try again.",
                     "Open Settings",
                 ]
             ),

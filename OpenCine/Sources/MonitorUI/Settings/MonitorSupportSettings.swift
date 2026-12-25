@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 #if os(iOS)
 import SwiftUI
 
@@ -45,7 +46,7 @@ public struct MonitorSupportSettings: View {
         automaticHelp: String = "", unavailableHelp: String = "", status: MonitorReportStatus? = nil,
         discard: (() -> Void)? = nil, feedback: @escaping () -> Void = {},
         reportTitle: String = localized("Report a problem"),
-        reportHelp: String = localized("Tell us what happened in the app. Choose whether to include technical details and an email for a reply."),
+        reportHelp: String = localized("Write what happened in a GitHub issue. You can copy the technical details and paste them there."),
         reportActionTitle: String = localized("Open"), actions: [MonitorSupportAction] = [],
         report: @escaping () -> Void, privacy: (() -> Void)? = nil) {
         self.automaticReports = automaticReports; self.available = available

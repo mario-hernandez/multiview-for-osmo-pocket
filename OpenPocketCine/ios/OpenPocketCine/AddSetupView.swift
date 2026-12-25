@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import MonitorUI
 import OpenCineAppKit
 import OpenCineAppKitApple
@@ -82,7 +83,7 @@ private struct PocketSetupDestination: View {
 /// This app's brand words and DJI services for OpenCine's station-network wizard.
 enum PocketStationNetwork {
     static let brand = StationNetworkBrand(
-        appName: "OpenPocketCine", cameraFamily: "Osmo", cameraNetworkPrefix: "osmo")
+        appName: AppBrand.name, cameraFamily: "Osmo", cameraNetworkPrefix: "osmo")
 
     static var services: StationNetworkServices {
         StationNetworkServices(

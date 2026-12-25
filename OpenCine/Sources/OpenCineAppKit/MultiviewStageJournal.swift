@@ -1,3 +1,4 @@
+// Modified in 2026. See CHANGES.md at the top of the repository.
 import Foundation
 
 /// The saved Multiview stage: what an app writes so a relaunch restores the operator's layout and
@@ -21,10 +22,14 @@ public enum MultiviewStageJournal {
         public var address: String
         public var experimental: Bool
         public var lutEnabled: Bool
+        /// Whether it was recording when its stage closed; nil when nobody knows. The next stage
+        /// must not set up a camera that may still be.
+        public var leftRecording: Bool?
 
         public init(
             slot: Int, id: UUID, name: String, modelId: Int? = nil, identity: [UInt8]? = nil,
-            deviceAddress: String? = nil, address: String, experimental: Bool, lutEnabled: Bool
+            deviceAddress: String? = nil, address: String, experimental: Bool, lutEnabled: Bool,
+            leftRecording: Bool? = nil
         ) {
             self.slot = slot
             self.id = id
@@ -35,10 +40,11 @@ public enum MultiviewStageJournal {
             self.address = address
             self.experimental = experimental
             self.lutEnabled = lutEnabled
+            self.leftRecording = leftRecording
         }
 
         private enum CodingKeys: String, CodingKey {
-            case slot, id, name, modelId, identity, address, experimental, lutEnabled
+            case slot, id, name, modelId, identity, address, experimental, lutEnabled, leftRecording
             case deviceAddress = "bleAddress"
         }
     }

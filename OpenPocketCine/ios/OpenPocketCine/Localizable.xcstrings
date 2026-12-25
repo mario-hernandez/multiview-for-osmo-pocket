@@ -1,0 +1,1433 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Turn on Personal Hotspot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa el punto de acceso personal"
+          }
+        }
+      }
+    },
+    "Couldn't write the diagnostics report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido escribir el informe de diagnóstico"
+          }
+        }
+      }
+    },
+    "DISP" : {
+      "extractionState" : "manual",
+      "shouldTranslate" : false
+    },
+    "Reliability verification" : {
+      "extractionState" : "manual",
+      "shouldTranslate" : false
+    },
+    "%@ joins this iPhone’s hotspot “%@”. Turn on Personal Hotspot and Allow Others to Join (Settings or Control Center), then tap Connect." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ se conecta al punto de acceso de este iPhone, «%2$@». Activa Punto de acceso personal y Permitir a otros conectarse (en Ajustes o en el Centro de control) y toca Conectar."
+          }
+        }
+      }
+    },
+    "Match cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igualar cámaras"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver"
+          }
+        }
+      }
+    },
+    "Copy from" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar de"
+          }
+        }
+      }
+    },
+    "What to copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué copiar"
+          }
+        }
+      }
+    },
+    "Already the same" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya estaba igual"
+          }
+        }
+      }
+    },
+    "Not reported yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no lo ha dicho"
+          }
+        }
+      }
+    },
+    "Fix what %@ has on automatic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fijar lo que %@ tiene en automático"
+          }
+        }
+      }
+    },
+    "%@ goes to manual with the values it has now, and the others copy them. On automatic, each camera decides for itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pasará a manual con los valores que tiene ahora y las demás los copiarán. En automático, cada cámara decide por su cuenta."
+          }
+        }
+      }
+    },
+    "%@: not on the same lens as %@. The numbers will match, but the picture will not look the same." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: no está en la misma lente que %2$@. Los números coincidirán, pero la imagen no se verá igual."
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar"
+          }
+        }
+      }
+    },
+    "Nothing to match" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada que igualar"
+          }
+        }
+      }
+    },
+    "Match %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igualar %@"
+          }
+        }
+      }
+    },
+    "A camera is recording, or may still be. Nothing is sent until it stops." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay una cámara grabando, o puede que siga. No se enviará nada hasta que pare."
+          }
+        }
+      }
+    },
+    "%@ is not answering. Wait for it or copy another one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no contesta. Espérala o copia de otra."
+          }
+        }
+      }
+    },
+    "%@ is not in Video. Change its mode on the camera." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no está en Vídeo. Cambia el modo en la cámara."
+          }
+        }
+      }
+    },
+    "Format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        }
+      }
+    },
+    "Exposure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exposición"
+          }
+        }
+      }
+    },
+    "White balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance de blancos"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foco"
+          }
+        }
+      }
+    },
+    "Auto exposure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exposición automática"
+          }
+        }
+      }
+    },
+    "Manual" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manual"
+          }
+        }
+      }
+    },
+    "Auto WB" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balance automático"
+          }
+        }
+      }
+    },
+    "%@, tint %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, tinte %2$@"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecho"
+          }
+        }
+      }
+    },
+    "The camera refused it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara lo ha rechazado"
+          }
+        }
+      }
+    },
+    "Not confirmed. Look at the camera" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin confirmar. Mira la cámara"
+          }
+        }
+      }
+    },
+    "The camera has not said what it has" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara no ha dicho lo que tiene"
+          }
+        }
+      }
+    },
+    "It is not in Video. Change its mode on the camera" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No está en Vídeo. Cambia el modo en la cámara"
+          }
+        }
+      }
+    },
+    "This camera does not offer that format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta cámara no ofrece ese formato"
+          }
+        }
+      }
+    },
+    "D-Log2 only works at 1×. Set this camera to 1×, or use D-Log on all of them" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D-Log2 solo funciona a 1×. Pon esta cámara a 1× o usa D-Log en todas"
+          }
+        }
+      }
+    },
+    "This camera does not offer that value" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta cámara no ofrece ese valor"
+          }
+        }
+      }
+    },
+    "This camera is still on automatic exposure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta cámara sigue en exposición automática"
+          }
+        }
+      }
+    },
+    "Not sent: a camera started recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar: una cámara ha empezado a grabar"
+          }
+        }
+      }
+    },
+    "Not connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión"
+          }
+        }
+      }
+    },
+    "Not sent: the copy was stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar: se ha parado la copia"
+          }
+        }
+      }
+    },
+    "Shoot reports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partes de rodaje"
+          }
+        }
+      }
+    },
+    "Reports on this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partes en este iPhone"
+          }
+        }
+      }
+    },
+    "Every take filmed in Multiview: when each camera recorded, what went wrong and your marks. They are written by themselves." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada toma del Multiview: cuándo grabó cada cámara, qué falló y tus marcas. Se escriben solos."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir"
+          }
+        }
+      }
+    },
+    "No reports yet. The first one is written when you record in Multiview." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay partes. El primero se escribirá cuando grabes en el Multiview."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
+          }
+        }
+      }
+    },
+    "The report could not be prepared." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido preparar el parte."
+          }
+        }
+      }
+    },
+    "Without an end: it is still recording, or the app stopped looking." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin final: sigue grabando o la app dejó de mirar."
+          }
+        }
+      }
+    },
+    "1 take" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 toma"
+          }
+        }
+      }
+    },
+    "%@ takes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tomas"
+          }
+        }
+      }
+    },
+    "1 incident" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 incidencia"
+          }
+        }
+      }
+    },
+    "%@ incidents" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ incidencias"
+          }
+        }
+      }
+    },
+    "1 mark" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 marca"
+          }
+        }
+      }
+    },
+    "%@ marks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ marcas"
+          }
+        }
+      }
+    },
+    "Shoot report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte de rodaje"
+          }
+        }
+      }
+    },
+    "What went wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué falló"
+          }
+        }
+      }
+    },
+    "Marks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcas"
+          }
+        }
+      }
+    },
+    "Take %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toma %@"
+          }
+        }
+      }
+    },
+    "Mark %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca %@"
+          }
+        }
+      }
+    },
+    "main view %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cámara %@ en grande"
+          }
+        }
+      }
+    },
+    "did not record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no grabó"
+          }
+        }
+      }
+    },
+    "length not known" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "duración desconocida"
+          }
+        }
+      }
+    },
+    "%@ clips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ clips"
+          }
+        }
+      }
+    },
+    "battery %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "batería %@"
+          }
+        }
+      }
+    },
+    "Native ISO" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO nativo"
+          }
+        }
+      }
+    },
+    "ISO up to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO hasta %@"
+          }
+        }
+      }
+    },
+    "Its ISO is fixed: it does not climb by itself" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su ISO va fijo: no sube solo"
+          }
+        }
+      }
+    },
+    "This color has no published native ISO" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este color no tiene un ISO nativo publicado"
+          }
+        }
+      }
+    },
+    "Leave it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tocar"
+          }
+        }
+      }
+    },
+    "Native, fixed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nativo fijo"
+          }
+        }
+      }
+    },
+    "Automatic, up to" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático, hasta"
+          }
+        }
+      }
+    },
+    "400 in D-Log and 1600 in D-Log2, where it gives the widest range. It never moves: if the lights go down, the picture goes dark." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "400 en D-Log y 1600 en D-Log2, donde da el máximo rango. No se mueve nunca: si bajan las luces, la imagen se oscurecerá."
+          }
+        }
+      }
+    },
+    "The camera keeps choosing its ISO and never goes above this." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara seguirá eligiendo su ISO y nunca pasará de aquí."
+          }
+        }
+      }
+    },
+    "Shutter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obturador"
+          }
+        }
+      }
+    },
+    "Only for cameras on manual exposure." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para las cámaras en exposición manual."
+          }
+        }
+      }
+    },
+    "Color temperature" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura de color"
+          }
+        }
+      }
+    },
+    "Lower" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar"
+          }
+        }
+      }
+    },
+    "Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir"
+          }
+        }
+      }
+    },
+    "Like %@ · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ does not say its degrees" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no dice sus grados"
+          }
+        }
+      }
+    },
+    "The tint goes to 0 on all of them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tinte se pondrá a 0 en todas."
+          }
+        }
+      }
+    },
+    "All of them take its tint too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas llevarán también su tinte."
+          }
+        }
+      }
+    },
+    "It is already at its ceiling" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya está en el techo"
+          }
+        }
+      }
+    },
+    "Not answering" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No contesta"
+          }
+        }
+      }
+    },
+    "Confirmed by the camera" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmado por la cámara"
+          }
+        }
+      }
+    },
+    "An order to record or stop is on its way. Try again in a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay una orden de grabar o de parar en camino. Prueba otra vez en un momento."
+          }
+        }
+      }
+    },
+    "Change them while they record?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cambiar mientras graban?"
+          }
+        }
+      }
+    },
+    "Change now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar ahora"
+          }
+        }
+      }
+    },
+    "It will be seen in the clips, first on one camera and then on the next. Better between two songs or during applause." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se verá en los clips, primero en una cámara y luego en la siguiente. Mejor entre dos temas o en un aplauso."
+          }
+        }
+      }
+    },
+    "Choose an ISO, a shutter or a temperature" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige ISO, obturador o temperatura"
+          }
+        }
+      }
+    },
+    "They are already like this" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya están así"
+          }
+        }
+      }
+    },
+    "Nothing to send" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nada que enviar"
+          }
+        }
+      }
+    },
+    "Send while they record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar mientras graban"
+          }
+        }
+      }
+    },
+    "Send to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar a %@"
+          }
+        }
+      }
+    },
+    "Wait a moment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera un momento"
+          }
+        }
+      }
+    },
+    "native %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nativo %@"
+          }
+        }
+      }
+    },
+    "up to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hasta %@"
+          }
+        }
+      }
+    },
+    "ceiling not known yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "techo aún sin saber"
+          }
+        }
+      }
+    },
+    "Now: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora: %@"
+          }
+        }
+      }
+    },
+    "automatic (%@K)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "automático (%@K)"
+          }
+        }
+      }
+    },
+    "+1 stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 paso"
+          }
+        }
+      }
+    },
+    "+%@ stops" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%@ pasos"
+          }
+        }
+      }
+    },
+    "%@ will go 1 stop darker at once." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ se oscurecerá 1 paso de golpe."
+          }
+        }
+      }
+    },
+    "%@ will go 1 stop brighter at once." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ se aclarará 1 paso de golpe."
+          }
+        }
+      }
+    },
+    "%@ will go %@ stops darker at once." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ se oscurecerá %2$@ pasos de golpe."
+          }
+        }
+      }
+    },
+    "%@ will go %@ stops brighter at once." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ se aclarará %2$@ pasos de golpe."
+          }
+        }
+      }
+    },
+    "Its shutter is on automatic: not sent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su obturador va en automático: no se le envía"
+          }
+        }
+      }
+    },
+    "Its exposure is automatic: the ISO cannot be fixed. Choose a ceiling instead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Va en exposición automática: el ISO no se puede fijar. Elige un techo"
+          }
+        }
+      }
+    },
+    "Not sent: the take changed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar: la toma ha cambiado"
+          }
+        }
+      }
+    },
+    "Not sent: it was stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar: se ha parado el envío"
+          }
+        }
+      }
+    },
+    "Changes its name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia su nombre"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar"
+          }
+        }
+      }
+    },
+    "This mark was one too many" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta marca sobra"
+          }
+        }
+      }
+    },
+    "It is left without a name, and from here on every name moves to the mark after." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se queda sin nombre y, desde aquí, cada nombre pasa a la marca siguiente."
+          }
+        }
+      }
+    },
+    "This name was skipped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nombre no salió"
+          }
+        }
+      }
+    },
+    "It goes away, and from here on every name moves to the mark before." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se quita y, desde aquí, cada nombre pasa a la marca anterior."
+          }
+        }
+      }
+    },
+    "Stop sending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de enviar"
+          }
+        }
+      }
+    },
+    "Write the camera model, its firmware and what happened in an issue on GitHub. It needs a GitHub account and internet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta en GitHub el modelo de cámara, su firmware y qué ha pasado. Hacen falta una cuenta de GitHub e internet."
+          }
+        }
+      }
+    },
+    "Open a GitHub issue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir en GitHub"
+          }
+        }
+      }
+    },
+    "Copy the technical details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar los datos técnicos"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "Read them first" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leerlos antes"
+          }
+        }
+      }
+    },
+    "Connections, warnings and crashes. No name, location or Wi-Fi password. Anyone can read a GitHub issue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexiones, avisos y cierres inesperados. Sin nombre, ubicación ni contraseña de la wifi. Lo que se escribe en GitHub lo puede leer cualquiera."
+          }
+        }
+      }
+    },
+    "Report a problem" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisar de un fallo"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
